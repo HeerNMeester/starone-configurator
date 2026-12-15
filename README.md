@@ -30,4 +30,4 @@ However the non-LED version was not scalable anymore. As I am not a very good CA
 ## Related Models (AI-free)
 - [StarOne — Lighted Version on Printables](https://www.printables.com/model/1477320-starone-a-twinkle-twinkle-little-star)
 - [StarOne — Non-lit Version on Printables](https://www.printables.com/model/1485492-starone-a-foldable-star)
-- [StarTwo — Non-lit Version with internal magnet frame on Printables(https://www.printables.com/model/1955958-startwo-a-better-foldable-star) 
+- [StarTwo — Non-lit Version with internal magnet frame on Printables](https://www.printables.com/model/1955958-startwo-a-better-foldable-star) 
