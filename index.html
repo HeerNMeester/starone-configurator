@@ -518,6 +518,7 @@
           <button id="dlHub" class="secondary full" data-i18n="btnDlHub">⬇ Download Frame Hub Half x2 (STL)</button>
           <button id="dlTestArm" data-i18n="btnDlTestArm">⬇ Test-Arm Half x2</button>
           <button id="dlClip" data-i18n="btnDlClip">⬇ Loose Slide Clip</button>
+          <button id="dlScad" class="full" style="background:#334155;border-color:#64748b;color:#f8fafc;font-weight:600;" data-i18n="btnDlScad">⬇ Download Parametric OpenSCAD (.scad)</button>
         </div>
         <p id="exportMsg" class="hint" data-i18n="exportDefault">All STLs are computed directly in your browser at exact
           mm scale.</p>
@@ -626,6 +627,8 @@
         btnDlPointNotch: '⬇ Download Tree-Notch Point x2 (STL)',
         btnDlHub: '⬇ Download Frame Hub Half x2 (STL)',
         btnDlTestArm: '⬇ Test-Arm Half x2', btnDlClip: '⬇ Loose Slide Clip',
+        btnDlScad: '⬇ Download Parametric OpenSCAD (.scad)',
+        exportedScad: (f) => `Exported OpenSCAD: ${f} (Customizer-ready)`,
         exportDefault: 'All STLs are computed directly in your browser at exact mm scale.',
         exported: (f, n) => `Exported: ${f} (${n.toLocaleString()} triangles)`,
         vwStar: '3D Star + Frame', vwHub: 'Frame Hub Only', vwFlat: 'Unfolded Print Bed', lblExplode: 'Explode:',
@@ -673,6 +676,8 @@
         btnDlPointNotch: '⬇ Download Piek-Uitsparing Punt x2 (STL)',
         btnDlHub: '⬇ Download Frame Hub Half x2 (STL)',
         btnDlTestArm: '⬇ Test-Arm Half x2', btnDlClip: '⬇ Losse Schuif Clip',
+        btnDlScad: '⬇ Download Parametrische OpenSCAD (.scad)',
+        exportedScad: (f) => `OpenSCAD geëxporteerd: ${f} (klaar voor Customizer)`,
         exportDefault: "Alle STL's worden direct in je browser op exacte mm-schaal berekend.",
         exported: (f, n) => `Geëxporteerd: ${f} (${n.toLocaleString()} driehoeken)`,
         vwStar: '3D Ster + Frame', vwHub: 'Alleen Frame Hub', vwFlat: 'Uitgevouwen Printplaat', lblExplode: 'Explode:',
@@ -720,6 +725,8 @@
         btnDlPointNotch: '⬇ Aussparungs-Zacken x2 herunterladen (STL)',
         btnDlHub: '⬇ Rahmen-Hub Hälfte x2 (STL)',
         btnDlTestArm: '⬇ Test-Arm Hälfte x2', btnDlClip: '⬇ Einzelner Schiebe-Clip',
+        btnDlScad: '⬇ Parametrisches OpenSCAD (.scad) laden',
+        exportedScad: (f) => `OpenSCAD exportiert: ${f} (Customizer-bereit)`,
         exportDefault: 'Alle STLs werden direkt im Browser im exakten mm-Maßstab erzeugt.',
         exported: (f, n) => `Exportiert: ${f} (${n.toLocaleString()} Dreiecke)`,
         vwStar: '3D-Stern + Rahmen', vwHub: 'Nur Rahmen-Hub', vwFlat: 'Flaches Druckbett', lblExplode: 'Explosion:',
@@ -767,6 +774,8 @@
         btnDlPointNotch: '⬇ Télécharger Branche Encoche Sapin x2 (STL)',
         btnDlHub: '⬇ Télécharger Demi-Hub x2 (STL)',
         btnDlTestArm: '⬇ Bras-Test x2', btnDlClip: '⬇ Clip Coulissant',
+        btnDlScad: '⬇ Télécharger OpenSCAD paramétrique (.scad)',
+        exportedScad: (f) => `OpenSCAD exporté : ${f} (prêt pour Customizer)`,
         exportDefault: 'Tous les STL sont générés directement dans le navigateur à l’échelle exacte (mm).',
         exported: (f, n) => `Exporté : ${f} (${n.toLocaleString()} triangles)`,
         vwStar: 'Étoile 3D + Cadre', vwHub: 'Cadre seul', vwFlat: 'Plateau à plat', lblExplode: 'Éclaté :',
@@ -814,6 +823,8 @@
         btnDlPointNotch: '⬇ Descargar Punta Muesca Árbol x2 (STL)',
         btnDlHub: '⬇ Descargar Medio Hub x2 (STL)',
         btnDlTestArm: '⬇ Brazo de prueba x2', btnDlClip: '⬇ Clip deslizante',
+        btnDlScad: '⬇ Descargar OpenSCAD paramétrico (.scad)',
+        exportedScad: (f) => `OpenSCAD exportado: ${f} (listo para Customizer)`,
         exportDefault: 'Todos los STL se calculan directamente en el navegador a escala exacta en mm.',
         exported: (f, n) => `Exportado: ${f} (${n.toLocaleString()} triángulos)`,
         vwStar: 'Estrella 3D + Marco', vwHub: 'Solo Marco Hub', vwFlat: 'Cama de impresión', lblExplode: 'Despiece:',
@@ -861,6 +872,8 @@
         btnDlPointNotch: '⬇ Stáhnout cíp s výřezem x2 (STL)',
         btnDlHub: '⬇ Stáhnout polovinu rámu x2 (STL)',
         btnDlTestArm: '⬇ Testovací rameno x2', btnDlClip: '⬇ Samostatný klip',
+        btnDlScad: '⬇ Stáhnout parametrický OpenSCAD (.scad)',
+        exportedScad: (f) => `OpenSCAD exportován: ${f} (připraven pro Customizer)`,
         exportDefault: 'Všechny STL soubory se generují přímo v prohlížeči v přesném měřítku mm.',
         exported: (f, n) => `Exportováno: ${f} (${n.toLocaleString()} trojúhelníků)`,
         vwStar: '3D Hvězda + Rám', vwHub: 'Pouze středový rám', vwFlat: 'Rozložená tisková podložka', lblExplode: 'Rozklad:',
@@ -1502,7 +1515,555 @@
         }
         return buf;
       }
-      return { computeGeometry, getArmAngleOffset, getTreeParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, rotZ, add, sub, mul, cross, dot, norm };
+      function generateOpenSCAD(cfg, g) {
+        const defaultPart = cfg.treeMode === 'valley' ? 'hub_half' : 'hub_half';
+        const mSp = g.magSpec;
+        return `// =============================================================================
+// StarOne — Parametric 3D Foldable Star & Internal Frame (OpenSCAD Customizer)
+// Generated by StarOne Configurator (https://heernmeester.github.io/starone-configurator/)
+// Compatible with OpenSCAD 2021.01+ and MakerWorld Parametric Model Maker
+// =============================================================================
+
+/* [Part to Generate] */
+// Select which part to render and export as STL
+part = "${defaultPart}"; // [unfolded_point:Star Point (unfolded), unfolded_point_tree_notch:Star Point with Tree Notch (x2 for valley mode), hub_half:Frame Hub Half (print x2), test_arm_half:1-Arm Test-Arm Half (print x2), slide_clip:Loose Slide Clip, assembled_preview:Assembled 3D Preview]
+
+/* [Star Geometry] */
+// Number of star points
+N = ${cfg.N}; // [3:1:9]
+// Outer diameter (mm)
+outer_dia = ${cfg.D}; // [140:10:700]
+// Valley ratio (R_in / R_out)
+valley_ratio = ${cfg.ratio.toFixed(2)}; // [0.22:0.01:0.52]
+// Total star thickness 2H (mm) — set to 0 for automatic 90-deg balanced thickness
+total_thickness = ${cfg.thick}; // [0:1:220]
+
+/* [Point Construction & Options] */
+// Perimeter rib height (mm)
+rim_height = ${cfg.rimH.toFixed(1)}; // [5.0:0.2:16.0]
+// Outer skin & rib thickness (mm)
+wall_thickness = ${cfg.wall.toFixed(1)}; // [0.8:0.1:2.0]
+// Living hinge film thickness (mm — print at 0.20mm layer height)
+hinge_thickness = ${cfg.hinge.toFixed(2)}; // [0.15:0.05:0.40]
+// Add hanging eyelet at the tip of Face 0
+use_eyelet = ${cfg.eyelet ? 'true' : 'false'};
+// Add 4x magnet bosses inside each star point
+use_magnets = ${cfg.magnets ? 'true' : 'false'};
+
+/* [Frame Hub & Clips] */
+// Frame attachment style
+hub_mode = "${cfg.hubMode}"; // [clip:4-Corner Clip-Hub (no glue/magnets), magnet:Magnet / Glue Hub]
+// Fastening screw through-hole diameter (mm — 0 for none, 2.7=M2.5, 3.2=M3, 4.2=M4)
+screw_dia = ${cfg.screwDia}; // [0, 2.7, 3.2, 4.2]
+// Add stiffening cross-bridge + screw hole between each arm's side beams
+arm_bridge = ${cfg.armBridge !== false ? 'true' : 'false'};
+// Clip clamping slot width (mm — calibrated to 2.00mm for twin 1.0mm ribs)
+clip_slot = ${cfg.slot.toFixed(2)}; // [1.50:0.05:3.40]
+// Arm beam width / stiffness (mm)
+arm_width = ${cfg.armW.toFixed(1)}; // [3.5:0.5:7.5]
+
+/* [Christmas Tree Topper] */
+// Tree topper socket position
+tree_mode = "${cfg.treeMode}"; // [none:None (standard star), valley:Between 2 points (in valley - ideal for odd N), point:On a point (replaces bottom point - ideal for even N)]
+// Socket bottom inner diameter (mm)
+tree_dia = ${cfg.treeDia}; // [14:1:36]
+// Socket extension below star valley (mm)
+tree_len = ${cfg.treeLen}; // [25:5:110]
+
+/* [Preview] */
+// Explode distance (%) for assembled_preview only
+explode_pct = ${cfg.explode}; // [0:1:100]
+
+/* [Hidden] */
+$fn = 36;
+hinge_gap = 0.30; // Constant parallel gap between faces all the way to the tip
+
+alpha_deg = 180 / N;
+Rout = outer_dia / 2;
+Rin = Rout * valley_ratio;
+H90 = (Rout * Rin * sin(alpha_deg)) / max(1, Rout - Rin * cos(alpha_deg));
+H = (total_thickness <= 0 ? H90 : total_thickness / 2);
+
+T3  = [Rout, 0, 0];
+VL3 = [Rin * cos(alpha_deg),  Rin * sin(alpha_deg), 0];
+VR3 = [Rin * cos(alpha_deg), -Rin * sin(alpha_deg), 0];
+PF3 = [0, 0,  H];
+PB3 = [0, 0, -H];
+
+_n_raw = cross(VL3 - T3, PF3 - T3);
+_n_u = _n_raw / norm(_n_raw);
+nFL = (_n_u[2] < 0) ? -_n_u : _n_u;
+nx = nFL[0]; ny = nFL[1]; nz = nFL[2];
+
+Lv = norm(T3 - VL3);
+Lp = norm(T3 - PF3);
+Lb = norm(VL3 - PF3);
+apex_deg  = acos(max(-1, min(1, (Lv*Lv + Lp*Lp - Lb*Lb) / (2 * Lv * Lp))));
+front_deg = 2 * acos(min(1, abs(ny)));
+side_deg  = 2 * acos(min(1, abs(nz)));
+miter_deg = asin(max(0.05, min(0.95, -nx * sin(alpha_deg) + ny * cos(alpha_deg))));
+
+rhsOut = nx * Rout;
+rhsRim = rhsOut - rim_height;
+innerValleyR = max(8, rhsRim / (nx * cos(alpha_deg) + ny * sin(alpha_deg)));
+innerPeakH   = max(6, rhsRim / nz);
+innerTipX    = max(innerValleyR + 10, Rout - rim_height / nx);
+
+// Hub & clip geometry with exact diamond sliding-entry clearance
+hubRBot = max(14, innerValleyR - 2.6);
+hubH    = min(5.5, max(3.8, innerPeakH * 0.17));
+hubRTop = max(11, (rhsRim - 0.55 - nz * hubH) / (nx * cos(alpha_deg) + ny * sin(alpha_deg)) - 0.4);
+rScrew  = screw_dia / 2;
+minRingWall = rScrew > 0 ? max(5.5, (rScrew + 1.5) * (1 + cos(alpha_deg)) / cos(alpha_deg)) : 5.5;
+hubRIn  = max(5.0, min(hubRTop - minRingWall, hubRTop * cos(alpha_deg) - 3.5, hubRBot * 0.64));
+
+baseValY = innerValleyR * sin(alpha_deg);
+halfSlot = clip_slot / 2;
+zBeamH   = min(4.4, max(halfSlot + 1.5, min(hubH * 0.76, innerPeakH * 0.19)));
+sideJawDepth = min(4.6, max(2.3, min(rim_height * 0.44, baseValY * 0.25)));
+topJawH      = min(4.6, max(2.3, min(rim_height * 0.44, innerPeakH * 0.22)));
+yOutJ    = halfSlot + 1.75;
+effArmW  = min(arm_width, max(2.2, baseValY * 0.36));
+
+xBeamLim   = max(innerValleyR * cos(alpha_deg) + 12, (rhsRim - nz * zBeamH - ny * 0.9) / nx);
+ySideTipMax = max(1.0, baseValY * (1 - (zBeamH + 0.4) / max(6, innerPeakH)) - sideJawDepth - 1.0);
+xSideReq   = (rhsRim - ny * ySideTipMax) / nx;
+sideLenMax = min(18, max(6.5, Rout * 0.085));
+xSideStart = max(innerValleyR * cos(alpha_deg) + 5, min(xBeamLim - 6.5, xSideReq));
+xSideEnd   = min(xBeamLim, xSideStart + sideLenMax);
+
+zTopTipMax = max(2.0, innerPeakH * (1 - (yOutJ + 0.5) / max(5, baseValY)) - topJawH - 1.0);
+xTopReq    = (rhsRim - nz * zTopTipMax) / nx;
+topLenMax  = min(17, max(6.5, Rout * 0.08));
+xTopStart  = max(hubRBot * cos(alpha_deg) + 3.5, innerValleyR * cos(alpha_deg) + 2.5, min(xBeamLim - 6.5, xTopReq));
+xTopEnd    = min(xBeamLim - 0.5, xTopStart + topLenMax);
+
+// Tree-topper socket parameters
+rInBot  = tree_dia / 2;
+rInTop  = max(4.5, rInBot - 2.8);
+treeWall = 2.8;
+rOutBot = rInBot + treeWall;
+rOutTop = rInTop + treeWall;
+openHub = hubRIn > rInTop + 1.2;
+xTreeTop = openHub ? -(hubRIn + 0.4) : -(hubRBot * 0.94);
+xTreeBot = -(Rin + tree_len);
+xTreeMid = min(xTreeTop - 2.0, -(hubRBot + 4.0));
+
+angOff_deg = (tree_mode == "valley") ? ((N % 2 == 1) ? 0 : alpha_deg)
+           : (tree_mode == "point")  ? ((N % 2 == 1) ? 180 : 0)
+           : 0;
+
+// Adaptive magnet sizing (calibrated to current star size; auto-scales on tiny stars)
+mag_dia   = ${mSp.dia};
+mag_h     = ${mSp.h};
+mag_rPad  = ${mSp.rPad};
+mag_rBoss = ${mSp.rBoss};
+mag_back  = ${mSp.back};
+mag_u     = ${g.magU.toFixed(3)};
+mag_v     = ${g.magV.toFixed(3)};
+bossDepth = min(rim_height + 0.5, max(wall_thickness + mag_h + 0.8, rim_height * 0.72));
+padDepth  = bossDepth + 0.25;
+pOutMag   = T3 + (VL3 - T3) * mag_u + (PF3 - T3) * mag_v;
+
+// --- Math helpers ---
+function yTip(x)    = (rhsRim - nx * x) / ny;
+function zTip(x)    = (rhsRim - nx * x) / nz;
+function yWall(x,z) = (rhsRim - nx * x - nz * z) / ny;
+function rTreeOutAt(xVal) = let(t = max(0, min(1, (xVal - xTreeTop) / (xTreeBot - xTreeTop)))) rOutTop + (rOutBot - rOutTop) * t;
+
+function _line_off(P, Q, d) =
+    let(dx = Q[0] - P[0], dy = Q[1] - P[1], l = norm([dx, dy]), nx2 = -dy / l, ny2 = dx / l)
+    [nx2, ny2, nx2 * (P[0] + nx2 * d) + ny2 * (P[1] + ny2 * d)];
+
+function _line_int(L1, L2) =
+    let(det = L1[0] * L2[1] - L1[1] * L2[0])
+    [(L1[2] * L2[1] - L1[1] * L2[2]) / det, (L1[0] * L2[2] - L1[2] * L2[0]) / det];
+
+function inset_tri(A, B, C, dAB, dBC, dCA) =
+    let(lAB = _line_off(A, B, dAB), lBC = _line_off(B, C, dBC), lCA = _line_off(C, A, dCA))
+    [_line_int(lCA, lAB), _line_int(lAB, lBC), _line_int(lBC, lCA)];
+
+function _build_faces(fi, curAng, curTip) =
+    fi >= 4 ? [] :
+    let(
+        a0 = curAng, a1 = curAng + apex_deg, isV = (fi % 2 == 0),
+        lenA = isV ? Lv : Lp, lenB = isV ? Lp : Lv,
+        pA = [curTip[0] + lenA * cos(a0), curTip[1] + lenA * sin(a0)],
+        pB = [curTip[0] + lenB * cos(a1), curTip[1] + lenB * sin(a1)],
+        nextTip = [curTip[0] - sin(a1) * hinge_gap, curTip[1] + cos(a1) * hinge_gap]
+    )
+    concat([[fi, isV, a0, a1, curTip, pA, pB]], _build_faces(fi + 1, a1, nextTip));
+
+faces2D = _build_faces(0, 0, [0, 0]);
+
+function _notch_uv_pt(th, r0, it) =
+    let(
+        u = (r0 / max(4, Rout * sin(alpha_deg))) * cos(th),
+        v = (r0 / max(4, H)) * sin(th),
+        dAx = Rin + u * (Rout * cos(alpha_deg) - Rin) - v * Rin,
+        rNext = rTreeOutAt(-dAx) + 0.65
+    )
+    it <= 1 ? [min(0.62, u), min(0.68, v)] : _notch_uv_pt(th, rNext, it - 1);
+
+notchUV = [for (i = [0 : 6]) _notch_uv_pt(90 * i / 6, rTreeOutAt(-Rin) + 0.65, 3)];
+
+// --- Exact CW-from-outside polyhedron loft helpers ---
+function _tri_cw(pts, i0, i1, i2, cen) =
+    let(p = pts[i0], q = pts[i1], r = pts[i2], fc = (p + q + r) / 3, n = cross(q - p, r - p))
+    (n * (fc - cen) > 0) ? [i0, i2, i1] : [i0, i1, i2];
+
+module loft_quad(a, b) {
+    pts = concat(a, b);
+    cen = (a[0]+a[1]+a[2]+a[3]+b[0]+b[1]+b[2]+b[3]) / 8;
+    fcs = [
+        _tri_cw(pts,0,1,2,cen), _tri_cw(pts,0,2,3,cen),
+        _tri_cw(pts,4,5,6,cen), _tri_cw(pts,4,6,7,cen),
+        _tri_cw(pts,0,1,5,cen), _tri_cw(pts,0,5,4,cen),
+        _tri_cw(pts,1,2,6,cen), _tri_cw(pts,1,6,5,cen),
+        _tri_cw(pts,2,3,7,cen), _tri_cw(pts,2,7,6,cen),
+        _tri_cw(pts,3,0,4,cen), _tri_cw(pts,3,4,7,cen)
+    ];
+    polyhedron(points = pts, faces = fcs, convexity = 6);
+}
+
+module loft_tri(a, b) {
+    pts = concat(a, b);
+    cen = (a[0]+a[1]+a[2]+b[0]+b[1]+b[2]) / 6;
+    fcs = [
+        _tri_cw(pts,0,1,2,cen), _tri_cw(pts,3,4,5,cen),
+        _tri_cw(pts,0,1,4,cen), _tri_cw(pts,0,4,3,cen),
+        _tri_cw(pts,1,2,5,cen), _tri_cw(pts,1,5,4,cen),
+        _tri_cw(pts,2,0,3,cen), _tri_cw(pts,2,3,5,cen)
+    ];
+    polyhedron(points = pts, faces = fcs, convexity = 6);
+}
+
+module orient_to(p0, p1) {
+    v = p1 - p0; L = norm(v);
+    if (L > 1e-6) {
+        az = atan2(v[1], v[0]);
+        el = acos(max(-1, min(1, v[2] / L)));
+        translate(p0) rotate([0, 0, az]) rotate([0, el, 0]) children();
+    }
+}
+
+// =============================================================================
+// 1. UNFOLDED STAR POINT (exact parallel 0.30mm living hinge + dihedral bevels)
+// =============================================================================
+module unfolded_point(tree_notch = false) {
+    zH = hinge_thickness;
+    zS = max(zH + 0.4, wall_thickness);
+    zR = rim_height;
+    kPeak = 1 / tan(front_deg / 2);
+    kVal  = 1 / tan(side_deg / 2);
+    kBase = -tan(miter_deg);
+    tPeak = wall_thickness * sqrt(1 + kPeak * kPeak);
+    tVal  = wall_thickness * sqrt(1 + kVal  * kVal);
+    tBase = wall_thickness * sqrt(1 + kBase * kBase);
+    dzS = zS - zH;
+    dzR = zR - zH;
+
+    union() {
+        for (f = faces2D) {
+            fi = f[0]; isV = f[1]; T = f[4]; A = f[5]; B = f[6];
+            k0 = isV ? kVal : kPeak; k2 = isV ? kPeak : kVal;
+            t0 = isV ? tVal : tPeak; t2 = isV ? tPeak : tVal;
+            outSkin = inset_tri(T, A, B, k0*dzS, kBase*dzS, k2*dzS);
+            outTop  = inset_tri(T, A, B, k0*dzR, kBase*dzR, k2*dzR);
+            inSkin  = inset_tri(T, A, B, k0*dzS+t0, kBase*dzS+tBase, k2*dzS+t2);
+            inTop   = inset_tri(T, A, B, k0*dzR+t0, kBase*dzR+tBase, k2*dzR+t2);
+            notchThis = tree_notch && (fi == 0 || fi == 3);
+
+            difference() {
+                union() {
+                    // Base film (Z=0..zH) + exact dihedral-beveled skin (Z=zH..zS)
+                    linear_extrude(height = zH + 0.01) polygon([T, A, B]);
+                    loft_tri(
+                        [[T[0],T[1],zH], [A[0],A[1],zH], [B[0],B[1],zH]],
+                        [[outSkin[0][0],outSkin[0][1],zS], [outSkin[1][0],outSkin[1][1],zS], [outSkin[2][0],outSkin[2][1],zS]]
+                    );
+                    // Raised perimeter ribs (Z=zS..zR)
+                    for (e = [0 : 2]) {
+                        e2 = (e + 1) % 3;
+                        loft_quad(
+                            [[outSkin[e][0],outSkin[e][1],zS-0.01], [inSkin[e][0],inSkin[e][1],zS-0.01], [inTop[e][0],inTop[e][1],zR], [outTop[e][0],outTop[e][1],zR]],
+                            [[outSkin[e2][0],outSkin[e2][1],zS-0.01], [inSkin[e2][0],inSkin[e2][1],zS-0.01], [inTop[e2][0],inTop[e2][1],zR], [outTop[e2][0],outTop[e2][1],zR]]
+                        );
+                    }
+                    // Optional magnet boss
+                    if (use_magnets) {
+                        V2 = isV ? A : B; P2 = isV ? B : A;
+                        mc = T + (V2 - T) * mag_u + (P2 - T) * mag_v;
+                        translate([mc[0], mc[1], zS - 0.2])
+                            difference() {
+                                cylinder(h = bossDepth - zS + 0.2, r = mag_rBoss, $fn = 32);
+                                translate([0, 0, max(0.4, bossDepth - zS + 0.2 - mag_h)])
+                                    cylinder(h = mag_h + 1, d = mag_dia, $fn = 32);
+                            }
+                    }
+                }
+                // Elliptical valley notch cutout for Christmas tree topper (valley mode)
+                if (notchThis) {
+                    V2 = (fi == 0) ? A : B;
+                    P2 = (fi == 0) ? B : A;
+                    // Extend slightly past V2 for clean boolean cut
+                    vOut = V2 + (V2 - T) * 0.15 + (V2 - P2) * 0.15;
+                    arcPts = [for (uv = notchUV) V2 + (T - V2) * uv[0] + (P2 - V2) * uv[1]];
+                    translate([0, 0, -1])
+                        linear_extrude(height = zR + 3)
+                            polygon(concat([vOut], arcPts));
+                }
+            }
+        }
+        // 3 parallel continuous living-hinge ribbons (Z=0..zH) all the way to the tip
+        for (fi = [0 : 2]) {
+            f0 = faces2D[fi]; f1 = faces2D[fi + 1];
+            linear_extrude(height = zH)
+                polygon([f0[4], f0[6], f1[5], f1[4]]);
+        }
+        // Optional hanging eyelet on Face 0 tip
+        if (use_eyelet) {
+            t0 = faces2D[0][4];
+            translate([t0[0] - 3.2, t0[1] - 1.2, 0])
+                difference() {
+                    cylinder(h = 2.2, r = 4.2, $fn = 28);
+                    translate([0, 0, -0.5]) cylinder(h = 3.2, r = 1.8, $fn = 24);
+                }
+        }
+    }
+}
+
+// =============================================================================
+// 2. FRAME HUB HALF x2 (print 2 identical halves and bolt together)
+// =============================================================================
+function _beam_sec(x, ys) =
+    let(
+        yOB = max(1.6, yWall(x, 0) - 0.9),
+        yOT = max(0.9, yWall(x, zBeamH) - 0.9),
+        yIB = max(0.5, yOB - effArmW),
+        yIT = max(0.35, yOT - effArmW * 0.85)
+    )
+    [[x, ys * yIB, 0], [x, ys * yOB, 0], [x, ys * yOT, zBeamH], [x, ys * yIT, zBeamH]];
+
+module arm_bridge_block(xMin, xMax, xPref, zH) {
+    bLen = rScrew > 0 ? max(8.0, 2 * rScrew + 4.4) : 5.4;
+    if (arm_bridge && (xMax - xMin >= bLen + 1.0)) {
+        xB = max(xMin + bLen / 2 + 0.5, min(xMax - bLen / 2 - 0.5, xPref));
+        xB0 = xB - bLen / 2; xB1 = xB + bLen / 2;
+        y0 = max(0, yWall(xB0, zH) - 0.85);
+        y1 = max(0, yWall(xB1, zH) - 0.85);
+        if (min(y0, y1) >= 2.0) {
+            difference() {
+                loft_quad(
+                    [[xB0, -y0, 0], [xB1, -y1, 0], [xB1, -y1, zH], [xB0, -y0, zH]],
+                    [[xB0,  y0, 0], [xB1,  y1, 0], [xB1,  y1, zH], [xB0,  y0, zH]]
+                );
+                if (rScrew > 0 && min(y0, y1) >= rScrew + 1.4)
+                    translate([xB, 0, -1]) cylinder(h = zH + 2, d = screw_dia, $fn = 24);
+            }
+        }
+    }
+}
+
+module single_arm() {
+    if (hub_mode == "clip") {
+        xBeamStart = hubRBot * cos(alpha_deg) - 2.0;
+        xC0 = xSideStart; xC1 = xSideEnd - 2.0; xC2 = xSideEnd;
+        xT0 = xTopStart;  xT1 = xTopEnd  - 2.0; xT2 = xTopEnd;
+        for (ys = [-1, 1]) {
+            // Sloped trapezoidal side beams
+            if (xC0 - xBeamStart > 0.5) loft_quad(_beam_sec(xBeamStart, ys), _beam_sec(xC0, ys));
+            if (xC2 - xC0 > 0.5)        loft_quad(_beam_sec(xC0, ys), _beam_sec(xC2, ys));
+            // Side clip jaws
+            y0In = max(0.8, yWall(xC0, zBeamH) - 1.2); y0Mid = yTip(xC0) + sideJawDepth * 0.72; y0Out = yTip(xC0) + sideJawDepth;
+            y1In = max(0.8, yWall(xC1, zBeamH) - 1.2); y1Mid = yTip(xC1) + sideJawDepth * 0.72; y1Out = yTip(xC1) + sideJawDepth;
+            y2In = max(0.6, yWall(xC2, zBeamH) - 1.2); y2Out = yTip(xC2) + sideJawDepth * 0.65;
+            zJTop = max(halfSlot + 1.1, zBeamH - 0.25); zJOut = max(halfSlot + 0.95, zBeamH - 0.4);
+            loft_quad([[xC0,ys*y0In,halfSlot],[xC0,ys*y0Mid,halfSlot],[xC0,ys*y0Mid,zJTop],[xC0,ys*y0In,zBeamH]],
+                      [[xC1,ys*y1In,halfSlot],[xC1,ys*y1Mid,halfSlot],[xC1,ys*y1Mid,zJTop],[xC1,ys*y1In,zBeamH]]);
+            loft_quad([[xC0,ys*(y0Mid-0.2),halfSlot],[xC0,ys*y0Out,halfSlot+0.5],[xC0,ys*y0Out,zJOut],[xC0,ys*(y0Mid-0.2),zJTop]],
+                      [[xC1,ys*(y1Mid-0.2),halfSlot],[xC1,ys*y1Out,halfSlot+0.5],[xC1,ys*y1Out,zJOut],[xC1,ys*(y1Mid-0.2),zJTop]]);
+            loft_quad([[xC1-0.2,ys*y1In,halfSlot],[xC1-0.2,ys*y1Out,halfSlot+0.5],[xC1-0.2,ys*y1Out,zJOut],[xC1-0.2,ys*y1In,zBeamH]],
+                      [[xC2,ys*y2In,halfSlot+0.45],[xC2,ys*y2Out,halfSlot+0.75],[xC2,ys*y2Out,zJOut],[xC2,ys*y2In,zBeamH]]);
+            // Diagonal strut to top/bottom clip
+            zT0 = zTip(xT0); zT1 = zTip(xT1);
+            xStr0 = min(xT1 - 3.0, xT0 - 1.2);
+            yBO0 = max(0.9, yWall(xStr0, zBeamH) - 0.9); yBI0 = max(0.35, yBO0 - effArmW * 0.7);
+            yBO1 = max(0.9, yWall(xT1 - 1.2, zBeamH) - 0.9); yBI1 = max(0.35, yBO1 - effArmW * 0.7);
+            ySTOut0 = min(yOutJ, max(1.15, yWall(xT0, zT0 - 1.5) - 0.9));
+            ySTOut1 = min(yOutJ, max(1.15, yWall(xT1, zT1 - 1.5) - 0.9));
+            ySTIn0 = min(ySTOut0 - 0.4, 1.0); ySTIn1 = min(ySTOut1 - 0.4, 1.0);
+            if (xT1 - 1.2 - xStr0 > 1.0 && zT0 - 2.4 > zBeamH + 0.5)
+                loft_quad([[xStr0,ys*yBI0,zBeamH*0.45],[xT1-1.2,ys*yBI1,zBeamH*0.45],[xT1-1.2,ys*yBO1,zBeamH],[xStr0,ys*yBO0,zBeamH]],
+                          [[xT0,ys*ySTIn0,zT0-2.4],[xT1,ys*ySTIn1,zT1-2.4],[xT1,ys*ySTOut1,zT1-1.5],[xT0,ys*ySTOut0,zT0-1.5]]);
+            // Top/bottom clip jaws
+            zA0 = zT0 - 2.1; zAM = zT0 + topJawH * 0.68; zA1 = zT0 + topJawH;
+            zB0 = zT1 - 2.1; zBM = zT1 + topJawH * 0.68; zB1 = zT1 + topJawH;
+            zC0 = zTip(xT2) - 2.1; zC1 = zTip(xT2) + topJawH * 0.68;
+            loft_quad([[xT0,ys*halfSlot,zA0],[xT0,ys*yOutJ,zA0],[xT0,ys*(yOutJ+0.1),zAM],[xT0,ys*halfSlot,zAM]],
+                      [[xT1,ys*halfSlot,zB0],[xT1,ys*yOutJ,zB0],[xT1,ys*(yOutJ+0.1),zBM],[xT1,ys*halfSlot,zBM]]);
+            loft_quad([[xT0,ys*halfSlot,zAM-0.2],[xT0,ys*(yOutJ+0.1),zAM-0.2],[xT0,ys*(yOutJ+0.15),zA1],[xT0,ys*(halfSlot+0.7),zA1]],
+                      [[xT1,ys*halfSlot,zBM-0.2],[xT1,ys*(yOutJ+0.1),zBM-0.2],[xT1,ys*(yOutJ+0.15),zB1],[xT1,ys*(halfSlot+0.7),zB1]]);
+            loft_quad([[xT1-0.2,ys*halfSlot,zB0],[xT1-0.2,ys*(yOutJ+0.1),zB0],[xT1-0.2,ys*(yOutJ+0.15),zB1],[xT1-0.2,ys*(halfSlot+0.7),zB1]],
+                      [[xT2,ys*(halfSlot+0.65),zC0],[xT2,ys*yOutJ,zC0],[xT2,ys*yOutJ,zC1],[xT2,ys*(halfSlot+0.95),zC1]]);
+        }
+        // Top clip spine
+        zSp0 = zTip(xT0) - 2.1; zSp1 = zTip(xT1) - 2.1;
+        loft_quad([[xT0,-yOutJ,zSp0-1.6],[xT0,yOutJ,zSp0-1.6],[xT0,yOutJ,zSp0+0.2],[xT0,-yOutJ,zSp0+0.2]],
+                  [[xT1,-yOutJ,zSp1-1.6],[xT1,yOutJ,zSp1-1.6],[xT1,yOutJ,zSp1+0.2],[xT1,-yOutJ,zSp1+0.2]]);
+        arm_bridge_block(xBeamStart + 1.5, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH);
+    } else {
+        // Magnet / Glue Hub arm
+        zFH = min(4.0, zBeamH);
+        xF0 = hubRBot * cos(alpha_deg) - 1.5;
+        xF1 = min(xBeamLim - 2.0, xF0 + min(32, Rout * 0.16));
+        for (ys = [-1, 1]) {
+            yOAB = max(1.8, yWall(xF0, 0) - 0.8); yOAT = max(1.0, yWall(xF0, zFH) - 0.8);
+            yIAB = max(0.6, yOAB - effArmW);      yIAT = max(0.4, yOAT - effArmW * 0.85);
+            yOBB = max(1.6, yWall(xF1, 0) - 0.8); yOBT = max(0.9, yWall(xF1, zFH) - 0.8);
+            yIBB = max(0.5, yOBB - effArmW*0.85); yIBT = max(0.35, yOBT - effArmW * 0.8);
+            loft_quad([[xF0,ys*yIAB,0],[xF0,ys*yOAB,0],[xF0,ys*yOAT,zFH],[xF0,ys*yIAT,zFH]],
+                      [[xF1,ys*yIBB,0],[xF1,ys*yOBB,0],[xF1,ys*yOBT,zFH],[xF1,ys*yIBT,zFH]]);
+            nF = [nx, ys * ny, nz];
+            pOut = [pOutMag[0], ys * abs(pOutMag[1]), pOutMag[2]];
+            pPad = pOut - nF * padDepth;
+            pBak = pPad - nF * mag_back;
+            padFloor = max(0.6, mag_back - mag_h);
+            orient_to(pBak, pPad)
+                difference() {
+                    cylinder(h = mag_back, r = mag_rPad, $fn = 28);
+                    translate([0, 0, padFloor]) cylinder(h = mag_h + 1, d = mag_dia, $fn = 28);
+                }
+            rPed = max(1.5, mag_rPad * 0.56);
+            pedTop = pPad - nF * (mag_back * 0.65);
+            pedMaxY = max(0.5, yWall(pedTop[0], 0) - rPed - 1.0);
+            pedBot = [pedTop[0], ys * min(pedMaxY, max(0.5, abs(pedTop[1]))), 0];
+            orient_to(pedBot, pedTop) cylinder(h = norm(pedTop - pedBot), r1 = rPed, r2 = rPed * 0.92, $fn = 20);
+        }
+        arm_bridge_block(xF0 + 1.5, xF1 - 1.0, xF0 + (xF1 - xF0) * 0.55, zFH);
+    }
+}
+
+module hub_half(only_one_arm = false) {
+    rHole = (hubRIn + min(hubRBot, hubRTop) * cos(alpha_deg)) / (1 + cos(alpha_deg));
+    canFitScrew = (rScrew > 0) && ((rHole - hubRIn) >= (rScrew + 1.0));
+    flOut = rScrew > 0 ? max(6.8, 2 * rScrew + 3.6) : 3.8;
+    hasTree = (!only_one_arm) && (tree_mode != "none");
+    treeLenTot = abs(xTreeBot - xTreeTop);
+
+    difference() {
+        union() {
+            // Central tapered N-gon hub ring (clipped to sector for test_arm_half)
+            intersection() {
+                rotate([0, 0, (only_one_arm ? 0 : angOff_deg) + alpha_deg])
+                    cylinder(h = hubH, r1 = hubRBot, r2 = hubRTop, $fn = N);
+                if (only_one_arm) {
+                    wA = alpha_deg + 16;
+                    translate([0, 0, -1]) linear_extrude(height = hubH + 2)
+                        polygon([[0,0], [hubRBot*2*cos(-wA), hubRBot*2*sin(-wA)], [hubRBot*2, 0], [hubRBot*2*cos(wA), hubRBot*2*sin(wA)]]);
+                }
+            }
+            // Arms
+            armCount = only_one_arm ? 1 : N;
+            for (k = [0 : armCount - 1]) {
+                ang = k * (360 / N) + (only_one_arm ? 0 : angOff_deg);
+                normA = ((ang % 360) + 360) % 360;
+                if (!(hasTree && tree_mode == "point" && abs(normA - 180) < 1))
+                    rotate([0, 0, ang]) single_arm();
+            }
+            // Christmas tree topper outer tapered cylinder + clamping flanges
+            if (hasTree) {
+                translate([xTreeTop, 0, 0]) rotate([0, -90, 0])
+                    cylinder(h = treeLenTot, r1 = rOutTop, r2 = rOutBot, $fn = 36);
+                translate([xTreeBot + 4.5, 0, 0]) rotate([0, -90, 0])
+                    cylinder(h = 4.5, r = rOutBot + 1.8, $fn = 36);
+                for (ys = [-1, 1]) {
+                    loft_quad(
+                        [[xTreeMid, ys*(rOutTop-1.0), 0], [xTreeMid, ys*(rOutTop+flOut), 0], [xTreeMid, ys*(rOutTop+flOut), 3.4], [xTreeMid, ys*(rOutTop-1.0), 3.4]],
+                        [[xTreeBot, ys*(rOutBot-1.0), 0], [xTreeBot, ys*(rOutBot+flOut), 0], [xTreeBot, ys*(rOutBot+flOut), 3.4], [xTreeBot, ys*(rOutBot-1.0), 3.4]]
+                    );
+                }
+            }
+        }
+        // Central open chamber
+        translate([0, 0, -1]) cylinder(h = hubH + 2, r = hubRIn, $fn = 48);
+        // Valley corner screw through-holes
+        if (canFitScrew) {
+            rTreeClr = rOutBot + rScrew + 1.4;
+            valleys = only_one_arm ? [-alpha_deg, alpha_deg] : [for (k = [0 : N - 1]) angOff_deg + alpha_deg + k * (360 / N)];
+            for (vA = valleys) {
+                wx = rHole * cos(vA); wy = rHole * sin(vA);
+                if (!(hasTree && wx < 0 && abs(wy) < rTreeClr))
+                    translate([wx, wy, -1]) cylinder(h = hubH + 2, d = screw_dia, $fn = 24);
+            }
+        }
+        // Tree topper inner tapered bore + flange screw holes (guarantees 100% open bore!)
+        if (hasTree) {
+            translate([xTreeTop + 2.0, 0, 0]) rotate([0, -90, 0])
+                cylinder(h = treeLenTot + 4.0, r1 = rInTop, r2 = rInBot, $fn = 36);
+            if (rScrew > 0) {
+                xH = (xTreeMid + xTreeBot) * 0.5;
+                yH = (rOutTop + rOutBot) * 0.5 + flOut * 0.5;
+                for (ys = [-1, 1])
+                    translate([xH, ys * yH, -1]) cylinder(h = 6, d = screw_dia, $fn = 24);
+            }
+        }
+        // Keep Z >= 0 razor-flat on print bed
+        translate([-500, -500, -100]) cube([1000, 1000, 100]);
+    }
+}
+
+// =============================================================================
+// 3. LOOSE SLIDE CLIP (calibrated spring U-clip)
+// =============================================================================
+module slide_clip() {
+    halfThroat = max(0.75, (clip_slot - 0.06) / 2);
+    halfInner  = halfThroat + 0.14;
+    rSpIn  = halfInner + 0.08;
+    rSpOut = rSpIn + 1.85;
+    ySp = rSpOut;
+    right = concat(
+        [for (i = [0 : 12]) let(a = -90 + 90 * i / 12) [rSpOut * cos(a), ySp + rSpOut * sin(a)]],
+        [[rSpOut, ySp+3.5], [rSpOut+0.2, ySp+5.8], [rSpOut-0.1, ySp+6.3], [halfThroat+1.2, ySp+6.3],
+         [halfThroat, ySp+4.5], [halfThroat, ySp+3.9], [halfInner, ySp+2.9], [rSpIn, ySp]],
+        [for (i = [1 : 10]) let(a = -90 * i / 10) [rSpIn * cos(a), ySp + rSpIn * sin(a)]]
+    );
+    left = [for (i = [len(right) - 2 : -1 : 1]) [-right[i][0], right[i][1]]];
+    linear_extrude(height = 22) polygon(concat(right, left));
+}
+
+// =============================================================================
+// 4. ASSEMBLED 3D PREVIEW
+// =============================================================================
+module assembled_preview() {
+    color("#3b82f6") hub_half(false);
+    color("#60a5fa") rotate([180, 0, 0]) hub_half(false);
+    expD = (explode_pct / 100) * (Rout * 0.42);
+    %for (k = [0 : N - 1]) {
+        ang = k * (360 / N) + angOff_deg;
+        normA = ((ang % 360) + 360) % 360;
+        if (!(tree_mode == "point" && abs(normA - 180) < 1))
+            rotate([0, 0, ang]) translate([expD, 0, 0])
+                polyhedron(
+                    points = [T3, VL3, PF3, VR3, PB3],
+                    faces  = [[0,2,1], [0,3,2], [0,4,3], [0,1,4], [1,2,3,4]]
+                );
+    }
+}
+
+// =============================================================================
+// DISPATCH
+// =============================================================================
+if (part == "unfolded_point")                 unfolded_point(false);
+else if (part == "unfolded_point_tree_notch") unfolded_point(true);
+else if (part == "hub_half")                  hub_half(false);
+else if (part == "test_arm_half")             hub_half(true);
+else if (part == "slide_clip")                slide_clip();
+else if (part == "assembled_preview")         assembled_preview();
+`;
+      }
+
+      return { computeGeometry, getArmAngleOffset, getTreeParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
     })();
 
     const el = id => document.getElementById(id);
@@ -1739,11 +2300,20 @@
       el('exportMsg').textContent = I18N[currentLang].exported(filename, tris.length);
     }
 
+    function downloadText(text, filename) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      el('exportMsg').textContent = I18N[currentLang].exportedScad(filename);
+    }
+
     el('dlPoint').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, false), `StarOne_Point_N${c.N}_D${c.D}x${c.thick}.stl`, `StarOne Point N=${c.N}`); });
     el('dlPointNotch').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, true), `StarOne_Point_TreeNotch_N${c.N}_D${c.D}x${c.thick}_Tree${c.treeDia}mm_x2.stl`, `StarOne TreeNotch Point N=${c.N}`); });
     el('dlHub').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); const tTag = c.treeMode !== 'none' ? `_Tree-${c.treeMode}-${c.treeDia}mm` : ''; downloadSTL(StarEngine.buildHubHalfMesh(c, g, false, +1), `StarOne_Hub_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${tTag}_x2.stl`, `StarOne Hub N=${c.N}`); });
     el('dlTestArm').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildHubHalfMesh(c, g, true, +1), `StarOne_TestArm_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}_x2.stl`, `StarOne TestArm N=${c.N}`); });
     el('dlClip').addEventListener('click', () => { const c = getCfg(); downloadSTL(StarEngine.buildSchuifClipMesh(c), `StarOne_SlideClip_${c.slot.toFixed(2)}mm.stl`, `StarOne Clip`); });
+    el('dlScad').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadText(StarEngine.generateOpenSCAD(c, g), `StarOne_N${c.N}_D${c.D}x${c.thick}.scad`); });
 
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
     document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', update));
