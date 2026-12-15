@@ -22,6 +22,9 @@ Open the live configurator via **GitHub Pages**, adjust the sliders, inspect the
 In 2025 I used Fusion3600 to create StarOne, a lighted 5 pointed star. The final assembly was a bit clumsy and not to my liking. In 2026 I drew a framework with magnets in Fusion360 to solve this problem. This worked perfectly. No messy glue-ups and instant good fit. 
 However the non-LED version was not scalable anymore. As I am not a very good CAD user, and also not a good programmer I used an AI-agent to help me code a new frame, based on my original drawings. This is what you are looking at now.
 
+## Printables App
+- https://www.printables.com/app/VNdqb74
+
 ## Related Models (AI-free)
 - [StarOne — Lighted Version on Printables](https://www.printables.com/model/1477320-starone-a-twinkle-twinkle-little-star)
 - [StarOne — Non-lit Version on Printables](https://www.printables.com/model/1485492-starone-a-foldable-star)
