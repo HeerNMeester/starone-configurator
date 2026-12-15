@@ -1,4 +1,4 @@
-// Regression test for StarOne Configurator — verifies all 5 presets,
+// Regression test for StarOne Configurator — verifies all 4 presets (+ magnet mode),
 // 6-language I18N parity, watertight hub meshes, and OpenSCAD export.
 // Usage: node test_presets.js
 
@@ -42,8 +42,7 @@ const I18N = vm.runInNewContext('(' + extractConst(fullScript, 'I18N') + ')');
 const StarEngine = vm.runInNewContext(extractConst(fullScript, 'StarEngine'));
 
 const PRESETS = {
-  noled5: { N: 5, D: 400, ratio: 0.30, thick: 93,  rimH: 10.2, wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
-  led5:   { N: 5, D: 400, ratio: 0.30, thick: 120, rimH: 10.2, wall: 1.2, hinge: 0.20, eyelet: false, magnets: true,  hubMode: 'magnet', screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
+  star5:  { N: 5, D: 400, ratio: 0.30, thick: 93,  rimH: 10.2, wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
   star6:  { N: 6, D: 360, ratio: 0.32, thick: 74,  rimH: 9.6,  wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
   star8:  { N: 8, D: 420, ratio: 0.34, thick: 68,  rimH: 9.6,  wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
   mini5:  { N: 5, D: 240, ratio: 0.32, thick: 58,  rimH: 8.0,  wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 }
