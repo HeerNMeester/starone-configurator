@@ -1,0 +1,22 @@
+# StarOne — Parametric 3D Star & Frame Configurator
+
+👉 **[Open Live Configurator](https://heernmeester.github.io/starone-configurator/)**
+
+Interactive, 100% browser-based parametric CAD configurator for foldable 3D stars (**3–9 points**) with matching 3D-printable internal frames and instant **Binary STL** export.
+
+## Features
+- **Parametric Star Geometry:** Configure point count (`N = 3–9`), outer diameter (`140–700 mm`), valley ratio, total thickness (with **Auto 90°** helper), rib height, skin/rib thickness, and living-hinge thickness.
+- **Exact Living-Hinge Unfolding:** Constant `0.30 mm` parallel hinge gap running cleanly all the way to the tip, with exact per-edge half-dihedral bevels so any thickness folds flush.
+- **Internal Frame Hub (2× identical halves):**
+  - **4-Corner Clip-Hub** (no glue or magnets needed, reinforced beams + arm cross-bridge with M3/M2.5/M4 screw holes)
+  - **Magnet / Glue Hub** (automatically solves non-colliding magnet placement and adapts magnet size `Ø 6×3` → `5×2` → `4×2` → `3×1.5 mm` for compact stars)
+  - **1-Arm Test-Arm Half x2** & **Loose Slide Clip** STL exports for quick fit calibration
+- **Christmas Tree Topper Mount:** Place a tapered topper socket either **between 2 points** (automatically opens the hub bore and generates the matching **Tree-Notch Point x2** STL) or **replacing the bottom point**.
+- **6 Languages:** English (default), Nederlands, Deutsch, Français, Español, Čeština.
+- **100% Client-Side:** No backend, no external CAD libraries—all Binary STLs are generated directly in your browser at exact millimeter scale.
+
+## Usage
+Open the live configurator via **GitHub Pages**, adjust the sliders, inspect the 3D Star, Frame Hub, or Unfolded Print Bed views, and click the STL export buttons to download print-ready files.
+
+## Related Models
+- [StarOne — Lighted Version on Printables](https://www.printables.com/model/1477320-starone-a-twinkle-twinkle-little-star)

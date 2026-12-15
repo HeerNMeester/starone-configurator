@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarOne — Parametric 3D Star &amp; Frame Configurator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 0 0 10px 0;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .lang-btn {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      background: #334155;
+    }
+
+    .lang-btn.active {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    .sec {
+      border-top: 1px solid #334155;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      font-size: 12px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    button.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: #10b981;
+      border-color: #059669;
+      color: #052e16;
+      font-weight: 700;
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    button.primary:hover {
+      background: #34d399;
+    }
+
+    button.secondary {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #fff;
+      font-weight: 600;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    button.secondary:hover {
+      background: #3b82f6;
+    }
+
+    .ctrl {
+      margin-bottom: 10px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 3px;
+      gap: 6px;
+    }
+
+    .ctrl-head label {
+      color: #cbd5e1;
+    }
+
+    .val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #38bdf8;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 6px;
+    }
+
+    .chk input {
+      accent-color: #38bdf8;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 500px;
+      cursor: grab;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .stat-tip {
+      position: relative;
+      cursor: help;
+    }
+
+    .stat-tip .tip-ico {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 11px;
+      color: #38bdf8;
+      opacity: 0.85;
+    }
+
+    .stat-tip .tip-box {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      max-width: 85vw;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #020617;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      font-size: 11px;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .stat-tip:hover .tip-box,
+    .stat-tip:focus-within .tip-box {
+      display: block;
+    }
+
+    .stat-k {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .stat-v {
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+    }
+
+    .badge-ok {
+      color: #34d399;
+    }
+
+    .badge-warn {
+      color: #fbbf24;
+    }
+
+    .badge-err {
+      color: #f87171;
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dl-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .legend {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    select {
+      width: 100%;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="panel">
+      <div class="hdr">
+        <h1 data-i18n="title">StarOne Configurator</h1>
+      </div>
+      <div class="lang-bar" id="langBar">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="nl">NL</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="cs">CS</button>
+      </div>
+      <p class="sub" data-i18n="subtitle">Parametric 3D star (3–9 points) + matching frame with instant Binary STL
+        export.</p>
+
+      <h2 data-i18n="secPresets">Presets</h2>
+      <div class="presets">
+        <button onclick="applyPreset('noled5')" data-i18n="prNoled5">NoLED 5-pt (400×93)</button>
+        <button onclick="applyPreset('led5')" data-i18n="prLed5">LED 5-pt (400×120)</button>
+        <button onclick="applyPreset('star6')" data-i18n="prStar6">6-point (360mm)</button>
+        <button onclick="applyPreset('star8')" data-i18n="prStar8">8-point (420mm)</button>
+        <button onclick="applyPreset('mini5')" data-i18n="prMini5">Mini 5-pt (240mm)</button>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="secGeom">Star Geometry</h2>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblN">Number of points (N)</label><span id="vN" class="val">5</span>
+          </div>
+          <input id="pN" type="range" min="3" max="9" step="1" value="5" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblD">Outer diameter</label><span id="vD" class="val">400 mm</span>
+          </div>
+          <input id="pD" type="range" min="140" max="700" step="10" value="400" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblRatio">Valley ratio (R_in / R_out)</label><span id="vRatio"
+              class="val">0.30</span></div>
+          <input id="pRatio" type="range" min="0.22" max="0.52" step="0.01" value="0.30" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label data-i18n="lblThick">Total thickness (2H)</label>
+            <span class="row">
+              <span id="vThick" class="val">93 mm</span>
+              <button id="btnAuto90" style="padding:2px 7px;font-size:11px;" data-i18n="btnAuto90">Auto 90°</button>
+            </span>
+          </div>
+          <input id="pThick" type="range" min="36" max="220" step="1" value="93" />
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="secPoint">Point Construction &amp; Options</h2>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblRimH">Perimeter rib height</label><span id="vRimH"
+              class="val">10.2 mm</span></div>
+          <input id="pRimH" type="range" min="6.0" max="14.0" step="0.2" value="10.2" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblWall">Skin &amp; rib thickness</label><span id="vWall"
+              class="val">1.0 mm</span></div>
+          <input id="pWall" type="range" min="0.8" max="2.0" step="0.1" value="1.0" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblHinge">Living hinge thickness</label><span id="vHinge"
+              class="val">0.20 mm</span></div>
+          <input id="pHinge" type="range" min="0.15" max="0.40" step="0.05" value="0.20" />
+        </div>
+        <label class="chk"><input id="pEyelet" type="checkbox" /> <span data-i18n="chkEyelet">Hanging eyelet at
+            tip</span></label>
+        <label class="chk"><input id="pMagnets" type="checkbox" /> <span data-i18n="chkMagnets">4× magnet bosses (Ø 6×3
+            mm) in point</span></label>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="secHub">Frame Hub &amp; Clips</h2>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblHubMode">Frame type</label></div>
+          <select id="pHubMode">
+            <option value="clip" data-i18n="optClip">4-Corner Clip-Hub (no glue/magnets, reinforced arms)</option>
+            <option value="magnet" data-i18n="optMagnet">Magnet / Glue Hub (angled Ø 6×3 pads)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblScrew">Hub fastening screws</label></div>
+          <select id="pScrew">
+            <option value="3.2" data-i18n="optScrewM3" selected>M3 through-holes (Ø 3.2 mm) — recommended</option>
+            <option value="2.7" data-i18n="optScrewM25">M2.5 through-holes (Ø 2.7 mm)</option>
+            <option value="4.2" data-i18n="optScrewM4">M4 through-holes (Ø 4.2 mm)</option>
+            <option value="0" data-i18n="optScrewNone">None (glue / snap only)</option>
+          </select>
+        </div>
+        <label class="chk"><input id="pArmBridge" type="checkbox" checked /> <span data-i18n="chkArmBridge">Arm
+            cross-bridge + screw hole (rigid, no glue)</span></label>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblSlot">Clip slot width (calibration)</label><span id="vSlot"
+              class="val">2.00 mm</span></div>
+          <input id="pSlot" type="range" min="1.50" max="3.40" step="0.05" value="2.00" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblArmW">Arm stiffness (beam width)</label><span id="vArmW"
+              class="val">5.0 mm</span></div>
+          <input id="pArmW" type="range" min="3.5" max="7.5" step="0.5" value="5.0" />
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="secTree">Christmas Tree Topper</h2>
+        <div class="ctrl">
+          <div class="ctrl-head"><label data-i18n="lblTreeMode">Topper socket position</label></div>
+          <select id="pTreeMode">
+            <option value="none" data-i18n="optTreeNone">None (standard star)</option>
+            <option value="valley" data-i18n="optTreeValley">Between 2 points (in valley — ideal for N=3,5,7,9)</option>
+            <option value="point" data-i18n="optTreePoint">On a point (replaces bottom point — ideal for N=4,6,8)
+            </option>
+          </select>
+        </div>
+        <div id="treeOpts" style="display:none;">
+          <div class="ctrl">
+            <div class="ctrl-head"><label data-i18n="lblTreeDia">Socket inner diameter (bottom)</label><span
+                id="vTreeDia" class="val">24 mm</span></div>
+            <input id="pTreeDia" type="range" min="14" max="36" step="1" value="24" />
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-head"><label data-i18n="lblTreeLen">Extension below valley</label><span id="vTreeLen"
+                class="val">55 mm</span></div>
+            <input id="pTreeLen" type="range" min="25" max="110" step="5" value="55" />
+          </div>
+          <p id="treeHint" class="hint" style="margin-top:2px;"></p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="secExport">STL Export (Binary STL)</h2>
+        <div class="dl-grid">
+          <button id="dlPoint" class="primary full" data-i18n="btnDlPoint">⬇ Download Star Point (unfolded STL)</button>
+          <button id="dlPointNotch" class="primary full"
+            style="display:none;background:#f59e0b;border-color:#d97706;color:#1c1917;" data-i18n="btnDlPointNotch">⬇
+            Download Tree-Notch Point x2 (STL)</button>
+          <button id="dlHub" class="secondary full" data-i18n="btnDlHub">⬇ Download Frame Hub Half x2 (STL)</button>
+          <button id="dlTestArm" data-i18n="btnDlTestArm">⬇ Test-Arm Half x2</button>
+          <button id="dlClip" data-i18n="btnDlClip">⬇ Loose Slide Clip</button>
+        </div>
+        <p id="exportMsg" class="hint" data-i18n="exportDefault">All STLs are computed directly in your browser at exact
+          mm scale.</p>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <div class="toolbar">
+        <div class="row">
+          <button data-view="star" class="view-btn active" data-i18n="vwStar">3D Star + Frame</button>
+          <button data-view="hub" class="view-btn" data-i18n="vwHub">Frame Hub Only</button>
+          <button data-view="flat" class="view-btn" data-i18n="vwFlat">Unfolded Print Bed</button>
+        </div>
+        <div class="row" style="min-width:210px;">
+          <span style="font-size:12px;color:#94a3b8;" data-i18n="lblExplode">Explode:</span>
+          <input id="pExplode" type="range" min="0" max="100" value="22" style="width:120px;" />
+          <span id="vExplode" class="val" style="width:36px;text-align:right;">22%</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="view3d"></canvas>
+        <div class="legend" id="legend">
+          <span><span class="dot" style="background:#60a5fa;"></span><span data-i18n="legHub">Frame Hub (2
+              halves)</span></span>
+          <span><span class="dot" style="background:#34d399;"></span><span data-i18n="legTop">Top/Bottom
+              Clips</span></span>
+          <span><span class="dot" style="background:#f59e0b;"></span><span data-i18n="legSide">Side Clips / Magnet
+              Pads</span></span>
+          <span><span class="dot" style="background:#ef4444;"></span><span data-i18n="legTree">Tree Topper
+              Socket</span></span>
+          <span><span class="dot" style="background:#a78bfa;"></span><span data-i18n="legStar">Star Points (drag &amp;
+              zoom)</span></span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-k" data-i18n="stBedK">Unfolded point (bed)</div>
+          <div id="stBed" class="stat-v">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stAngK">Fold angles (front / side)</div>
+          <div id="stAngles" class="stat-v">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stMitK">Base miter angle</div>
+          <div id="stMiter" class="stat-v">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stHubK">Frame Hub Ø</div>
+          <div id="stHubDia" class="stat-v">—</div>
+        </div>
+        <div id="stFitCard" class="stat stat-tip" tabindex="0">
+          <div class="stat-k"><span data-i18n="stFitK">Print bed check</span><span class="tip-ico">ⓘ</span></div>
+          <div id="stFit" class="stat-v">—</div>
+          <div id="stFitTip" class="tip-box"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stWgtK">Est. PLA (full star)</div>
+          <div id="stWeight" class="stat-v">—</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // I18N DICTIONARY (EN default, NL, DE, FR, ES, CS)
+    // =========================================================================
+    const I18N = {
+      en: {
+        pageTitle: 'StarOne — Parametric 3D Star & Frame Configurator',
+        title: 'StarOne Configurator',
+        subtitle: 'Parametric 3D star (3–9 points) + matching frame with instant Binary STL export.',
+        secPresets: 'Presets',
+        prNoled5: 'NoLED 5-pt (400×93)', prLed5: 'LED 5-pt (400×120)', prStar6: '6-point (360mm)', prStar8: '8-point (420mm)', prMini5: 'Mini 5-pt (240mm)',
+        secGeom: 'Star Geometry',
+        lblN: 'Number of points (N)', unitPts: 'points',
+        lblD: 'Outer diameter', lblRatio: 'Valley ratio (R_in / R_out)', lblThick: 'Total thickness (2H)', btnAuto90: 'Auto 90°',
+        secPoint: 'Point Construction & Options',
+        lblRimH: 'Perimeter rib height', lblWall: 'Skin & rib thickness', lblHinge: 'Living hinge thickness',
+        chkEyelet: 'Hanging eyelet at tip', chkMagnets: (m) => `4× magnet bosses (${m}) in point`,
+        secHub: 'Frame Hub & Clips',
+        lblHubMode: 'Frame type',
+        optClip: '4-Corner Clip-Hub (no glue/magnets, reinforced arms)',
+        optMagnet: (m) => `Magnet / Glue Hub (angled ${m} pads)`,
+        lblScrew: 'Hub fastening screws',
+        optScrewM3: 'M3 through-holes (Ø 3.2 mm) — recommended',
+        optScrewM25: 'M2.5 through-holes (Ø 2.7 mm)',
+        optScrewM4: 'M4 through-holes (Ø 4.2 mm)',
+        optScrewNone: 'None (glue / snap only)',
+        chkArmBridge: 'Arm cross-bridge + screw hole (rigid, no glue)',
+        lblSlot: 'Clip slot width (calibration)', lblArmW: 'Arm stiffness (beam width)',
+        secTree: 'Christmas Tree Topper',
+        lblTreeMode: 'Topper socket position',
+        optTreeNone: 'None (standard star)',
+        optTreeValley: 'Between 2 points (in valley — ideal for N=3,5,7,9)',
+        optTreePoint: 'On a point (replaces bottom point — ideal for N=4,6,8)',
+        lblTreeDia: 'Socket inner diameter (bottom)', lblTreeLen: 'Extension below valley',
+        treeValleyHint: (d1, d2, n) => `Tapered socket (${d1}→${d2} mm) between the 2 bottom points. Hub bore is cut open automatically. Print ${n - 2}× standard points + 2× Tree-Notch points!`,
+        treePointHint: (d1, d2, n) => `Replaces the bottom point directly with the socket (${d1}→${d2} mm). Hub bore is cut open automatically. Print ${n - 1}× standard star points!`,
+        treeTightWarn: (maxD) => ` ⚠ Tight fit for this star size — recommended max socket Ø ${maxD} mm.`,
+        secExport: 'STL Export (Binary STL)',
+        btnDlPoint: '⬇ Download Star Point (unfolded STL)',
+        btnDlPointNotch: '⬇ Download Tree-Notch Point x2 (STL)',
+        btnDlHub: '⬇ Download Frame Hub Half x2 (STL)',
+        btnDlTestArm: '⬇ Test-Arm Half x2', btnDlClip: '⬇ Loose Slide Clip',
+        exportDefault: 'All STLs are computed directly in your browser at exact mm scale.',
+        exported: (f, n) => `Exported: ${f} (${n.toLocaleString()} triangles)`,
+        vwStar: '3D Star + Frame', vwHub: 'Frame Hub Only', vwFlat: 'Unfolded Print Bed', lblExplode: 'Explode:',
+        legHub: 'Frame Hub (2 halves)', legTop: 'Top/Bottom Clips', legSide: 'Side Clips / Magnet Pads', legTree: 'Tree Topper Socket', legStar: 'Star Points (drag & zoom)',
+        stBedK: 'Unfolded point (bed)', stAngK: 'Fold angles (front / side)', stMitK: 'Base miter angle', stHubK: 'Frame Hub Ø', stFitK: 'Print bed check', stWgtK: 'Est. PLA (full star)',
+        fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitAlso: 'Also fits', fitCustomLarge: 'Custom large-format (>350 mm)',
+        fitOverTip: 'Exceeds Prusa XL (360×360 mm) — reduce outer diameter or add more points.',
+        flatLabel: (n, w, h) => `Unfolded point (print ${n}×): ${w} × ${h} mm`
+      },
+      nl: {
+        pageTitle: 'StarOne — Parametrische 3D Ster & Frame Configurator',
+        title: 'StarOne Configurator',
+        subtitle: 'Parametrische 3D-ster (3–9 punten) + bijpassend frame met directe Binary STL-export.',
+        secPresets: 'Presets',
+        prNoled5: 'NoLED 5-punt (400×93)', prLed5: 'LED 5-punt (400×120)', prStar6: '6-punt (360mm)', prStar8: '8-punt (420mm)', prMini5: 'Mini 5-punt (240mm)',
+        secGeom: 'Ster Geometrie',
+        lblN: 'Aantal punten (N)', unitPts: 'punten',
+        lblD: 'Buitendiameter', lblRatio: 'Dal-verhouding (R_in / R_out)', lblThick: 'Totale dikte (2H)', btnAuto90: 'Auto 90°',
+        secPoint: 'Punt-constructie & Opties',
+        lblRimH: 'Randrib hoogte', lblWall: 'Huid- & ribdikte', lblHinge: 'Scharnierdikte (living hinge)',
+        chkEyelet: 'Ophangoogje aan de spitse punt', chkMagnets: (m) => `4× magneet-bussen (${m}) in punt`,
+        secHub: 'Frame Hub & Clips',
+        lblHubMode: 'Frame-type',
+        optClip: '4-Hoek Clip-Hub (zonder lijm/magneten, versterkte armen)',
+        optMagnet: (m) => `Magneet- / Lijm-Hub (schuine ${m} pads)`,
+        lblScrew: 'Frame schroefgaten (2 helften)',
+        optScrewM3: 'M3 doorvoergaten (Ø 3,2 mm) — aanbevolen',
+        optScrewM25: 'M2,5 doorvoergaten (Ø 2,7 mm)',
+        optScrewM4: 'M4 doorvoergaten (Ø 4,2 mm)',
+        optScrewNone: 'Geen (alleen lijmen)',
+        chkArmBridge: 'Verbindingsbrug + schroefgat in armen (extra stijf, geen lijm)',
+        lblSlot: 'Clip sleufbreedte (kalibratie)', lblArmW: 'Arm-stijfheid (balkdikte)',
+        secTree: 'Kerstboom-piek Houder',
+        lblTreeMode: 'Positie piek-koker',
+        optTreeNone: 'Geen (normale ster)',
+        optTreeValley: 'Tussen 2 punten (in dal — ideaal voor N=3,5,7,9)',
+        optTreePoint: 'Op een punt (vervangt onderste punt — ideaal voor N=4,6,8)',
+        lblTreeDia: 'Koker binnendiameter (onder)', lblTreeLen: 'Uitsteeklengte onder dal',
+        treeValleyHint: (d1, d2, n) => `Taps toelopende koker (${d1}→${d2} mm) tussen de 2 onderste punten. Hub-doorgang wordt automatisch vrijgemaakt. Print ${n - 2}× standaard punt + 2× Piek-Uitsparing punt!`,
+        treePointHint: (d1, d2, n) => `Vervangt de onderste punt direct door de koker (${d1}→${d2} mm). Hub-doorgang wordt automatisch vrijgemaakt. Print ${n - 1}× standaard sterpunten!`,
+        treeTightWarn: (maxD) => ` ⚠ Krap voor dit sterformaat — aanbevolen max. koker Ø ${maxD} mm.`,
+        secExport: 'STL Export (Binary STL)',
+        btnDlPoint: '⬇ Download Sterpunt (uitgevouwen STL)',
+        btnDlPointNotch: '⬇ Download Piek-Uitsparing Punt x2 (STL)',
+        btnDlHub: '⬇ Download Frame Hub Half x2 (STL)',
+        btnDlTestArm: '⬇ Test-Arm Half x2', btnDlClip: '⬇ Losse Schuif Clip',
+        exportDefault: "Alle STL's worden direct in je browser op exacte mm-schaal berekend.",
+        exported: (f, n) => `Geëxporteerd: ${f} (${n.toLocaleString()} driehoeken)`,
+        vwStar: '3D Ster + Frame', vwHub: 'Alleen Frame Hub', vwFlat: 'Uitgevouwen Printplaat', lblExplode: 'Explode:',
+        legHub: 'Frame Hub (2 helften)', legTop: 'Boven-/onderclips', legSide: 'Zij-clips / Magneet-pads', legTree: 'Kerstboom-koker', legStar: 'Sterpunten (sleep & zoom)',
+        stBedK: 'Uitgevouwen punt (bed)', stAngK: 'Vouwhoeken (voor / zij)', stMitK: 'Basis verstekhoek', stHubK: 'Frame Hub Ø', stFitK: 'Printbed advies', stWgtK: 'Schatting PLA (hele ster)',
+        fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitAlso: 'Past ook op', fitCustomLarge: 'Grootformaat printer (>350 mm)',
+        fitOverTip: 'Groter dan Prusa XL (360×360 mm) — verklein de buitendiameter of kies meer punten.',
+        flatLabel: (n, w, h) => `Uitgevouwen punt (print ${n}×): ${w} × ${h} mm`
+      },
+      de: {
+        pageTitle: 'StarOne — Parametrischer 3D-Stern & Rahmen-Konfigurator',
+        title: 'StarOne Konfigurator',
+        subtitle: 'Parametrischer 3D-Stern (3–9 Zacken) + passender Rahmen mit direktem Binary-STL-Export.',
+        secPresets: 'Vorlagen',
+        prNoled5: 'NoLED 5-Zack (400×93)', prLed5: 'LED 5-Zack (400×120)', prStar6: '6-Zack (360mm)', prStar8: '8-Zack (420mm)', prMini5: 'Mini 5-Zack (240mm)',
+        secGeom: 'Stern-Geometrie',
+        lblN: 'Anzahl Zacken (N)', unitPts: 'Zacken',
+        lblD: 'Außendurchmesser', lblRatio: 'Tal-Verhältnis (R_in / R_out)', lblThick: 'Gesamtdicke (2H)', btnAuto90: 'Auto 90°',
+        secPoint: 'Zacken-Aufbau & Optionen',
+        lblRimH: 'Randrippen-Höhe', lblWall: 'Haut- & Rippendicke', lblHinge: 'Filmschanier-Dicke',
+        chkEyelet: 'Aufhängeöse an der Spitze', chkMagnets: (m) => `4× Magnetaufnahmen (${m}) im Zacken`,
+        secHub: 'Zentralrahmen & Clips',
+        lblHubMode: 'Rahmentyp',
+        optClip: '4-Ecken Clip-Hub (ohne Kleber/Magnete, verstärkt)',
+        optMagnet: (m) => `Magnet- / Klebe-Hub (schräge ${m} Pads)`,
+        lblScrew: 'Rahmen-Schraubenlöcher (2 Hälften)',
+        optScrewM3: 'M3 Durchgangslöcher (Ø 3,2 mm) — empfohlen',
+        optScrewM25: 'M2,5 Durchgangslöcher (Ø 2,7 mm)',
+        optScrewM4: 'M4 Durchgangslöcher (Ø 4,2 mm)',
+        optScrewNone: 'Keine (nur kleben)',
+        chkArmBridge: 'Quersteg + Schraubenloch pro Arm (stabil, ohne Kleber)',
+        lblSlot: 'Clip-Schlitzbreite (Kalibrierung)', lblArmW: 'Arm-Steifigkeit (Balkenbreite)',
+        secTree: 'Christbaumspitzen-Halter',
+        lblTreeMode: 'Position der Hülse',
+        optTreeNone: 'Keine (normaler Stern)',
+        optTreeValley: 'Zwischen 2 Zacken (im Tal — ideal für N=3,5,7,9)',
+        optTreePoint: 'Auf einem Zacken (ersetzt unteren Zacken — N=4,6,8)',
+        lblTreeDia: 'Hülsen-Innendurchmesser (unten)', lblTreeLen: 'Überstand unterhalb des Tals',
+        treeValleyHint: (d1, d2, n) => `Konische Hülse (${d1}→${d2} mm) zwischen den 2 unteren Zacken. Hub-Bohrung wird automatisch geöffnet. ${n - 2}× Standard-Zacken + 2× Aussparungs-Zacken drucken!`,
+        treePointHint: (d1, d2, n) => `Ersetzt den unteren Zacken durch die Hülse (${d1}→${d2} mm). Hub-Bohrung wird automatisch geöffnet. ${n - 1}× Standard-Zacken drucken!`,
+        treeTightWarn: (maxD) => ` ⚠ Eng für diese Stern-Größe — empfohlen max. Ø ${maxD} mm.`,
+        secExport: 'STL-Export (Binary STL)',
+        btnDlPoint: '⬇ Sternzacken herunterladen (flach STL)',
+        btnDlPointNotch: '⬇ Aussparungs-Zacken x2 herunterladen (STL)',
+        btnDlHub: '⬇ Rahmen-Hub Hälfte x2 (STL)',
+        btnDlTestArm: '⬇ Test-Arm Hälfte x2', btnDlClip: '⬇ Einzelner Schiebe-Clip',
+        exportDefault: 'Alle STLs werden direkt im Browser im exakten mm-Maßstab erzeugt.',
+        exported: (f, n) => `Exportiert: ${f} (${n.toLocaleString()} Dreiecke)`,
+        vwStar: '3D-Stern + Rahmen', vwHub: 'Nur Rahmen-Hub', vwFlat: 'Flaches Druckbett', lblExplode: 'Explosion:',
+        legHub: 'Rahmen-Hub (2 Hälften)', legTop: 'Oben-/Unten-Clips', legSide: 'Seiten-Clips / Magnete', legTree: 'Baumspitzen-Hülse', legStar: 'Sternzacken (ziehen & zoomen)',
+        stBedK: 'Flacher Zacken (Bett)', stAngK: 'Faltwinkel (vorne / seitl.)', stMitK: 'Basis-Gehrungswinkel', stHubK: 'Rahmen-Hub Ø', stFitK: 'Druckbett-Check', stWgtK: 'Gesch. PLA (ganzer Stern)',
+        fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitAlso: 'Passt auch auf', fitCustomLarge: 'Großformat-Drucker (>350 mm)',
+        fitOverTip: 'Größer als Prusa XL (360×360 mm) — Durchmesser verringern oder mehr Zacken wählen.',
+        flatLabel: (n, w, h) => `Flacher Zacken (${n}× drucken): ${w} × ${h} mm`
+      },
+      fr: {
+        pageTitle: 'StarOne — Configurateur Paramétrique d’Étoile 3D & Cadre',
+        title: 'Configurateur StarOne',
+        subtitle: 'Étoile 3D paramétrique (3–9 branches) + cadre assorti avec export STL binaire direct.',
+        secPresets: 'Préréglages',
+        prNoled5: 'NoLED 5 br. (400×93)', prLed5: 'LED 5 br. (400×120)', prStar6: '6 branches (360mm)', prStar8: '8 branches (420mm)', prMini5: 'Mini 5 br. (240mm)',
+        secGeom: 'Géométrie de l’étoile',
+        lblN: 'Nombre de branches (N)', unitPts: 'branches',
+        lblD: 'Diamètre extérieur', lblRatio: 'Ratio creux (R_in / R_out)', lblThick: 'Épaisseur totale (2H)', btnAuto90: 'Auto 90°',
+        secPoint: 'Structure & Options des branches',
+        lblRimH: 'Hauteur des nervures', lblWall: 'Épaisseur paroi & nervure', lblHinge: 'Épaisseur charnière souple',
+        chkEyelet: 'Œillet de suspension à la pointe', chkMagnets: (m) => `4× logements aimants (${m})`,
+        secHub: 'Cadre Central & Clips',
+        lblHubMode: 'Type de cadre',
+        optClip: 'Hub Clips 4 coins (sans colle ni aimants, bras renforcés)',
+        optMagnet: (m) => `Hub Aimants / Colle (supports inclinés ${m})`,
+        lblScrew: 'Trous de vis du cadre (2 moitiés)',
+        optScrewM3: 'Vis M3 traversantes (Ø 3,2 mm) — recommandé',
+        optScrewM25: 'Vis M2,5 traversantes (Ø 2,7 mm)',
+        optScrewM4: 'Vis M4 traversantes (Ø 4,2 mm)',
+        optScrewNone: 'Aucun (collage uniquement)',
+        chkArmBridge: 'Traverse + trou de vis par bras (rigide, sans colle)',
+        lblSlot: 'Largeur fente clip (calibrage)', lblArmW: 'Rigidité des bras (largeur)',
+        secTree: 'Support Cimier de Sapin',
+        lblTreeMode: 'Position du cône de sapin',
+        optTreeNone: 'Aucun (étoile standard)',
+        optTreeValley: 'Entre 2 branches (dans le creux — idéal N=3,5,7,9)',
+        optTreePoint: 'Sur une branche (remplace la branche bas — N=4,6,8)',
+        lblTreeDia: 'Diamètre intérieur du cône (bas)', lblTreeLen: 'Dépassement sous le creux',
+        treeValleyHint: (d1, d2, n) => `Cône effilé (${d1}→${d2} mm) entre les 2 branches inférieures. Alésage du cadre ouvert automatiquement. Imprimez ${n - 2}× standard + 2× avec encoche !`,
+        treePointHint: (d1, d2, n) => `Remplace la branche inférieure par le cône (${d1}→${d2} mm). Alésage du cadre ouvert automatiquement. Imprimez ${n - 1}× branches standard !`,
+        treeTightWarn: (maxD) => ` ⚠ Étroit pour cette taille — diamètre max conseillé Ø ${maxD} mm.`,
+        secExport: 'Export STL (STL Binaire)',
+        btnDlPoint: '⬇ Télécharger Branche (STL à plat)',
+        btnDlPointNotch: '⬇ Télécharger Branche Encoche Sapin x2 (STL)',
+        btnDlHub: '⬇ Télécharger Demi-Hub x2 (STL)',
+        btnDlTestArm: '⬇ Bras-Test x2', btnDlClip: '⬇ Clip Coulissant',
+        exportDefault: 'Tous les STL sont générés directement dans le navigateur à l’échelle exacte (mm).',
+        exported: (f, n) => `Exporté : ${f} (${n.toLocaleString()} triangles)`,
+        vwStar: 'Étoile 3D + Cadre', vwHub: 'Cadre seul', vwFlat: 'Plateau à plat', lblExplode: 'Éclaté :',
+        legHub: 'Cadre Hub (2 moitiés)', legTop: 'Clips haut/bas', legSide: 'Clips latéraux / Aimants', legTree: 'Cône cimier sapin', legStar: 'Branches (glisser & zoomer)',
+        stBedK: 'Branche à plat (plateau)', stAngK: 'Angles pliage (av. / côté)', stMitK: 'Angle onglet base', stHubK: 'Diamètre Hub', stFitK: 'Compatibilité plateau', stWgtK: 'PLA estimé (étoile)',
+        fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitAlso: 'Compatible aussi', fitCustomLarge: 'Imprimante grand format (>350 mm)',
+        fitOverTip: 'Dépasse la Prusa XL (360×360 mm) — réduisez le diamètre ou ajoutez des branches.',
+        flatLabel: (n, w, h) => `Branche à plat (imprimer ${n}×) : ${w} × ${h} mm`
+      },
+      es: {
+        pageTitle: 'StarOne — Configurador Paramétrico de Estrella 3D y Marco',
+        title: 'Configurador StarOne',
+        subtitle: 'Estrella 3D paramétrica (3–9 puntas) + marco a medida con exportación STL binaria directa.',
+        secPresets: 'Preajustes',
+        prNoled5: 'NoLED 5 ptas (400×93)', prLed5: 'LED 5 ptas (400×120)', prStar6: '6 puntas (360mm)', prStar8: '8 puntas (420mm)', prMini5: 'Mini 5 ptas (240mm)',
+        secGeom: 'Geometría de la estrella',
+        lblN: 'Número de puntas (N)', unitPts: 'puntas',
+        lblD: 'Diámetro exterior', lblRatio: 'Relación valle (R_in / R_out)', lblThick: 'Grosor total (2H)', btnAuto90: 'Auto 90°',
+        secPoint: 'Construcción de punta y opciones',
+        lblRimH: 'Altura del borde perimetral', lblWall: 'Grosor de pared y borde', lblHinge: 'Grosor bisagra flexible',
+        chkEyelet: 'Ojal para colgar en la punta', chkMagnets: (m) => `4× alojamientos de imán (${m})`,
+        secHub: 'Marco Central y Clips',
+        lblHubMode: 'Tipo de marco',
+        optClip: 'Hub Clips 4 esquinas (sin pegamento/imanes, reforzado)',
+        optMagnet: (m) => `Hub Imanes / Pegamento (bases inclinadas ${m})`,
+        lblScrew: 'Orificios de tornillos del marco',
+        optScrewM3: 'Tornillos M3 pasantes (Ø 3,2 mm) — recomendado',
+        optScrewM25: 'Tornillos M2,5 pasantes (Ø 2,7 mm)',
+        optScrewM4: 'Tornillos M4 pasantes (Ø 4,2 mm)',
+        optScrewNone: 'Ninguno (solo pegamento)',
+        chkArmBridge: 'Puente transversal + tornillo en brazos (rígido, sin pegamento)',
+        lblSlot: 'Ancho de ranura clip (calibración)', lblArmW: 'Rigidez de brazos (ancho)',
+        secTree: 'Soporte Punta de Árbol de Navidad',
+        lblTreeMode: 'Posición del cono soporte',
+        optTreeNone: 'Ninguno (estrella normal)',
+        optTreeValley: 'Entre 2 puntas (en el valle — ideal N=3,5,7,9)',
+        optTreePoint: 'En una punta (sustituye la inferior — ideal N=4,6,8)',
+        lblTreeDia: 'Diámetro interior del cono (base)', lblTreeLen: 'Extensión bajo el valle',
+        treeValleyHint: (d1, d2, n) => `Cono cónico (${d1}→${d2} mm) entre las 2 puntas inferiores. El paso del marco se abre automáticamente. ¡Imprime ${n - 2}× estándar + 2× con muesca!`,
+        treePointHint: (d1, d2, n) => `Sustituye la punta inferior por el cono (${d1}→${d2} mm). El paso del marco se abre automáticamente. ¡Imprime ${n - 1}× puntas estándar!`,
+        treeTightWarn: (maxD) => ` ⚠ Ajustado para este tamaño — máx. recomendado Ø ${maxD} mm.`,
+        secExport: 'Exportar STL (STL Binario)',
+        btnDlPoint: '⬇ Descargar Punta (STL desplegada)',
+        btnDlPointNotch: '⬇ Descargar Punta Muesca Árbol x2 (STL)',
+        btnDlHub: '⬇ Descargar Medio Hub x2 (STL)',
+        btnDlTestArm: '⬇ Brazo de prueba x2', btnDlClip: '⬇ Clip deslizante',
+        exportDefault: 'Todos los STL se calculan directamente en el navegador a escala exacta en mm.',
+        exported: (f, n) => `Exportado: ${f} (${n.toLocaleString()} triángulos)`,
+        vwStar: 'Estrella 3D + Marco', vwHub: 'Solo Marco Hub', vwFlat: 'Cama de impresión', lblExplode: 'Despiece:',
+        legHub: 'Marco Hub (2 mitades)', legTop: 'Clips sup./inf.', legSide: 'Clips lat. / Imanes', legTree: 'Soporte de árbol', legStar: 'Puntas (arrastrar y zoom)',
+        stBedK: 'Punta desplegada (cama)', stAngK: 'Ángulos pliegue (fr. / lat.)', stMitK: 'Ángulo inglete base', stHubK: 'Diámetro Hub', stFitK: 'Ajuste en cama', stWgtK: 'PLA est. (estrella)',
+        fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitAlso: 'También cabe en', fitCustomLarge: 'Impresora gran formato (>350 mm)',
+        fitOverTip: 'Supera la Prusa XL (360×360 mm) — reduce el diámetro o añade más puntas.',
+        flatLabel: (n, w, h) => `Punta desplegada (imprimir ${n}×): ${w} × ${h} mm`
+      },
+      cs: {
+        pageTitle: 'StarOne — Parametrický Konfigurátor 3D Hvězdy a Rámu',
+        title: 'StarOne Konfigurátor',
+        subtitle: 'Parametrická 3D hvězda (3–9 cípů) + pasující rám s přímým exportem binárního STL.',
+        secPresets: 'Předvolby',
+        prNoled5: 'NoLED 5 cípů (400×93)', prLed5: 'LED 5 cípů (400×120)', prStar6: '6 cípů (360mm)', prStar8: '8 cípů (420mm)', prMini5: 'Mini 5 cípů (240mm)',
+        secGeom: 'Geometrie hvězdy',
+        lblN: 'Počet cípů (N)', unitPts: 'cípů',
+        lblD: 'Vnější průměr', lblRatio: 'Poměr středu (R_in / R_out)', lblThick: 'Celková tloušťka (2H)', btnAuto90: 'Auto 90°',
+        secPoint: 'Konstrukce cípu a možnosti',
+        lblRimH: 'Výška obvodového žebra', lblWall: 'Tloušťka stěny a žebra', lblHinge: 'Tloušťka ohybu (pant)',
+        chkEyelet: 'Očko na zavěšení ve špičce', chkMagnets: (m) => `4× lůžka pro magnety (${m})`,
+        secHub: 'Středový Rám a Klipy',
+        lblHubMode: 'Typ rámu',
+        optClip: '4-rohový Clip-Hub (bez lepidla/magnetů, zesílený)',
+        optMagnet: (m) => `Magnet / Lepidlo Hub (šikmé plochy ${m})`,
+        lblScrew: 'Otvory pro šrouby rámu (2 půlky)',
+        optScrewM3: 'Průchozí otvory M3 (Ø 3,2 mm) — doporučeno',
+        optScrewM25: 'Průchozí otvory M2,5 (Ø 2,7 mm)',
+        optScrewM4: 'Průchozí otvory M4 (Ø 4,2 mm)',
+        optScrewNone: 'Žádné (pouze lepení)',
+        chkArmBridge: 'Příčná spojka + otvor pro šroub v ramenech (pevné, bez lepidla)',
+        lblSlot: 'Šířka drážky klipu (kalibrace)', lblArmW: 'Tuhost ramen (šířka nosníku)',
+        secTree: 'Držák na špičku stromečku',
+        lblTreeMode: 'Pozice kónického držáku',
+        optTreeNone: 'Žádný (běžná hvězda)',
+        optTreeValley: 'Mezi 2 cípy (v údolí — ideální pro N=3,5,7,9)',
+        optTreePoint: 'Na cípu (nahrazuje spodní cíp — ideální pro N=4,6,8)',
+        lblTreeDia: 'Vnitřní průměr držáku (dole)', lblTreeLen: 'Přesah pod hvězdou',
+        treeValleyHint: (d1, d2, n) => `Kónický držák (${d1}→${d2} mm) mezi 2 spodními cípy. Otvor v rámu se otevře automaticky. Vytiskněte ${n - 2}× standardní + 2× cíp s výřezem!`,
+        treePointHint: (d1, d2, n) => `Nahrazuje spodní cíp držákem (${d1}→${d2} mm). Otvor v rámu se otevře automaticky. Vytiskněte ${n - 1}× standardní cípy!`,
+        treeTightWarn: (maxD) => ` ⚠ Těsné pro tuto velikost — doporučený max. Ø ${maxD} mm.`,
+        secExport: 'Export STL (Binární STL)',
+        btnDlPoint: '⬇ Stáhnout cíp hvězdy (rozložené STL)',
+        btnDlPointNotch: '⬇ Stáhnout cíp s výřezem x2 (STL)',
+        btnDlHub: '⬇ Stáhnout polovinu rámu x2 (STL)',
+        btnDlTestArm: '⬇ Testovací rameno x2', btnDlClip: '⬇ Samostatný klip',
+        exportDefault: 'Všechny STL soubory se generují přímo v prohlížeči v přesném měřítku mm.',
+        exported: (f, n) => `Exportováno: ${f} (${n.toLocaleString()} trojúhelníků)`,
+        vwStar: '3D Hvězda + Rám', vwHub: 'Pouze středový rám', vwFlat: 'Rozložená tisková podložka', lblExplode: 'Rozklad:',
+        legHub: 'Středový rám (2 půlky)', legTop: 'Horní/dolní klipy', legSide: 'Boční klipy / Magnety', legTree: 'Držák na stromeček', legStar: 'Cípy hvězdy (táhni a přibliž)',
+        stBedK: 'Rozložený cíp (podložka)', stAngK: 'Úhly ohybu (přední / boční)', stMitK: 'Pokosový úhel základny', stHubK: 'Průměr rámu', stFitK: 'Kontrola podložky', stWgtK: 'Odhad PLA (celá hvězda)',
+        fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitAlso: 'Vejde se také na', fitCustomLarge: 'Velkoformátová tiskárna (>350 mm)',
+        fitOverTip: 'Přesahuje Prusa XL (360×360 mm) — zmenšete průměr nebo přidejte více cípů.',
+        flatLabel: (n, w, h) => `Rozložený cíp (tisk ${n}×): ${w} × ${h} mm`
+      }
+    };
+
+    let currentLang = 'en';
+    try { const saved = localStorage.getItem('starone_lang'); if (saved && I18N[saved]) currentLang = saved; } catch { }
+
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem('starone_lang', lang); } catch { }
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.title = dict.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(node => {
+        const k = node.getAttribute('data-i18n');
+        if (dict[k] && typeof dict[k] === 'string') node.textContent = dict[k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      update();
+    }
+
+    // =========================================================================
+    // STARONE PARAMETRIC CAD ENGINE (N = 3..9 points, exact 3D & 2D unfolding)
+    // =========================================================================
+    const StarEngine = (() => {
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+      const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+      const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const len = (a) => Math.hypot(a[0], a[1], a[2]);
+      const norm = (a) => { const l = len(a); return l > 1e-12 ? [a[0] / l, a[1] / l, a[2] / l] : [0, 0, 1]; };
+      const rotZ = (v, rad) => { const c = Math.cos(rad), s = Math.sin(rad); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
+
+      function computeGeometry(cfg) {
+        const N = cfg.N, alpha = Math.PI / N, Rout = cfg.D / 2, Rin = Rout * cfg.ratio, H = cfg.thick / 2;
+        const rimH = cfg.rimH, wall = cfg.wall, hinge = cfg.hinge;
+        const T = [Rout, 0, 0], VL = [Rin * Math.cos(alpha), Rin * Math.sin(alpha), 0], VR = [Rin * Math.cos(alpha), -Rin * Math.sin(alpha), 0];
+        const PF = [0, 0, H], PB = [0, 0, -H];
+        let nFL = norm(cross(sub(VL, T), sub(PF, T)));
+        if (nFL[2] < 0) nFL = mul(nFL, -1);
+        const [nx, ny, nz] = nFL;
+        const Lv = len(sub(T, VL)), Lp = len(sub(T, PF)), Lb = len(sub(VL, PF));
+        const apexRad = Math.acos(Math.max(-1, Math.min(1, (Lv * Lv + Lp * Lp - Lb * Lb) / (2 * Lv * Lp))));
+        const frontDeg = 2 * Math.acos(Math.min(1, Math.abs(ny))) * 180 / Math.PI;
+        const sideDeg = 2 * Math.acos(Math.min(1, Math.abs(nz))) * 180 / Math.PI;
+        const miterRad = Math.asin(Math.max(0.05, Math.min(0.95, -nx * Math.sin(alpha) + ny * Math.cos(alpha))));
+        const miterDeg = miterRad * 180 / Math.PI;
+        const H90 = (Rout * Rin * Math.sin(alpha)) / Math.max(1, Rout - Rin * Math.cos(alpha));
+        const rhsOut = nx * Rout, rhsRim = rhsOut - rimH, rhsSkin = rhsOut - wall;
+        const innerValleyR = Math.max(8, rhsRim / (nx * Math.cos(alpha) + ny * Math.sin(alpha)));
+        const innerPeakH = Math.max(6, rhsRim / nz);
+        const innerTipX = Math.max(innerValleyR + 10, Rout - rimH / nx);
+
+        const hingeGap = 0.30;
+        const faces2D = []; let curAng = 0, curTip = [0, 0];
+        for (let fi = 0; fi < 4; fi++) {
+          const a0 = curAng, a1 = curAng + apexRad, isAValley = (fi % 2 === 0);
+          const lenA = isAValley ? Lv : Lp, lenB = isAValley ? Lp : Lv;
+          const tip = [curTip[0], curTip[1]];
+          faces2D.push({
+            fi, isAValley, a0, a1, tip,
+            pA: [tip[0] + lenA * Math.cos(a0), tip[1] + lenA * Math.sin(a0)],
+            pB: [tip[0] + lenB * Math.cos(a1), tip[1] + lenB * Math.sin(a1)]
+          });
+          // Exact parallel offset perpendicular to hinge edge a1 (constant gap all the way to the tip)
+          curTip = [tip[0] - Math.sin(a1) * hingeGap, tip[1] + Math.cos(a1) * hingeGap];
+          curAng = a1;
+        }
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (const f of faces2D) for (const p of [f.tip, f.pA, f.pB]) {
+          if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+        }
+        const flatW = maxX - minX, flatH = maxY - minY;
+        const hubRBot = Math.max(14, innerValleyR - 2.6);
+        const hubH = Math.min(5.5, Math.max(3.8, innerPeakH * 0.17));
+        const hubRTop = Math.max(11, (rhsRim - 0.55 - nz * hubH) / (nx * Math.cos(alpha) + ny * Math.sin(alpha)) - 0.4);
+        const rScrew = (cfg.screwDia !== undefined ? cfg.screwDia : 3.2) / 2;
+        const minRingWall = rScrew > 0 ? Math.max(5.5, (rScrew + 1.5) * (1 + Math.cos(alpha)) / Math.cos(alpha)) : 5.5;
+        const hubRIn = Math.max(5.0, Math.min(hubRTop - minRingWall, hubRTop * Math.cos(alpha) - 3.5, hubRBot * 0.64));
+        const baseValY = innerValleyR * Math.sin(alpha);
+        const halfSlotEst = (cfg.slot || 2.0) / 2;
+        const zBeamH = Math.min(4.4, Math.max(halfSlotEst + 1.5, Math.min(hubH * 0.76, innerPeakH * 0.19)));
+        const sideJawDepth = Math.min(4.6, Math.max(2.3, Math.min(rimH * 0.44, baseValY * 0.25)));
+        const topJawH = Math.min(4.6, Math.max(2.3, Math.min(rimH * 0.44, innerPeakH * 0.22)));
+        const yOutJ = halfSlotEst + 1.75;
+        // Enforce exact diamond sliding-entry clearance (|y|/baseValY + |z|/innerPeakH < 0.94) for BOTH side and top/bottom clips
+        const xBeamLim = Math.max(innerValleyR * Math.cos(alpha) + 12, (rhsRim - nz * zBeamH - ny * 0.9) / nx);
+        const ySideTipMax = Math.max(1.0, baseValY * (1 - (zBeamH + 0.4) / Math.max(6, innerPeakH)) - sideJawDepth - 1.0);
+        const xSideReq = (rhsRim - ny * ySideTipMax) / nx;
+        const sideLenMax = Math.min(18, Math.max(6.5, Rout * 0.085));
+        const xSideStart = Math.max(innerValleyR * Math.cos(alpha) + 5, Math.min(xBeamLim - 6.5, xSideReq));
+        const xSideEnd = Math.min(xBeamLim, xSideStart + sideLenMax);
+        const zTopTipMax = Math.max(2.0, innerPeakH * (1 - (yOutJ + 0.5) / Math.max(5, baseValY)) - topJawH - 1.0);
+        const xTopReq = (rhsRim - nz * zTopTipMax) / nx;
+        const topLenMax = Math.min(17, Math.max(6.5, Rout * 0.08));
+        const xTopStart = Math.max(hubRBot * Math.cos(alpha) + 3.5, innerValleyR * Math.cos(alpha) + 2.5, Math.min(xBeamLim - 6.5, xTopReq));
+        const xTopEnd = Math.min(xBeamLim - 0.5, xTopStart + topLenMax);
+
+        // Auto-solve non-colliding magnet size & UV placement across all star sizes
+        const magSpecs = [
+          { label: 'Ø 6×3 mm', dia: 6.2, h: 3.2, rPad: 4.5, rBoss: 4.4, back: 3.8 },
+          { label: 'Ø 5×2 mm', dia: 5.2, h: 2.2, rPad: 3.8, rBoss: 3.7, back: 2.8 },
+          { label: 'Ø 4×2 mm', dia: 4.2, h: 2.2, rPad: 3.1, rBoss: 3.0, back: 2.6 },
+          { label: 'Ø 3×1.5 mm', dia: 3.2, h: 1.7, rPad: 2.5, rBoss: 2.4, back: 2.1 }
+        ];
+        const dSeg3 = (P, A, B) => {
+          const ab = sub(B, A), ap = sub(P, A);
+          const t = Math.max(0, Math.min(1, dot(ap, ab) / Math.max(1e-9, dot(ab, ab))));
+          return len(sub(P, add(A, mul(ab, t))));
+        };
+        let magSpec = magSpecs[0], magU = 0.50, magV = 0.38, bossDepth = rimH, padDepth = rimH + 0.25, magMinClr = 0;
+        for (const sp of magSpecs) {
+          const bD = Math.min(rimH + 0.5, Math.max(wall + sp.h + 0.8, rimH * 0.72));
+          const pD = bD + 0.25;
+          const rY = sp.rPad * Math.sqrt(Math.max(0, 1 - ny * ny));
+          const rZ = sp.rPad * Math.sqrt(Math.max(0, 1 - nz * nz));
+          let best = -1e9, bu = 0.50, bv = 0.38;
+          for (let u = 0.16; u <= 0.78; u += 0.02) {
+            for (let v = 0.16; v <= 0.78; v += 0.02) {
+              if (u + v > 0.94) continue;
+              const pO = add(T, add(mul(sub(VL, T), u), mul(sub(PF, T), v)));
+              const pP = sub(pO, mul(nFL, pD)), pB = sub(pP, mul(nFL, sp.back));
+              const cY = Math.min(pP[1], pB[1]) - rY;
+              const cZ = Math.min(pP[2], pB[2]) - rZ;
+              const cVal = Math.min(pP[0] * Math.sin(alpha) - pP[1] * Math.cos(alpha), pB[0] * Math.sin(alpha) - pB[1] * Math.cos(alpha)) - sp.rPad;
+              const cRib = Math.min(dSeg3(pO, T, VL), dSeg3(pO, VL, PF), dSeg3(pO, PF, T)) - sp.rBoss - rimH * 0.48;
+              const sc = Math.min(cY, cZ, cVal, cRib);
+              if (sc > best) { best = sc; bu = u; bv = v; }
+            }
+          }
+          magSpec = sp; magU = bu; magV = bv; bossDepth = bD; padDepth = pD; magMinClr = best;
+          if (best >= 0.35) break;
+        }
+        const pOutMag = add(add(T, mul(sub(VL, T), magU)), mul(sub(PF, T), magV));
+        return {
+          N, alpha, Rout, Rin, H, rimH, wall, hinge, hingeGap, T, VL, VR, PF, PB, nFL, nx, ny, nz,
+          Lv, Lp, Lb, apexRad, frontDeg, sideDeg, miterRad, miterDeg, H90,
+          rhsOut, rhsRim, rhsSkin, innerValleyR, innerPeakH, innerTipX,
+          faces2D, minX, maxX, minY, maxY, flatW, flatH,
+          hubRBot, hubRTop, hubH, hubRIn, baseValY, zBeamH, sideJawDepth, topJawH, yOutJ, xBeamLim, xSideStart, xSideEnd, xTopStart, xTopEnd,
+          magU, magV, magSpec, magMinClr, pOutMag, bossDepth, padDepth
+        };
+      }
+
+      function pushLoftQuad(tris, a, b, tag = 0) {
+        const cen = [0, 0, 0];
+        for (let i = 0; i < 4; i++) { cen[0] += (a[i][0] + b[i][0]) / 8; cen[1] += (a[i][1] + b[i][1]) / 8; cen[2] += (a[i][2] + b[i][2]) / 8; }
+        const addT = (p, q, r) => {
+          const cr = cross(sub(q, p), sub(r, p)); if (len(cr) < 1e-9) return;
+          const fc = [(p[0] + q[0] + r[0]) / 3, (p[1] + q[1] + r[1]) / 3, (p[2] + q[2] + r[2]) / 3];
+          if (dot(cr, sub(fc, cen)) < 0) tris.push({ a: p, b: r, c: q, tag }); else tris.push({ a: p, b: q, c: r, tag });
+        };
+        addT(a[0], a[1], a[2]); addT(a[0], a[2], a[3]); addT(b[0], b[1], b[2]); addT(b[0], b[2], b[3]);
+        for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; addT(a[i], a[j], b[j]); addT(a[i], b[j], b[i]); }
+      }
+      function pushCylinder(tris, p0, p1, r0, r1, segs, tag = 0) {
+        const az = norm(sub(p1, p0)), tmp = Math.abs(az[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+        const u = norm(cross(tmp, az)), v = norm(cross(az, u));
+        for (let i = 0; i < segs; i++) {
+          const a0 = 2 * Math.PI * i / segs, a1 = 2 * Math.PI * ((i + 1) % segs) / segs;
+          const d0 = add(mul(u, Math.cos(a0)), mul(v, Math.sin(a0))), d1 = add(mul(u, Math.cos(a1)), mul(v, Math.sin(a1)));
+          const s0 = add(p0, mul(d0, r0)), s1 = add(p0, mul(d1, r0)), e0 = add(p1, mul(d0, r1)), e1 = add(p1, mul(d1, r1));
+          tris.push({ a: s0, b: s1, c: e1, tag }, { a: s0, b: e1, c: e0, tag }, { a: p0, b: s1, c: s0, tag }, { a: p1, b: e0, c: e1, tag });
+        }
+      }
+      function pushHollowCylinder(tris, p0, p1, rOut, rIn, zFloor, segs, tag = 0) {
+        const az = norm(sub(p1, p0)), tmp = Math.abs(az[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+        const u = norm(cross(tmp, az)), v = norm(cross(az, u)), pFl = add(p0, mul(az, zFloor));
+        for (let i = 0; i < segs; i++) {
+          const a0 = 2 * Math.PI * i / segs, a1 = 2 * Math.PI * ((i + 1) % segs) / segs;
+          const d0 = add(mul(u, Math.cos(a0)), mul(v, Math.sin(a0))), d1 = add(mul(u, Math.cos(a1)), mul(v, Math.sin(a1)));
+          const ob0 = add(p0, mul(d0, rOut)), ob1 = add(p0, mul(d1, rOut)), ot0 = add(p1, mul(d0, rOut)), ot1 = add(p1, mul(d1, rOut));
+          const it0 = add(p1, mul(d0, rIn)), it1 = add(p1, mul(d1, rIn)), ib0 = add(pFl, mul(d0, rIn)), ib1 = add(pFl, mul(d1, rIn));
+          tris.push({ a: ob0, b: ob1, c: ot1, tag }, { a: ob0, b: ot1, c: ot0, tag }, { a: p0, b: ob1, c: ob0, tag });
+          tris.push({ a: ot0, b: ot1, c: it1, tag }, { a: ot0, b: it1, c: it0, tag }, { a: it0, b: it1, c: ib1, tag }, { a: it0, b: ib1, c: ib0, tag }, { a: pFl, b: ib0, c: ib1, tag });
+        }
+      }
+      function insetTriangle2D(A, B, C, dAB, dBC, dCA) {
+        const lineOf = (P, Q, d) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l; return { nx, ny, c: nx * (P[0] + nx * d) + ny * (P[1] + ny * d) }; };
+        const inter = (L1, L2) => { const det = L1.nx * L2.ny - L1.ny * L2.nx; return [(L1.c * L2.ny - L1.ny * L2.c) / det, (L1.nx * L2.c - L1.c * L2.nx) / det]; };
+        const lAB = lineOf(A, B, dAB), lBC = lineOf(B, C, dBC), lCA = lineOf(C, A, dCA);
+        return [inter(lCA, lAB), inter(lAB, lBC), inter(lBC, lCA)];
+      }
+
+      function getTreeParams(cfg, g) {
+        const rInBot = (cfg.treeDia || 24) / 2;
+        const rInTop = Math.max(4.5, rInBot - 2.8);
+        const wallT = 2.8, rOutBot = rInBot + wallT, rOutTop = rInTop + wallT;
+        const openHub = g.hubRIn > rInTop + 1.2;
+        const xTop = openHub ? -(g.hubRIn + 0.4) : -(g.hubRBot * 0.94);
+        const xBot = -(g.Rin + (cfg.treeLen || 55));
+        const xMid = Math.min(xTop - 2.0, -(g.hubRBot + 4.0));
+        const rOutAt = xVal => { const t = Math.max(0, Math.min(1, (xVal - xTop) / (xBot - xTop))); return rOutTop + (rOutBot - rOutTop) * t; };
+        const rInAt = xVal => { const t = Math.max(0, Math.min(1, (xVal - xTop) / (xBot - xTop))); return rInTop + (rInBot - rInTop) * t; };
+        const yCut = rInTop + 0.6;
+        const treeCutAng = openHub ? Math.asin(Math.min(0.92, yCut / g.hubRIn)) : 0;
+        const pointAvailR = g.innerValleyR * Math.sin(g.alpha);
+        const pointMaxDia = Math.max(10, Math.floor((pointAvailR - wallT - 0.5) * 2 + 5.6));
+        return { rInBot, rInTop, wallT, rOutBot, rOutTop, openHub, xTop, xBot, xMid, rOutAt, rInAt, yCut, treeCutAng, pointAvailR, pointMaxDia };
+      }
+
+      function computeTreeNotchUV(cfg, g, steps = 6) {
+        const tp = getTreeParams(cfg, g);
+        const uvs = [];
+        for (let i = 0; i <= steps; i++) {
+          const th = (Math.PI / 2) * (i / steps);
+          let rCut = tp.rOutAt(-g.Rin) + 0.65;
+          let u = 0, v = 0;
+          for (let it = 0; it < 3; it++) {
+            u = (rCut / Math.max(4, g.Rout * Math.sin(g.alpha))) * Math.cos(th);
+            v = (rCut / Math.max(4, g.H)) * Math.sin(th);
+            const dAx = g.Rin + u * (g.Rout * Math.cos(g.alpha) - g.Rin) - v * g.Rin;
+            rCut = tp.rOutAt(-dAx) + 0.65;
+          }
+          uvs.push([Math.min(0.62, u), Math.min(0.68, v)]);
+        }
+        return uvs;
+      }
+
+      function buildUnfoldedPointMesh(cfg, g, withTreeNotch = false) {
+        const tris = [], zHinge = g.hinge, zSkin = Math.max(zHinge + 0.4, g.wall), zRim = g.rimH;
+        // Exact half-dihedral bevel slopes (front/back peak ridges vs side valley ridges vs base miter)
+        // Guarantees 0.000° flush folding and coplanar base miters for ANY N, diameter, and thickness (even non-90°!)
+        const kPeak = 1.0 / Math.tan((g.frontDeg * Math.PI / 180) / 2);
+        const kVal  = 1.0 / Math.tan((g.sideDeg  * Math.PI / 180) / 2);
+        const kBase = -Math.tan(g.miterRad);
+        const tPeak = g.wall * Math.sqrt(1 + kPeak * kPeak);
+        const tVal  = g.wall * Math.sqrt(1 + kVal  * kVal);
+        const tBase = g.wall * Math.sqrt(1 + kBase * kBase);
+        const dzSkin = zSkin - zHinge, dzRim = zRim - zHinge;
+        const offX = -g.minX, offY = -g.minY, sh = p => [p[0] + offX, p[1] + offY];
+        const notchUV = withTreeNotch ? computeTreeNotchUV(cfg, g, 6) : null;
+        const q2 = (u0, v0, v1, u1) => { tris.push({ a: u0, b: v0, c: v1, tag: 4 }, { a: u0, b: v1, c: u1, tag: 4 }); };
+        const lerp2 = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t];
+        const mSp = g.magSpec;
+        for (const f of g.faces2D) {
+          const T = sh(f.tip), A = sh(f.pA), B = sh(f.pB);
+          const notchThis = withTreeNotch && (f.fi === 0 || f.fi === 3);
+          const k0 = f.isAValley ? kVal : kPeak, k2 = f.isAValley ? kPeak : kVal;
+          const t0 = f.isAValley ? tVal : tPeak, t2 = f.isAValley ? tPeak : tVal;
+          const outSkin = insetTriangle2D(T, A, B, k0 * dzSkin, kBase * dzSkin, k2 * dzSkin);
+          const outTop  = insetTriangle2D(T, A, B, k0 * dzRim,  kBase * dzRim,  k2 * dzRim);
+          const inSkin  = insetTriangle2D(T, A, B, k0 * dzSkin + t0, kBase * dzSkin + tBase, k2 * dzSkin + t2);
+          const inTop   = insetTriangle2D(T, A, B, k0 * dzRim  + t0, kBase * dzRim  + tBase, k2 * dzRim  + t2);
+          // Build matching base polygon (at Z=0..zHinge) and 45°-beveled skin top polygon (at Z=zSkin)
+          let polyBase, polySkin;
+          if (notchThis) {
+            const V = f.fi === 0 ? A : B, P = f.fi === 0 ? B : A;
+            const Ts = outSkin[0], Vs = f.fi === 0 ? outSkin[1] : outSkin[2], Ps = f.fi === 0 ? outSkin[2] : outSkin[1];
+            const arcB = notchUV.map(([u, v]) => [V[0] + u * (T[0] - V[0]) + v * (P[0] - V[0]), V[1] + u * (T[1] - V[1]) + v * (P[1] - V[1])]);
+            const arcS = notchUV.map(([u, v]) => [Vs[0] + u * (Ts[0] - Vs[0]) + v * (Ps[0] - Vs[0]), Vs[1] + u * (Ts[1] - Vs[1]) + v * (Ps[1] - Vs[1])]);
+            polyBase = f.fi === 0 ? [T, ...arcB, B] : [T, A, ...arcB.slice().reverse()];
+            polySkin = f.fi === 0 ? [Ts, ...arcS, outSkin[2]] : [Ts, outSkin[1], ...arcS.slice().reverse()];
+          } else {
+            polyBase = [T, A, B];
+            polySkin = [outSkin[0], outSkin[1], outSkin[2]];
+          }
+          const nP = polyBase.length;
+          const p0 = polyBase.map(p => [p[0], p[1], 0]);
+          const pH = polyBase.map(p => [p[0], p[1], zHinge]);
+          const pS = polySkin.map(p => [p[0], p[1], zSkin]);
+          // Bottom face (Z=0) and beveled skin top face (Z=zSkin)
+          for (let i = 1; i < nP - 1; i++) {
+            tris.push({ a: p0[0], b: p0[i + 1], c: p0[i], tag: 4 }, { a: pS[0], b: pS[i], c: pS[i + 1], tag: 4 });
+          }
+          // Vertical hinge-film wall (Z=0..zHinge) omitting internal edges shared with adjacent hinge ribbons, plus 45°-beveled wall (Z=zHinge..zSkin)
+          for (let i = 0; i < nP; i++) {
+            const j = (i + 1) % nP;
+            const isLeftHingeEdge = (f.fi > 0) && (i === 0 && j === 1);        // T -> A
+            const isRightHingeEdge = (f.fi < 3) && (i === nP - 1 && j === 0);   // B -> T
+            if (!isLeftHingeEdge && !isRightHingeEdge) q2(p0[i], p0[j], pH[j], pH[i]);
+            q2(pH[i], pH[j], pS[j], pS[i]);
+          }
+          // Raised 45°-beveled perimeter ribs (Z=zSkin..zRim)
+          if (notchThis) {
+            const uRib = Math.min(0.68, notchUV[0][0] + 2.2 / Math.max(10, g.Lv));
+            const vRib = Math.min(0.74, notchUV[notchUV.length - 1][1] + 2.2 / Math.max(10, g.Lb));
+            const addTrimRib = (eIdx, t0, t1) => {
+              if (t1 - t0 < 0.05) return;
+              const e2 = (eIdx + 1) % 3;
+              const sec = t => {
+                const os = lerp2(outSkin[eIdx], outSkin[e2], t), is = lerp2(inSkin[eIdx], inSkin[e2], t);
+                const it = lerp2(inTop[eIdx], inTop[e2], t), ot = lerp2(outTop[eIdx], outTop[e2], t);
+                return [[os[0], os[1], zSkin], [is[0], is[1], zSkin], [it[0], it[1], zRim], [ot[0], ot[1], zRim]];
+              };
+              pushLoftQuad(tris, sec(t0), sec(t1), 5);
+            };
+            if (f.fi === 0) { addTrimRib(0, 0, 1 - uRib); addTrimRib(1, vRib, 1); addTrimRib(2, 0, 1); }
+            else { addTrimRib(0, 0, 1); addTrimRib(1, 0, 1 - vRib); addTrimRib(2, uRib, 1); }
+          } else {
+            for (let e = 0; e < 3; e++) {
+              const e2 = (e + 1) % 3;
+              pushLoftQuad(tris,
+                [[outSkin[e][0], outSkin[e][1], zSkin], [inSkin[e][0], inSkin[e][1], zSkin], [inTop[e][0], inTop[e][1], zRim], [outTop[e][0], outTop[e][1], zRim]],
+                [[outSkin[e2][0], outSkin[e2][1], zSkin], [inSkin[e2][0], inSkin[e2][1], zSkin], [inTop[e2][0], inTop[e2][1], zRim], [outTop[e2][0], outTop[e2][1], zRim]], 5);
+            }
+          }
+          if (cfg.magnets) {
+            const V2 = f.isAValley ? A : B, P2 = f.isAValley ? B : A;
+            const cx = T[0] + g.magU * (V2[0] - T[0]) + g.magV * (P2[0] - T[0]), cy = T[1] + g.magU * (V2[1] - T[1]) + g.magV * (P2[1] - T[1]);
+            const zFl = Math.max(0.4, g.bossDepth - zSkin + 0.2 - mSp.h);
+            pushHollowCylinder(tris, [cx, cy, zSkin - 0.2], [cx, cy, g.bossDepth], mSp.rBoss, mSp.dia / 2, zFl, 24, 3);
+          }
+        }
+        // 3 parallel continuous living-hinge ribbons (Z=0..zHinge) running 100% straight from tip to base, stitched seamlessly to the 4 faces
+        for (let fi = 0; fi < 3; fi++) {
+          const f0 = g.faces2D[fi], f1 = g.faces2D[fi + 1], t0 = sh(f0.tip), e0 = sh(f0.pB), t1 = sh(f1.tip), e1 = sh(f1.pA);
+          const b0 = [t0[0], t0[1], 0], b1 = [e0[0], e0[1], 0], b2 = [e1[0], e1[1], 0], b3 = [t1[0], t1[1], 0];
+          const u0 = [t0[0], t0[1], zHinge], u1 = [e0[0], e0[1], zHinge], u2 = [e1[0], e1[1], zHinge], u3 = [t1[0], t1[1], zHinge];
+          // Bottom cap (Z=0, -Z normal) & top cap (Z=zHinge, +Z normal)
+          tris.push({ a: b0, b: b2, c: b1, tag: 4 }, { a: b0, b: b3, c: b2, tag: 4 });
+          tris.push({ a: u0, b: u1, c: u2, tag: 4 }, { a: u0, b: u2, c: u3, tag: 4 });
+          // Short end walls at base (b1->b2) and tip (b3->b0); long edges stitch seamlessly into faces fi and fi+1!
+          q2(b1, b2, u2, u1);
+          q2(b3, b0, u0, u3);
+        }
+        if (cfg.eyelet) {
+          const t0 = sh(g.faces2D[0].tip);
+          pushHollowCylinder(tris, [t0[0] - 3.2, t0[1] - 1.2, 0], [t0[0] - 3.2, t0[1] - 1.2, 2.2], 4.2, 1.8, 0.0, 20, 4);
+        }
+        return tris;
+      }
+
+      function getArmAngleOffset(cfg, g) {
+        const isOdd = (g.N % 2 === 1);
+        if (cfg.treeMode === 'valley') return isOdd ? 0 : g.alpha;
+        if (cfg.treeMode === 'point') return isOdd ? Math.PI : 0;
+        return 0;
+      }
+
+      function pushPerforatedPrism(tris, loopBot, loopTop, z0, z1, cx, cy, rHole, rotRad, tagBody, tagHole) {
+        const M = loopBot.length, pB = [], pT = [], hB = [], hT = [];
+        for (let i = 0; i < M; i++) {
+          const phi = Math.atan2(loopBot[i][1] - cy, loopBot[i][0] - cx);
+          pB.push(rotZ([loopBot[i][0], loopBot[i][1], z0], rotRad));
+          pT.push(rotZ([loopTop[i][0], loopTop[i][1], z1], rotRad));
+          hB.push(rotZ([cx + rHole * Math.cos(phi), cy + rHole * Math.sin(phi), z0], rotRad));
+          hT.push(rotZ([cx + rHole * Math.cos(phi), cy + rHole * Math.sin(phi), z1], rotRad));
+        }
+        for (let i = 0; i < M; i++) {
+          const j = (i + 1) % M;
+          tris.push({ a: pB[i], b: hB[i], c: hB[j], tag: tagBody }, { a: pB[i], b: hB[j], c: pB[j], tag: tagBody });
+          tris.push({ a: hT[i], b: pT[i], c: pT[j], tag: tagBody }, { a: hT[i], b: pT[j], c: hT[j], tag: tagBody });
+          tris.push({ a: hB[i], b: hT[i], c: hT[j], tag: tagHole }, { a: hB[i], b: hT[j], c: hB[j], tag: tagHole });
+          tris.push({ a: pB[i], b: pB[j], c: pT[j], tag: tagBody }, { a: pB[i], b: pT[j], c: pT[i], tag: tagBody });
+        }
+      }
+
+      function pushTreeTopperHalf(tris, cfg, g, zSign) {
+        const tp = getTreeParams(cfg, g);
+        const { rInBot, rInTop, rOutBot, rOutTop, xTop, xBot, xMid } = tp;
+        const segs = 12;
+        const ringPts = (x, ri, ro) => { const pts = []; for (let i = 0; i <= segs; i++) { const a = Math.PI * i / segs; pts.push({ inn: [x, ri * Math.cos(a), ri * Math.sin(a) * zSign], out: [x, ro * Math.cos(a), ro * Math.sin(a) * zSign] }); } return pts; };
+        const rA = ringPts(xTop, rInTop, rOutTop), rB = ringPts(xBot, rInBot, rOutBot), rC0 = ringPts(xBot + 4.5, rInBot, rOutBot + 1.8), rC1 = ringPts(xBot, rInBot, rOutBot + 1.8);
+        for (let i = 0; i < segs; i++) {
+          pushLoftQuad(tris, [rA[i].inn, rA[i].out, rA[i + 1].out, rA[i + 1].inn], [rB[i].inn, rB[i].out, rB[i + 1].out, rB[i + 1].inn], 6);
+          pushLoftQuad(tris, [rC0[i].inn, rC0[i].out, rC0[i + 1].out, rC0[i + 1].inn], [rC1[i].inn, rC1[i].out, rC1[i + 1].out, rC1[i + 1].inn], 6);
+        }
+        const rScrew = (cfg.screwDia !== undefined ? cfg.screwDia : 3.2) / 2;
+        const flOut = rScrew > 0 ? Math.max(6.8, 2 * rScrew + 3.6) : 3.8;
+        const z0 = zSign > 0 ? 0 : -3.4, z1 = zSign > 0 ? 3.4 : 0;
+        for (const ys of [-1, 1]) {
+          if (rScrew > 0 && Math.abs(xMid - xBot) >= 2 * rScrew + 6) {
+            const c = ys > 0
+              ? [[xBot, rOutBot - 1.0], [xMid, rOutTop - 1.0], [xMid, rOutTop + flOut], [xBot, rOutBot + flOut]]
+              : [[xBot, -(rOutBot + flOut)], [xMid, -(rOutTop + flOut)], [xMid, -(rOutTop - 1.0)], [xBot, -(rOutBot - 1.0)]];
+            const loop = [];
+            for (let e = 0; e < 4; e++) {
+              const p0 = c[e], p1 = c[(e + 1) % 4];
+              for (let s = 0; s < 5; s++) { const t = s / 5; loop.push([p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t]); }
+            }
+            const xH = (xMid + xBot) * 0.5, rMidOut = (rOutTop + rOutBot) * 0.5;
+            const yH = ys * (rMidOut + flOut * 0.5);
+            pushPerforatedPrism(tris, loop, loop, z0, z1, xH, yH, rScrew, 0, 6, 7);
+          } else {
+            const flH = 3.4 * zSign;
+            pushLoftQuad(tris, [[xMid, ys * (rOutTop - 1), 0], [xMid, ys * (rOutTop + flOut), 0], [xMid, ys * (rOutTop + flOut), flH], [xMid, ys * (rOutTop - 1), flH]], [[xBot, ys * (rOutBot - 1), 0], [xBot, ys * (rOutBot + flOut), 0], [xBot, ys * (rOutBot + flOut), flH], [xBot, ys * (rOutBot - 1), flH]], 6);
+          }
+        }
+      }
+
+      function buildHubHalfMesh(cfg, g, onlyOneArm = false, zSign = 1.0) {
+        const tris = [], N = g.N, alpha = g.alpha, armCount = onlyOneArm ? 1 : N, angOff = onlyOneArm ? 0 : getArmAngleOffset(cfg, g), halfSlot = cfg.slot / 2.0, armW = cfg.armW;
+        const yTip = x => (g.rhsRim - g.nx * x) / g.ny, zTip = x => (g.rhsRim - g.nx * x) / g.nz;
+        const yWall = (x, z) => (g.rhsRim - g.nx * x - g.nz * z) / g.ny;
+        const effArmW = Math.min(armW, Math.max(2.2, g.baseValY * 0.36));
+        const outerR = (rc, a) => rc * Math.cos(alpha) / Math.cos(alpha - Math.abs(a));
+        const z0 = zSign > 0 ? 0 : -g.hubH, z1 = zSign > 0 ? g.hubH : 0, rB = zSign > 0 ? g.hubRBot : g.hubRTop, rT = zSign > 0 ? g.hubRTop : g.hubRBot;
+        const bodyTag = zSign > 0 ? 0 : 1;
+        const hasTree = !onlyOneArm && cfg.treeMode && cfg.treeMode !== 'none';
+        const tp = hasTree ? getTreeParams(cfg, g) : null;
+        const rScrew = (cfg.screwDia !== undefined ? cfg.screwDia : 3.2) / 2;
+        const rOutMin = Math.min(g.hubRBot, g.hubRTop);
+        const rHole = (g.hubRIn + rOutMin * Math.cos(alpha)) / (1 + Math.cos(alpha));
+        const canFitScrew = rScrew > 0 && (rHole - g.hubRIn) >= (rScrew + 1.0);
+        const dA = canFitScrew ? Math.min(alpha * 0.72, Math.max(0.14, Math.asin(Math.min(0.85, (rScrew + 1.6) / rHole)))) : 0;
+        const distFromPi = a => { let d = ((a - Math.PI) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(d); };
+        const addSolidArc = (vAng, aStart, aEnd, steps) => {
+          if (aEnd - aStart < 1e-4) return;
+          for (let i = 0; i < steps; i++) {
+            const la0 = aStart + (aEnd - aStart) * i / steps, la1 = aStart + (aEnd - aStart) * (i + 1) / steps;
+            const g0 = vAng + la0, g1 = vAng + la1, gMid = (g0 + g1) * 0.5;
+            if (tp && tp.openHub && distFromPi(gMid) < tp.treeCutAng) continue;
+            const ro0b = outerR(rB, la0), ro1b = outerR(rB, la1), ro0t = outerR(rT, la0), ro1t = outerR(rT, la1);
+            pushLoftQuad(tris,
+              [[g.hubRIn * Math.cos(g0), g.hubRIn * Math.sin(g0), z0], [ro0b * Math.cos(g0), ro0b * Math.sin(g0), z0], [ro0t * Math.cos(g0), ro0t * Math.sin(g0), z1], [g.hubRIn * Math.cos(g0), g.hubRIn * Math.sin(g0), z1]],
+              [[g.hubRIn * Math.cos(g1), g.hubRIn * Math.sin(g1), z0], [ro1b * Math.cos(g1), ro1b * Math.sin(g1), z0], [ro1t * Math.cos(g1), ro1t * Math.sin(g1), z1], [g.hubRIn * Math.cos(g1), g.hubRIn * Math.sin(g1), z1]], bodyTag);
+          }
+        };
+        if (tp && tp.openHub) {
+          // Bridge hub-ring cut edges cleanly into the outer wall of the tree-topper socket
+          for (const ys of [-1, 1]) {
+            const gEdge = Math.PI - ys * tp.treeCutAng;
+            const yWallIn = tp.rInTop + 0.6, yWallOut = tp.rOutTop - 0.3;
+            const xHubIn = g.hubRIn * Math.cos(gEdge), xHubOut = g.hubRBot * Math.cos(gEdge);
+            pushLoftQuad(tris,
+              [[xHubIn, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z1], [xHubIn, ys * yWallIn, z1]],
+              [[xHubIn, ys * yWallOut, z0], [xHubOut, ys * yWallOut, z0], [xHubOut, ys * yWallOut, z1], [xHubIn, ys * yWallOut, z1]], bodyTag);
+          }
+        }
+        const buildHoleLoop = (rc) => {
+          const V0 = [rc, 0], oD = outerR(rc, dA);
+          const V1 = [oD * Math.cos(dA), oD * Math.sin(dA)], V2 = [g.hubRIn * Math.cos(dA), g.hubRIn * Math.sin(dA)];
+          const V4 = [g.hubRIn * Math.cos(-dA), g.hubRIn * Math.sin(-dA)], V5 = [oD * Math.cos(-dA), oD * Math.sin(-dA)];
+          const pts = [];
+          const pushLin = (A, B, n) => { for (let s = 0; s < n; s++) { const t = s / n; pts.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]); } };
+          pushLin(V0, V1, 4);
+          pushLin(V1, V2, 4);
+          for (let s = 0; s < 8; s++) { const a = dA - (2 * dA) * s / 8; pts.push([g.hubRIn * Math.cos(a), g.hubRIn * Math.sin(a)]); }
+          pushLin(V4, V5, 4);
+          pushLin(V5, V0, 4);
+          return pts;
+        };
+        const holeLoopB = canFitScrew ? buildHoleLoop(rB) : null;
+        const holeLoopT = canFitScrew ? buildHoleLoop(rT) : null;
+        const rTreeClr = (cfg.treeDia || 24) / 2 + 2.8 + rScrew + 1.4;
+        const valleys = onlyOneArm ? [-alpha, +alpha] : Array.from({ length: N }, (_, k) => angOff + alpha + k * 2 * Math.PI / N);
+        for (let vi = 0; vi < valleys.length; vi++) {
+          const vAng = valleys[vi];
+          const wx = rHole * Math.cos(vAng), wy = rHole * Math.sin(vAng);
+          const blockedByTree = !onlyOneArm && cfg.treeMode && cfg.treeMode !== 'none' && wx < 0 && Math.abs(wy) < rTreeClr;
+          const doHole = canFitScrew && !blockedByTree;
+          if (onlyOneArm) {
+            if (doHole) {
+              pushPerforatedPrism(tris, holeLoopB, holeLoopT, z0, z1, rHole, 0, rScrew, vAng, bodyTag, 7);
+              if (vi === 0) addSolidArc(vAng, dA, alpha, 4);
+              else addSolidArc(vAng, -alpha, -dA, 4);
+            } else {
+              if (vi === 0) addSolidArc(vAng, -0.15, alpha, 5);
+              else addSolidArc(vAng, -alpha, 0.15, 5);
+            }
+          } else if (doHole) {
+            addSolidArc(vAng, -alpha, -dA, 4);
+            pushPerforatedPrism(tris, holeLoopB, holeLoopT, z0, z1, rHole, 0, rScrew, vAng, bodyTag, 7);
+            addSolidArc(vAng, dA, alpha, 4);
+          } else {
+            addSolidArc(vAng, -alpha, 0, 5);
+            addSolidArc(vAng, 0, alpha, 5);
+          }
+        }
+        const addArmBridge = (xMin, xMax, xPref, zH, rad) => {
+          if (cfg.armBridge === false) return;
+          const bLen = rScrew > 0 ? Math.max(8.0, 2 * rScrew + 4.4) : 5.4;
+          if (xMax - xMin < bLen + 1.0) return;
+          let xB = Math.max(xMin + bLen / 2 + 0.5, Math.min(xMax - bLen / 2 - 0.5, xPref));
+          const safeHalfY = x => Math.max(0, yWall(x, zH) - 0.85);
+          // Shift slightly inward if the tip is too narrow for the screw hole
+          if (rScrew > 0) {
+            while (xB > xMin + bLen / 2 + 0.5 && Math.min(safeHalfY(xB - bLen / 2), safeHalfY(xB + bLen / 2)) < rScrew + 1.6) {
+              xB -= 1.0;
+            }
+          }
+          const xB0 = xB - bLen / 2, xB1 = xB + bLen / 2;
+          const y0 = safeHalfY(xB0), y1 = safeHalfY(xB1);
+          if (Math.min(y0, y1) < 2.0) return;
+          const zb0 = zSign > 0 ? 0 : -zH, zb1 = zSign > 0 ? zH : 0;
+          if (rScrew > 0 && Math.min(y0, y1) >= rScrew + 1.4) {
+            const c = [[xB0, -y0], [xB1, -y1], [xB1, y1], [xB0, y0]];
+            const loop = [];
+            for (let e = 0; e < 4; e++) {
+              const p0 = c[e], p1 = c[(e + 1) % 4];
+              for (let s = 0; s < 5; s++) { const t = s / 5; loop.push([p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t]); }
+            }
+            pushPerforatedPrism(tris, loop, loop, zb0, zb1, xB, 0, rScrew, rad, bodyTag, 7);
+          } else {
+            const rotP = (x, y, z) => rotZ([x, y, z], rad);
+            pushLoftQuad(tris,
+              [rotP(xB0, -y0, zb0), rotP(xB1, -y1, zb0), rotP(xB1, -y1, zb1), rotP(xB0, -y0, zb1)],
+              [rotP(xB0, y0, zb0), rotP(xB1, y1, zb0), rotP(xB1, y1, zb1), rotP(xB0, y0, zb1)], bodyTag);
+          }
+        };
+        const clipBeamStart = (xStart, xEnd, ys, rad) => {
+          if (!tp) return xStart;
+          let x = xStart;
+          while (x < xEnd - 4) {
+            const yO = Math.max(4, yTip(x) - 0.7), yI = Math.max(1.5, yO - armW);
+            const pO = rotZ([x, ys * yO, 0], rad), pI = rotZ([x, ys * yI, 0], rad);
+            const inBore = p => p[0] < tp.xTop + 0.5 && p[0] > tp.xBot && Math.abs(p[1]) < tp.rInAt(p[0]) + 0.6;
+            if (!inBore(pO) && !inBore(pI)) break;
+            x += 1.5;
+          }
+          return x;
+        };
+        for (let k = 0; k < armCount; k++) {
+          const rad = k * 2 * Math.PI / N + angOff;
+          if (!onlyOneArm && cfg.treeMode === 'point') {
+            const normA = ((rad % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            if (Math.abs(normA - Math.PI) < 0.05) continue;
+          }
+          const addRL = (la, lb, tag) => pushLoftQuad(tris, la.map(v => rotZ([v[0], v[1], v[2] * zSign], rad)), lb.map(v => rotZ([v[0], v[1], v[2] * zSign], rad)), tag);
+          if (cfg.hubMode === 'clip') {
+            const xBeamStart = g.hubRBot * Math.cos(alpha) - 2.0, xC0 = g.xSideStart, xC1 = g.xSideEnd - 2.0, xC2 = g.xSideEnd;
+            const xT0 = g.xTopStart, xT1 = g.xTopEnd - 2.0, xT2 = g.xTopEnd, zBeamH = g.zBeamH;
+            const beamSec = (x, ys) => {
+              const yOB = Math.max(1.6, yWall(x, 0) - 0.9), yOT = Math.max(0.9, yWall(x, zBeamH) - 0.9);
+              const yIB = Math.max(0.5, yOB - effArmW), yIT = Math.max(0.35, yOT - effArmW * 0.85);
+              return [[x, ys * yIB, 0], [x, ys * yOB, 0], [x, ys * yOT, zBeamH], [x, ys * yIT, zBeamH]];
+            };
+            for (const ys of [-1, 1]) {
+              const xS0 = clipBeamStart(xBeamStart, xC0, ys, rad);
+              const xs = [xS0, xC0, xC2];
+              for (let s = 0; s < 2; s++) {
+                if (xs[s + 1] - xs[s] > 0.5) addRL(beamSec(xs[s], ys), beamSec(xs[s + 1], ys), zSign > 0 ? 0 : 1);
+              }
+              const y0In = Math.max(0.8, yWall(xC0, zBeamH) - 1.2), y0Mid = yTip(xC0) + g.sideJawDepth * 0.72, y0Out = yTip(xC0) + g.sideJawDepth;
+              const y1In = Math.max(0.8, yWall(xC1, zBeamH) - 1.2), y1Mid = yTip(xC1) + g.sideJawDepth * 0.72, y1Out = yTip(xC1) + g.sideJawDepth, y2In = Math.max(0.6, yWall(xC2, zBeamH) - 1.2), y2Out = yTip(xC2) + g.sideJawDepth * 0.65;
+              const zJTop = Math.max(halfSlot + 1.1, zBeamH - 0.25), zJOut = Math.max(halfSlot + 0.95, zBeamH - 0.4);
+              addRL([[xC0, ys * y0In, halfSlot], [xC0, ys * y0Mid, halfSlot], [xC0, ys * y0Mid, zJTop], [xC0, ys * y0In, zBeamH]], [[xC1, ys * y1In, halfSlot], [xC1, ys * y1Mid, halfSlot], [xC1, ys * y1Mid, zJTop], [xC1, ys * y1In, zBeamH]], 3);
+              addRL([[xC0, ys * (y0Mid - 0.2), halfSlot], [xC0, ys * y0Out, halfSlot + 0.5], [xC0, ys * y0Out, zJOut], [xC0, ys * (y0Mid - 0.2), zJTop]], [[xC1, ys * (y1Mid - 0.2), halfSlot], [xC1, ys * y1Out, halfSlot + 0.5], [xC1, ys * y1Out, zJOut], [xC1, ys * (y1Mid - 0.2), zJTop]], 3);
+              addRL([[xC1 - 0.2, ys * y1In, halfSlot], [xC1 - 0.2, ys * y1Out, halfSlot + 0.5], [xC1 - 0.2, ys * y1Out, zJOut], [xC1 - 0.2, ys * y1In, zBeamH]], [[xC2, ys * y2In, halfSlot + 0.45], [xC2, ys * y2Out, halfSlot + 0.75], [xC2, ys * y2Out, zJOut], [xC2, ys * y2In, zBeamH]], 3);
+              const zT0 = zTip(xT0), zT1 = zTip(xT1);
+              const xStr0 = Math.min(xT1 - 3.0, clipBeamStart(xT0 - 1.2, xT1 - 2.5, ys, rad));
+              const xStrTop0 = Math.min(xT1 - 1.5, Math.max(xT0, xStr0 + 1.2)), zStrTop0 = zTip(xStrTop0);
+              const yBO0 = Math.max(0.9, yWall(xStr0, zBeamH) - 0.9), yBI0 = Math.max(0.35, yBO0 - effArmW * 0.7);
+              const yBO1 = Math.max(0.9, yWall(xT1 - 1.2, zBeamH) - 0.9), yBI1 = Math.max(0.35, yBO1 - effArmW * 0.7);
+              const ySTOut0 = Math.min(g.yOutJ, Math.max(1.15, yWall(xStrTop0, zStrTop0 - 1.5) - 0.9));
+              const ySTOut1 = Math.min(g.yOutJ, Math.max(1.15, yWall(xT1, zT1 - 1.5) - 0.9));
+              const ySTIn0 = Math.min(ySTOut0 - 0.4, 1.0), ySTIn1 = Math.min(ySTOut1 - 0.4, 1.0);
+              if (xT1 - 1.2 - xStr0 > 1.0 && xT1 - xStrTop0 > 1.0 && zStrTop0 - 2.4 > zBeamH + 0.5) {
+                addRL([[xStr0, ys * yBI0, zBeamH * 0.45], [xT1 - 1.2, ys * yBI1, zBeamH * 0.45], [xT1 - 1.2, ys * yBO1, zBeamH], [xStr0, ys * yBO0, zBeamH]], [[xStrTop0, ys * ySTIn0, zStrTop0 - 2.4], [xT1, ys * ySTIn1, zT1 - 2.4], [xT1, ys * ySTOut1, zT1 - 1.5], [xStrTop0, ys * ySTOut0, zStrTop0 - 1.5]], zSign > 0 ? 0 : 1);
+              }
+              const jawH = g.topJawH, zA0 = zT0 - 2.1, zAM = zT0 + jawH * 0.68, zA1 = zT0 + jawH, zB0 = zT1 - 2.1, zBM = zT1 + jawH * 0.68, zB1 = zT1 + jawH, zC0 = zTip(xT2) - 2.1, zC1 = zTip(xT2) + jawH * 0.68, yOutJ = g.yOutJ;
+              addRL([[xT0, ys * halfSlot, zA0], [xT0, ys * yOutJ, zA0], [xT0, ys * (yOutJ + 0.1), zAM], [xT0, ys * halfSlot, zAM]], [[xT1, ys * halfSlot, zB0], [xT1, ys * yOutJ, zB0], [xT1, ys * (yOutJ + 0.1), zBM], [xT1, ys * halfSlot, zBM]], 2);
+              addRL([[xT0, ys * halfSlot, zAM - 0.2], [xT0, ys * (yOutJ + 0.1), zAM - 0.2], [xT0, ys * (yOutJ + 0.15), zA1], [xT0, ys * (halfSlot + 0.7), zA1]], [[xT1, ys * halfSlot, zBM - 0.2], [xT1, ys * (yOutJ + 0.1), zBM - 0.2], [xT1, ys * (yOutJ + 0.15), zB1], [xT1, ys * (halfSlot + 0.7), zB1]], 2);
+              addRL([[xT1 - 0.2, ys * halfSlot, zB0], [xT1 - 0.2, ys * (yOutJ + 0.1), zB0], [xT1 - 0.2, ys * (yOutJ + 0.15), zB1], [xT1 - 0.2, ys * (halfSlot + 0.7), zB1]], [[xT2, ys * (halfSlot + 0.65), zC0], [xT2, ys * yOutJ, zC0], [xT2, ys * yOutJ, zC1], [xT2, ys * (halfSlot + 0.95), zC1]], 2);
+            }
+            const zSp0 = zTip(xT0) - 2.1, zSp1 = zTip(xT1) - 2.1, ySp = g.yOutJ;
+            addRL([[xT0, -ySp, zSp0 - 1.6], [xT0, ySp, zSp0 - 1.6], [xT0, ySp, zSp0 + 0.2], [xT0, -ySp, zSp0 + 0.2]], [[xT1, -ySp, zSp1 - 1.6], [xT1, ySp, zSp1 - 1.6], [xT1, ySp, zSp1 + 0.2], [xT1, -ySp, zSp1 + 0.2]], 2);
+            addArmBridge(xBeamStart + 1.5, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH, rad);
+          } else {
+            const zFH = Math.min(4.0, g.zBeamH);
+            const xF0 = g.hubRBot * Math.cos(alpha) - 1.5, xF1 = Math.min(g.xBeamLim - 2.0, xF0 + Math.min(32, g.Rout * 0.16));
+            for (const ys of [-1, 1]) {
+              const xFA = clipBeamStart(xF0, xF1, ys, rad);
+              const yOAB = Math.max(1.8, yWall(xFA, 0) - 0.8), yOAT = Math.max(1.0, yWall(xFA, zFH) - 0.8);
+              const yIAB = Math.max(0.6, yOAB - effArmW), yIAT = Math.max(0.4, yOAT - effArmW * 0.85);
+              const yOBB = Math.max(1.6, yWall(xF1, 0) - 0.8), yOBT = Math.max(0.9, yWall(xF1, zFH) - 0.8);
+              const yIBB = Math.max(0.5, yOBB - effArmW * 0.85), yIBT = Math.max(0.35, yOBT - effArmW * 0.8);
+              addRL([[xFA, ys * yIAB, 0], [xFA, ys * yOAB, 0], [xFA, ys * yOAT, zFH], [xFA, ys * yIAT, zFH]], [[xF1, ys * yIBB, 0], [xF1, ys * yOBB, 0], [xF1, ys * yOBT, zFH], [xF1, ys * yIBT, zFH]], zSign > 0 ? 0 : 1);
+              const mSp = g.magSpec;
+              const nF = [g.nx, ys * g.ny, g.nz * zSign], pOut = [g.pOutMag[0], ys * Math.abs(g.pOutMag[1]), g.pOutMag[2] * zSign];
+              const pPad = sub(pOut, mul(nF, g.padDepth)), pBak = sub(pPad, mul(nF, mSp.back));
+              const padFloor = Math.max(0.6, mSp.back - mSp.h);
+              pushHollowCylinder(tris, rotZ(pBak, rad), rotZ(pPad, rad), mSp.rPad, mSp.dia / 2, padFloor, 20, 3);
+              const rPed = Math.max(1.5, mSp.rPad * 0.56);
+              const pedTop = sub(pPad, mul(nF, mSp.back * 0.65));
+              const pedMaxY = Math.max(0.5, yWall(pedTop[0], 0) - rPed - 1.0);
+              const pedBotY = Math.min(pedMaxY, Math.max(0.5, Math.abs(pedTop[1])));
+              const pedBot = [pedTop[0], ys * pedBotY, 0];
+              pushCylinder(tris, rotZ(pedBot, rad), rotZ(pedTop, rad), rPed, rPed * 0.92, 14, zSign > 0 ? 0 : 1);
+              const xA = pPad[0] - 2.0, xB = pPad[0] + 2.0, zTopA = Math.max(zFH + 2.0, zTip(xB) - 1.4);
+              const yBrIn = Math.max(0.8, Math.abs(pBak[1])), yBrOut = Math.min(Math.max(yBrIn + 1.2, yWall(xA, zFH) - 1.0), yBrIn + 2.2);
+              if (zTopA > zFH + 2.8 && yBrOut > yBrIn + 0.3) {
+                addRL([[xA, ys * yBrIn, zFH * 0.7], [xB, ys * yBrIn, zFH * 0.7], [xB, ys * yBrOut, zFH], [xA, ys * yBrOut, zFH]], [[xA, 0, zTopA - 2.4], [xB, 0, zTopA - 2.4], [xB, ys * 1.2, zTopA], [xA, ys * 1.2, zTopA]], 2);
+              }
+            }
+            addArmBridge(xF0 + 1.5, xF1 - 1.0, xF0 + (xF1 - xF0) * 0.55, zFH, rad);
+          }
+        }
+        if (!onlyOneArm && cfg.treeMode && cfg.treeMode !== 'none') pushTreeTopperHalf(tris, cfg, g, zSign);
+        return tris;
+      }
+
+      function buildSchuifClipMesh(cfg) {
+        const halfThroat = Math.max(0.75, (cfg.slot - 0.06) / 2), halfInner = halfThroat + 0.14, rSpIn = halfInner + 0.08, rSpOut = rSpIn + 1.85, ySp = rSpOut;
+        const right = [];
+        for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + (Math.PI / 2) * i / 12; right.push([rSpOut * Math.cos(a), ySp + rSpOut * Math.sin(a)]); }
+        right.push([rSpOut, ySp + 3.5], [rSpOut + 0.2, ySp + 5.8], [rSpOut - 0.1, ySp + 6.3], [halfThroat + 1.2, ySp + 6.3]);
+        right.push([halfThroat, ySp + 4.5], [halfThroat, ySp + 3.9], [halfInner, ySp + 2.9], [rSpIn, ySp]);
+        for (let i = 1; i <= 10; i++) { const a = -(Math.PI / 2) * i / 10; right.push([rSpIn * Math.cos(a), ySp + rSpIn * Math.sin(a)]); }
+        const poly = [...right]; for (let i = right.length - 2; i >= 1; i--) poly.push([-right[i][0], right[i][1]]);
+        const idx = poly.map((_, i) => i), caps = [], c2 = (a, b) => a[0] * b[1] - a[1] * b[0];
+        const inTri = (p, a, b, c) => c2([b[0] - a[0], b[1] - a[1]], [p[0] - a[0], p[1] - a[1]]) >= -1e-9 && c2([c[0] - b[0], c[1] - b[1]], [p[0] - b[0], p[1] - b[1]]) >= -1e-9 && c2([a[0] - c[0], a[1] - c[1]], [p[0] - c[0], p[1] - c[1]]) >= -1e-9;
+        let guard = 2000;
+        while (idx.length > 3 && guard-->0) {
+          for (let i = 0; i < idx.length; i++) {
+            const n = idx.length, ia = idx[(i + n - 1) % n], ib = idx[i], ic = idx[(i + 1) % n], a = poly[ia], b = poly[ib], c = poly[ic];
+            if (c2([b[0] - a[0], b[1] - a[1]], [c[0] - a[0], c[1] - a[1]]) <= 1e-8) continue;
+            let hit = false; for (let j = 0; j < n; j++) { const ij = idx[j]; if (ij !== ia && ij !== ib && ij !== ic && inTri(poly[ij], a, b, c)) { hit = true; break; } }
+            if (!hit) { caps.push([ia, ib, ic]); idx.splice(i, 1); break; }
+          }
+        }
+        if (idx.length === 3) caps.push([idx[0], idx[1], idx[2]]);
+        const H = 22.0, tris = [];
+        for (const [i0, i1, i2] of caps) {
+          tris.push({ a: [poly[i0][0], poly[i0][1], 0], b: [poly[i2][0], poly[i2][1], 0], c: [poly[i1][0], poly[i1][1], 0], tag: 3 });
+          tris.push({ a: [poly[i0][0], poly[i0][1], H], b: [poly[i1][0], poly[i1][1], H], c: [poly[i2][0], poly[i2][1], H], tag: 3 });
+        }
+        for (let i = 0; i < poly.length; i++) {
+          const j = (i + 1) % poly.length, b0 = [poly[i][0], poly[i][1], 0], b1 = [poly[j][0], poly[j][1], 0], t1 = [poly[j][0], poly[j][1], H], t0 = [poly[i][0], poly[i][1], H];
+          tris.push({ a: b0, b: b1, c: t1, tag: 3 }, { a: b0, b: t1, c: t0, tag: 3 });
+        }
+        return tris;
+      }
+
+      function trisToBinarySTL(tris, label) {
+        const buf = new ArrayBuffer(84 + tris.length * 50), dv = new DataView(buf), bytes = new Uint8Array(buf);
+        for (let i = 0; i < Math.min(80, label.length); i++) bytes[i] = label.charCodeAt(i);
+        dv.setUint32(80, tris.length, true);
+        let off = 84;
+        for (const t of tris) {
+          const n = norm(cross(sub(t.b, t.a), sub(t.c, t.a)));
+          dv.setFloat32(off, n[0], true); dv.setFloat32(off + 4, n[1], true); dv.setFloat32(off + 8, n[2], true);
+          dv.setFloat32(off + 12, t.a[0], true); dv.setFloat32(off + 16, t.a[1], true); dv.setFloat32(off + 20, t.a[2], true);
+          dv.setFloat32(off + 24, t.b[0], true); dv.setFloat32(off + 28, t.b[1], true); dv.setFloat32(off + 32, t.b[2], true);
+          dv.setFloat32(off + 36, t.c[0], true); dv.setFloat32(off + 40, t.c[1], true); dv.setFloat32(off + 44, t.c[2], true);
+          dv.setUint16(off + 48, 0, true); off += 50;
+        }
+        return buf;
+      }
+      return { computeGeometry, getArmAngleOffset, getTreeParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, rotZ, add, sub, mul, cross, dot, norm };
+    })();
+
+    const el = id => document.getElementById(id);
+    const canvas = el('view3d'), ctx = canvas.getContext('2d');
+    let viewMode = 'star', yaw = -0.42, pitch = 0.52, zoom = 1.0, drag = false, lx = 0, ly = 0;
+
+    function getCfg() {
+      return {
+        N: Number(el('pN').value), D: Number(el('pD').value), ratio: Number(el('pRatio').value),
+        thick: Number(el('pThick').value), rimH: Number(el('pRimH').value), wall: Number(el('pWall').value),
+        hinge: Number(el('pHinge').value), eyelet: el('pEyelet').checked, magnets: el('pMagnets').checked,
+        hubMode: el('pHubMode').value, screwDia: Number(el('pScrew').value), armBridge: el('pArmBridge').checked, slot: Number(el('pSlot').value), armW: Number(el('pArmW').value),
+        treeMode: el('pTreeMode').value, treeDia: Number(el('pTreeDia').value), treeLen: Number(el('pTreeLen').value),
+        explode: Number(el('pExplode').value)
+      };
+    }
+
+    function applyPreset(name) {
+      if (name === 'noled5') { el('pN').value = 5; el('pD').value = 400; el('pRatio').value = 0.30; el('pThick').value = 93; el('pRimH').value = 10.2; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
+      if (name === 'led5') { el('pN').value = 5; el('pD').value = 400; el('pRatio').value = 0.30; el('pThick').value = 120; el('pRimH').value = 10.2; el('pWall').value = 1.2; el('pHubMode').value = 'magnet'; el('pMagnets').checked = true; }
+      if (name === 'star6') { el('pN').value = 6; el('pD').value = 360; el('pRatio').value = 0.32; el('pThick').value = 74; el('pRimH').value = 9.6; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
+      if (name === 'star8') { el('pN').value = 8; el('pD').value = 420; el('pRatio').value = 0.34; el('pThick').value = 68; el('pRimH').value = 9.6; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
+      if (name === 'mini5') { el('pN').value = 5; el('pD').value = 240; el('pRatio').value = 0.32; el('pThick').value = 58; el('pRimH').value = 8.0; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
+      update();
+    }
+
+    el('btnAuto90').addEventListener('click', () => {
+      const g = StarEngine.computeGeometry(getCfg());
+      el('pThick').value = Math.max(36, Math.min(220, Math.round(2 * g.H90)));
+      update();
+    });
+
+    function rot3(p, yw, pt) {
+      const cy = Math.cos(yw), sy = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt);
+      const x1 = p[0] * cy - p[1] * sy, y1 = p[0] * sy + p[1] * cy, z1 = p[2];
+      return [x1, y1 * cp - z1 * sp, y1 * sp + z1 * cp];
+    }
+
+    function update() {
+      const dict = I18N[currentLang];
+      const cfg = getCfg(), g = StarEngine.computeGeometry(cfg);
+      el('vN').textContent = `${cfg.N} ${dict.unitPts}`;
+      el('vD').textContent = `${cfg.D} mm`;
+      el('vRatio').textContent = cfg.ratio.toFixed(2);
+      el('vThick').textContent = `${cfg.thick} mm`;
+      el('vRimH').textContent = `${cfg.rimH.toFixed(1)} mm`;
+      el('vWall').textContent = `${cfg.wall.toFixed(1)} mm`;
+      el('vHinge').textContent = `${cfg.hinge.toFixed(2)} mm`;
+      el('vSlot').textContent = `${cfg.slot.toFixed(2)} mm`;
+      el('vArmW').textContent = `${cfg.armW.toFixed(1)} mm`;
+      el('vTreeDia').textContent = `${cfg.treeDia} mm`;
+      el('vTreeLen').textContent = `${cfg.treeLen} mm`;
+      el('vExplode').textContent = `${cfg.explode}%`;
+      const magLbl = g.magSpec.label;
+      const chkMagEl = document.querySelector('[data-i18n="chkMagnets"]');
+      if (chkMagEl && typeof dict.chkMagnets === 'function') chkMagEl.textContent = dict.chkMagnets(magLbl);
+      const optMagEl = document.querySelector('[data-i18n="optMagnet"]');
+      if (optMagEl && typeof dict.optMagnet === 'function') optMagEl.textContent = dict.optMagnet(magLbl);
+      el('treeOpts').style.display = cfg.treeMode === 'none' ? 'none' : 'block';
+      el('dlPointNotch').style.display = cfg.treeMode === 'valley' ? 'block' : 'none';
+      const tpInfo = StarEngine.getTreeParams(cfg, g);
+      const dTop = Math.max(9, cfg.treeDia - 5.6).toFixed(0);
+      if (cfg.treeMode === 'valley') {
+        el('treeHint').textContent = dict.treeValleyHint(cfg.treeDia, dTop, cfg.N);
+      } else if (cfg.treeMode === 'point') {
+        const tight = tpInfo.rOutTop > tpInfo.pointAvailR - 0.5 ? dict.treeTightWarn(tpInfo.pointMaxDia) : '';
+        el('treeHint').textContent = dict.treePointHint(cfg.treeDia, dTop, cfg.N) + tight;
+      }
+
+      el('stBed').textContent = `${g.flatW.toFixed(0)} × ${g.flatH.toFixed(0)} mm`;
+      el('stAngles').textContent = `${g.frontDeg.toFixed(1)}° / ${g.sideDeg.toFixed(1)}°`;
+      el('stMiter').textContent = `${g.miterDeg.toFixed(1)}°`;
+      const hubDia = cfg.hubMode === 'clip' ? 2 * g.xSideEnd : 2 * Math.min(g.innerTipX - 10, g.hubRBot + 30);
+      el('stHubDia').textContent = `Ø ${hubDia.toFixed(0)} mm`;
+
+      const minDim = Math.min(g.flatW, g.flatH), maxDim = Math.max(g.flatW, g.flatH);
+      const fitEl = el('stFit'), fitCard = el('stFitCard'), fitTipEl = el('stFitTip');
+      let fitHint = '';
+      if (maxDim <= 178) {
+        fitEl.textContent = dict.fitMini; fitEl.className = 'stat-v badge-ok';
+        fitHint = `Prusa MINI+ (180×180 mm) · ${dict.fitAlso}: Bambu Lab A1 Mini (180×180), Prusa MK4 / CORE One (250×210), Ender 3 / Creality K1 (220×220), Bambu A1 / P1 / X1 (256×256), Prusa XL (360×360)`;
+      } else if (minDim <= 208 && maxDim <= 248) {
+        fitEl.textContent = dict.fitMK4; fitEl.className = 'stat-v badge-ok';
+        const others = maxDim <= 218
+          ? 'Ender 3 / Creality K1 (220×220), Bambu Lab A1 / P1 / X1 (256×256), Voron / K1 Max (300×300), Prusa XL (360×360)'
+          : 'Bambu Lab A1 / P1 / X1 (256×256), Voron / K1 Max (300×300), Prusa XL (360×360)';
+        fitHint = `Prusa MK3 / MK4 / CORE One (250×210 mm) · ${dict.fitAlso}: ${others}`;
+      } else if (maxDim <= 254) {
+        fitEl.textContent = dict.fitXL256; fitEl.className = 'stat-v badge-warn';
+        const others = maxDim <= 218
+          ? 'Ender 3 / Creality K1 (220×220), Bambu Lab A1 / P1 / X1 (256×256), Voron / K1 Max (300×300)'
+          : 'Bambu Lab A1 / P1 / X1 (256×256), Voron / K1 Max (300×300), Bambu H2D (350×320)';
+        fitHint = `Prusa XL (360×360 mm) · ${dict.fitAlso}: ${others}`;
+      } else if (maxDim <= 358) {
+        fitEl.textContent = dict.fitXL; fitEl.className = 'stat-v badge-warn';
+        const others = maxDim <= 298
+          ? 'Voron 300 / Creality K1 Max (300×300), Bambu Lab H2D (350×320), Voron 350 (350×350)'
+          : (minDim <= 318 && maxDim <= 348 ? 'Bambu Lab H2D (350×320), Voron 350 (350×350)' : dict.fitCustomLarge);
+        fitHint = `Prusa XL (360×360 mm) · ${dict.fitAlso}: ${others}`;
+      } else {
+        fitEl.textContent = `> Prusa XL (${maxDim.toFixed(0)}mm)`; fitEl.className = 'stat-v badge-err';
+        fitHint = dict.fitOverTip;
+      }
+      fitTipEl.textContent = fitHint;
+      fitCard.title = fitHint;
+
+      const activePts = cfg.treeMode === 'point' ? (cfg.N - 1) : cfg.N;
+      const triArea = 0.5 * g.Lv * g.Lp * Math.sin(g.apexRad);
+      const volPerPt = (4 * triArea * g.wall + 4 * (g.Lv + g.Lp + g.Lb) * g.rimH * g.wall * 0.9) / 1000;
+      const treeExtra = cfg.treeMode !== 'none' ? 18 : 0;
+      el('stWeight').textContent = `~${Math.round((volPerPt * activePts + 40 * (cfg.D / 400) * (cfg.N / 5) + treeExtra) * 1.24)} g PLA`;
+
+      drawScene(cfg, g, dict);
+    }
+
+    function drawScene(cfg, g, dict) {
+      const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth || 720, Hc = canvas.clientHeight || 500;
+      if (canvas.width !== W * dpr || canvas.height !== Hc * dpr) { canvas.width = W * dpr; canvas.height = Hc * dpr; }
+      ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, W, Hc);
+
+      if (viewMode === 'flat') {
+        const maxD = Math.max(g.flatW, g.flatH);
+        const outerBed = maxD > 254 ? 360 : 256;
+        const bedSize = Math.max(outerBed, g.flatW + 24, g.flatH + 24);
+        const scale = Math.min((W - 70) / bedSize, (Hc - 70) / bedSize);
+        const ox = W * 0.5 - (bedSize / 2) * scale, oy = Hc * 0.5 + (bedSize / 2) * scale;
+        const pt = (x, y) => [ox + x * scale, oy - y * scale];
+        const drawBed = (bw, bh, col, lw, label) => {
+          const bx = (bedSize - bw) / 2, by = (bedSize - bh) / 2;
+          const tl = pt(bx, by + bh);
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash([6, 4]);
+          ctx.strokeRect(tl[0], tl[1], bw * scale, bh * scale);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace';
+          ctx.fillText(label, tl[0] + 6, tl[1] + 14);
+        };
+        if (maxD > 254) {
+          drawBed(360, 360, '#475569', 1.5, '360×360 mm (Prusa XL)');
+        } else {
+          drawBed(256, 256, '#334155', 1.2, '256×256 mm (Bambu A1/P1/X1)');
+        }
+        const mkW = g.flatW >= g.flatH ? 250 : 210, mkH = g.flatW >= g.flatH ? 210 : 250;
+        drawBed(mkW, mkH, '#f59e0b', 1.5, `${mkW}×${mkH} mm (Prusa MK4 / CORE One)`);
+        if (maxD <= 200) {
+          drawBed(180, 180, '#64748b', 1.2, '180×180 mm (Prusa MINI+)');
+        }
+        ctx.setLineDash([]);
+        const sx = (bedSize - g.flatW) / 2 - g.minX, sy = (bedSize - g.flatH) / 2 - g.minY;
+        const notch2D = cfg.treeMode === 'valley' ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
+        for (const f of g.faces2D) {
+          const t = pt(f.tip[0] + sx, f.tip[1] + sy), a = pt(f.pA[0] + sx, f.pA[1] + sy), b = pt(f.pB[0] + sx, f.pB[1] + sy);
+          if (notch2D && (f.fi === 0 || f.fi === 3)) {
+            const V2 = f.fi === 0 ? f.pA : f.pB, P2 = f.fi === 0 ? f.pB : f.pA;
+            const arc = notch2D.map(([u, v]) => pt(V2[0] + u * (f.tip[0] - V2[0]) + v * (P2[0] - V2[0]) + sx, V2[1] + u * (f.tip[1] - V2[1]) + v * (P2[1] - V2[1]) + sy));
+            const poly = f.fi === 0 ? [t, ...arc, b] : [t, a, ...arc.slice().reverse()];
+            ctx.beginPath(); ctx.moveTo(poly[0][0], poly[0][1]);
+            for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(139,92,246,0.22)'; ctx.fill();
+            ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(arc[0][0], arc[0][1]);
+            for (let i = 1; i < arc.length; i++) ctx.lineTo(arc[i][0], arc[i][1]);
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5; ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.closePath();
+            ctx.fillStyle = 'rgba(139,92,246,0.22)'; ctx.fill();
+            ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.stroke();
+          }
+          if (cfg.magnets) {
+            const V2 = f.isAValley ? f.pA : f.pB, P2 = f.isAValley ? f.pB : f.pA;
+            const mp = pt(f.tip[0] + g.magU * (V2[0] - f.tip[0]) + g.magV * (P2[0] - f.tip[0]) + sx, f.tip[1] + g.magU * (V2[1] - f.tip[1]) + g.magV * (P2[1] - f.tip[1]) + sy);
+            ctx.beginPath(); ctx.arc(mp[0], mp[1], g.magSpec.rBoss * scale, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(245,158,11,0.75)'; ctx.fill();
+            ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+        const nPrint = cfg.treeMode === 'point' ? (cfg.N - 1) : cfg.N;
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 13px system-ui';
+        ctx.fillText(dict.flatLabel(nPrint, g.flatW.toFixed(1), g.flatH.toFixed(1)), 16, 26);
+        ctx.restore(); return;
+      }
+
+      const tris = [...StarEngine.buildHubHalfMesh(cfg, g, false, +1), ...StarEngine.buildHubHalfMesh(cfg, g, false, -1)];
+      if (viewMode === 'star') {
+        const expDist = (cfg.explode / 100) * (g.Rout * 0.42), angOff = StarEngine.getArmAngleOffset(cfg, g);
+        const notch3D = cfg.treeMode === 'valley' ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
+        const pushNotchedFace = (T3, V3, P3) => {
+          const arc = notch3D.map(([u, v]) => StarEngine.add(V3, StarEngine.add(StarEngine.mul(StarEngine.sub(T3, V3), u), StarEngine.mul(StarEngine.sub(P3, V3), v))));
+          for (let i = 0; i < arc.length - 1; i++) tris.push({ a: T3, b: arc[i], c: arc[i + 1], tag: 4 });
+          tris.push({ a: T3, b: arc[arc.length - 1], c: P3, tag: 4 });
+        };
+        for (let k = 0; k < cfg.N; k++) {
+          const rad = k * 2 * Math.PI / cfg.N + angOff;
+          const normA = ((rad % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          if (cfg.treeMode === 'point' && Math.abs(normA - Math.PI) < 0.05) continue;
+          const off = StarEngine.rotZ([expDist, 0, 0], rad);
+          const Tp = StarEngine.add(StarEngine.rotZ(g.T, rad), off), VL = StarEngine.add(StarEngine.rotZ(g.VL, rad), off), VR = StarEngine.add(StarEngine.rotZ(g.VR, rad), off);
+          const PF = StarEngine.add(g.PF, off), PB = StarEngine.add(g.PB, off);
+          const notchVL = notch3D && Math.abs(((rad + g.alpha) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < 0.05;
+          const notchVR = notch3D && Math.abs(((rad - g.alpha) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < 0.05;
+          if (notchVL) { pushNotchedFace(Tp, VL, PF); pushNotchedFace(Tp, VL, PB); }
+          else { tris.push({ a: Tp, b: VL, c: PF, tag: 4 }, { a: Tp, b: PB, c: VL, tag: 4 }); }
+          if (notchVR) { pushNotchedFace(Tp, VR, PF); pushNotchedFace(Tp, VR, PB); }
+          else { tris.push({ a: Tp, b: PF, c: VR, tag: 4 }, { a: Tp, b: VR, c: PB, tag: 4 }); }
+        }
+      }
+      const treeReach = cfg.treeMode !== 'none' ? (g.Rin + cfg.treeLen) : 0;
+      const span = (viewMode === 'hub') ? Math.max(g.xSideEnd * 2.4, treeReach * 2.15) : Math.max(g.Rout * 2.45 + (cfg.explode / 100) * g.Rout * 0.8, treeReach * 2.2);
+      const scale = (Math.min(W, Hc) / Math.max(80, span)) * zoom, cx = W * 0.5, cy = Hc * 0.52, L = StarEngine.norm([0.45, 0.55, 0.70]);
+      const displayYaw = yaw + Math.PI / 2;
+      const pTris = [];
+      for (const t of tris) {
+        const ra = rot3(t.a, displayYaw, pitch), rb = rot3(t.b, displayYaw, pitch), rc = rot3(t.c, displayYaw, pitch);
+        const n = StarEngine.norm(StarEngine.cross(StarEngine.sub(rb, ra), StarEngine.sub(rc, ra)));
+        pTris.push({ ax: cx + ra[0] * scale, ay: cy - ra[1] * scale, bx: cx + rb[0] * scale, by: cy - rb[1] * scale, cx: cx + rc[0] * scale, cy: cy - rc[1] * scale, z: (ra[2] + rb[2] + rc[2]) / 3, tag: t.tag, shade: 0.32 + 0.68 * Math.abs(StarEngine.dot(n, L)) });
+      }
+      pTris.sort((u, v) => u.z - v.z);
+      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98] };
+      for (const p of pTris) {
+        const c = pal[p.tag] || [148, 163, 184, 0.8];
+        ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(p.bx, p.by); ctx.lineTo(p.cx, p.cy); ctx.closePath();
+        ctx.fillStyle = `rgba(${Math.round(c[0] * p.shade)},${Math.round(c[1] * p.shade)},${Math.round(c[2] * p.shade)},${c[3]})`;
+        ctx.fill();
+        ctx.strokeStyle = p.tag === 4 ? 'rgba(196,181,253,0.48)' : 'rgba(15,23,42,0.22)';
+        ctx.lineWidth = p.tag === 4 ? 1.0 : 0.5; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function downloadSTL(tris, filename, header) {
+      const blob = new Blob([StarEngine.trisToBinarySTL(tris, header)], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      el('exportMsg').textContent = I18N[currentLang].exported(filename, tris.length);
+    }
+
+    el('dlPoint').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, false), `StarOne_Point_N${c.N}_D${c.D}x${c.thick}.stl`, `StarOne Point N=${c.N}`); });
+    el('dlPointNotch').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, true), `StarOne_Point_TreeNotch_N${c.N}_D${c.D}x${c.thick}_Tree${c.treeDia}mm_x2.stl`, `StarOne TreeNotch Point N=${c.N}`); });
+    el('dlHub').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); const tTag = c.treeMode !== 'none' ? `_Tree-${c.treeMode}-${c.treeDia}mm` : ''; downloadSTL(StarEngine.buildHubHalfMesh(c, g, false, +1), `StarOne_Hub_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${tTag}_x2.stl`, `StarOne Hub N=${c.N}`); });
+    el('dlTestArm').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildHubHalfMesh(c, g, true, +1), `StarOne_TestArm_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}_x2.stl`, `StarOne TestArm N=${c.N}`); });
+    el('dlClip').addEventListener('click', () => { const c = getCfg(); downloadSTL(StarEngine.buildSchuifClipMesh(c), `StarOne_SlideClip_${c.slot.toFixed(2)}mm.stl`, `StarOne Clip`); });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+    document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', update));
+    document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
+      viewMode = btn.dataset.view;
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+      update();
+    }));
+
+    canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if (!drag || viewMode === 'flat') return;
+      yaw += (e.clientX - lx) * 0.01; pitch = Math.max(-1.45, Math.min(1.45, pitch + (e.clientY - ly) * 0.01));
+      lx = e.clientX; ly = e.clientY; update();
+    });
+    canvas.addEventListener('pointerup', () => { drag = false; });
+    canvas.addEventListener('wheel', e => { if (viewMode === 'flat') return; e.preventDefault(); zoom = Math.max(0.5, Math.min(2.6, zoom * (e.deltaY > 0 ? 0.92 : 1.08))); update(); }, { passive: false });
+    window.addEventListener('resize', update);
+
+    setLang(currentLang);
+  </script>
+</body>
+
+</html>
