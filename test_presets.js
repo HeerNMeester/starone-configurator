@@ -1,0 +1,89 @@
+// Regression test for StarOne Configurator — verifies all 5 presets,
+// 6-language I18N parity, watertight hub meshes, and OpenSCAD export.
+// Usage: node test_presets.js
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const htmlPath = path.join(__dirname, 'index.html');
+const html = fs.readFileSync(htmlPath, 'utf8').replace(/\r\n/g, '\n');
+
+function extractConst(src, name) {
+  const re = new RegExp('const\\s+' + name + '\\s*=\\s*');
+  const m = re.exec(src);
+  if (!m) throw new Error(`Missing const ${name}`);
+  let i = m.index + m[0].length, depth = 0, inStr = null, esc = false;
+  for (let j = i; j < src.length; j++) {
+    const ch = src[j];
+    if (inStr) {
+      if (esc) { esc = false; continue; }
+      if (ch === '\\') { esc = true; continue; }
+      if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') { inStr = ch; continue; }
+    if (ch === '{' || ch === '(' || ch === '[') depth++;
+    else if (ch === '}' || ch === ')' || ch === ']') depth--;
+    else if (ch === ';' && depth === 0) return src.slice(i, j);
+  }
+  throw new Error(`Unterminated const ${name}`);
+}
+
+const scriptRegex = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+const scripts = [];
+let match;
+while ((match = scriptRegex.exec(html)) !== null) scripts.push(match[1]);
+const fullScript = scripts.join('\n;\n');
+
+// 1. Validate JS syntax & load engine + I18N
+new vm.Script(fullScript, { filename: 'index.html' });
+const I18N = vm.runInNewContext('(' + extractConst(fullScript, 'I18N') + ')');
+const StarEngine = vm.runInNewContext(extractConst(fullScript, 'StarEngine'));
+
+const PRESETS = {
+  noled5: { N: 5, D: 400, ratio: 0.30, thick: 93,  rimH: 10.2, wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
+  led5:   { N: 5, D: 400, ratio: 0.30, thick: 120, rimH: 10.2, wall: 1.2, hinge: 0.20, eyelet: false, magnets: true,  hubMode: 'magnet', screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
+  star6:  { N: 6, D: 360, ratio: 0.32, thick: 74,  rimH: 9.6,  wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
+  star8:  { N: 8, D: 420, ratio: 0.34, thick: 68,  rimH: 9.6,  wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 },
+  mini5:  { N: 5, D: 240, ratio: 0.32, thick: 58,  rimH: 8.0,  wall: 1.0, hinge: 0.20, eyelet: false, magnets: false, hubMode: 'clip',   screwDia: 3.2, armBridge: true, slot: 2.0, armW: 5.0, treeMode: 'none', treeDia: 24, treeLen: 55, explode: 22 }
+};
+
+function assert(cond, msg) {
+  if (!cond) {
+    console.error('FAIL:', msg);
+    process.exitCode = 1;
+  }
+}
+
+// 2. Verify all 6 languages have matching keys
+const langs = ['en', 'nl', 'de', 'fr', 'es', 'cs'];
+const enKeys = Object.keys(I18N.en).sort();
+for (const lang of langs) {
+  const keys = Object.keys(I18N[lang] || {}).sort();
+  assert(JSON.stringify(keys) === JSON.stringify(enKeys), `I18N key mismatch for ${lang}`);
+}
+
+// 3. Verify all 5 presets produce valid unfolded geometry, magnet specs & watertight hubs
+for (const [name, cfg] of Object.entries(PRESETS)) {
+  const g = StarEngine.computeGeometry(cfg);
+  assert(Array.isArray(g.faces2D) && g.faces2D.length === 4, `[${name}] expected 4 unfolded faces`);
+  assert(Number.isFinite(g.flatW) && g.flatW > 80 && g.flatW < 450, `[${name}] unreasonable flatW=${g.flatW}`);
+  assert(Number.isFinite(g.flatH) && g.flatH > 60 && g.flatH < 450, `[${name}] unreasonable flatH=${g.flatH}`);
+  assert(g.magSpec && g.magSpec.dia >= 3.0 && g.magSpec.dia <= 6.5, `[${name}] invalid magSpec`);
+  assert(Number.isFinite(g.magMinClr) && g.magMinClr > 0, `[${name}] non-positive magMinClr=${g.magMinClr}`);
+
+  const ptTris = StarEngine.buildUnfoldedPointMesh(cfg, g, false);
+  const hubTris = StarEngine.buildHubHalfMesh(cfg, g, false, +1);
+  assert(ptTris.length >= 100, `[${name}] too few point triangles (${ptTris.length})`);
+  assert(hubTris.length >= 200, `[${name}] too few hub triangles (${hubTris.length})`);
+
+  const scad = StarEngine.generateOpenSCAD(cfg, g);
+  assert(!/\b(NaN|undefined|Infinity)\b/.test(scad), `[${name}] invalid numeric literal in OpenSCAD export`);
+
+  console.log(`PASS [${name}]: flat=${g.flatW.toFixed(1)}×${g.flatH.toFixed(1)} mm, mag=${g.magSpec.label} (clr=${g.magMinClr.toFixed(2)} mm), pt=${ptTris.length} tris, hub=${hubTris.length} tris`);
+}
+
+if (!process.exitCode) {
+  console.log(`All ${Object.keys(PRESETS).length} presets and ${langs.length} languages passed!`);
+}

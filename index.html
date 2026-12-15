@@ -226,6 +226,12 @@
       width: 100%;
       height: 500px;
       cursor: grab;
+      touch-action: none;
+    }
+
+    canvas:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: -2px;
     }
 
     canvas:active {
@@ -401,23 +407,23 @@
       <div class="sec">
         <h2 data-i18n="secGeom">Star Geometry</h2>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblN">Number of points (N)</label><span id="vN" class="val">5</span>
+          <div class="ctrl-head"><label for="pN" data-i18n="lblN">Number of points (N)</label><span id="vN" class="val">5</span>
           </div>
           <input id="pN" type="range" min="3" max="9" step="1" value="5" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblD">Outer diameter</label><span id="vD" class="val">400 mm</span>
+          <div class="ctrl-head"><label for="pD" data-i18n="lblD">Outer diameter</label><span id="vD" class="val">400 mm</span>
           </div>
           <input id="pD" type="range" min="140" max="700" step="10" value="400" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblRatio">Valley ratio (R_in / R_out)</label><span id="vRatio"
+          <div class="ctrl-head"><label for="pRatio" data-i18n="lblRatio">Valley ratio (R_in / R_out)</label><span id="vRatio"
               class="val">0.30</span></div>
           <input id="pRatio" type="range" min="0.22" max="0.52" step="0.01" value="0.30" />
         </div>
         <div class="ctrl">
           <div class="ctrl-head">
-            <label data-i18n="lblThick">Total thickness (2H)</label>
+            <label for="pThick" data-i18n="lblThick">Total thickness (2H)</label>
             <span class="row">
               <span id="vThick" class="val">93 mm</span>
               <button id="btnAuto90" style="padding:2px 7px;font-size:11px;" data-i18n="btnAuto90">Auto 90°</button>
@@ -430,17 +436,17 @@
       <div class="sec">
         <h2 data-i18n="secPoint">Point Construction &amp; Options</h2>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblRimH">Perimeter rib height</label><span id="vRimH"
+          <div class="ctrl-head"><label for="pRimH" data-i18n="lblRimH">Perimeter rib height</label><span id="vRimH"
               class="val">10.2 mm</span></div>
           <input id="pRimH" type="range" min="6.0" max="14.0" step="0.2" value="10.2" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblWall">Skin &amp; rib thickness</label><span id="vWall"
+          <div class="ctrl-head"><label for="pWall" data-i18n="lblWall">Skin &amp; rib thickness</label><span id="vWall"
               class="val">1.0 mm</span></div>
           <input id="pWall" type="range" min="0.8" max="2.0" step="0.1" value="1.0" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblHinge">Living hinge thickness</label><span id="vHinge"
+          <div class="ctrl-head"><label for="pHinge" data-i18n="lblHinge">Living hinge thickness</label><span id="vHinge"
               class="val">0.20 mm</span></div>
           <input id="pHinge" type="range" min="0.15" max="0.40" step="0.05" value="0.20" />
         </div>
@@ -453,14 +459,14 @@
       <div class="sec">
         <h2 data-i18n="secHub">Frame Hub &amp; Clips</h2>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblHubMode">Frame type</label></div>
+          <div class="ctrl-head"><label for="pHubMode" data-i18n="lblHubMode">Frame type</label></div>
           <select id="pHubMode">
             <option value="clip" data-i18n="optClip">4-Corner Clip-Hub (no glue/magnets, reinforced arms)</option>
             <option value="magnet" data-i18n="optMagnet">Magnet / Glue Hub (angled Ø 6×3 pads)</option>
           </select>
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblScrew">Hub fastening screws</label></div>
+          <div class="ctrl-head"><label for="pScrew" data-i18n="lblScrew">Hub fastening screws</label></div>
           <select id="pScrew">
             <option value="3.2" data-i18n="optScrewM3" selected>M3 through-holes (Ø 3.2 mm) — recommended</option>
             <option value="2.7" data-i18n="optScrewM25">M2.5 through-holes (Ø 2.7 mm)</option>
@@ -471,12 +477,12 @@
         <label class="chk"><input id="pArmBridge" type="checkbox" checked /> <span data-i18n="chkArmBridge">Arm
             cross-bridge + screw hole (rigid, no glue)</span></label>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblSlot">Clip slot width (calibration)</label><span id="vSlot"
+          <div class="ctrl-head"><label for="pSlot" data-i18n="lblSlot">Clip slot width (calibration)</label><span id="vSlot"
               class="val">2.00 mm</span></div>
           <input id="pSlot" type="range" min="1.50" max="3.40" step="0.05" value="2.00" />
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblArmW">Arm stiffness (beam width)</label><span id="vArmW"
+          <div class="ctrl-head"><label for="pArmW" data-i18n="lblArmW">Arm stiffness (beam width)</label><span id="vArmW"
               class="val">5.0 mm</span></div>
           <input id="pArmW" type="range" min="3.5" max="7.5" step="0.5" value="5.0" />
         </div>
@@ -485,7 +491,7 @@
       <div class="sec">
         <h2 data-i18n="secTree">Christmas Tree Topper</h2>
         <div class="ctrl">
-          <div class="ctrl-head"><label data-i18n="lblTreeMode">Topper socket position</label></div>
+          <div class="ctrl-head"><label for="pTreeMode" data-i18n="lblTreeMode">Topper socket position</label></div>
           <select id="pTreeMode">
             <option value="none" data-i18n="optTreeNone">None (standard star)</option>
             <option value="valley" data-i18n="optTreeValley">Between 2 points (in valley — ideal for N=3,5,7,9)</option>
@@ -495,12 +501,12 @@
         </div>
         <div id="treeOpts" style="display:none;">
           <div class="ctrl">
-            <div class="ctrl-head"><label data-i18n="lblTreeDia">Socket inner diameter (bottom)</label><span
+            <div class="ctrl-head"><label for="pTreeDia" data-i18n="lblTreeDia">Socket inner diameter (bottom)</label><span
                 id="vTreeDia" class="val">24 mm</span></div>
             <input id="pTreeDia" type="range" min="14" max="36" step="1" value="24" />
           </div>
           <div class="ctrl">
-            <div class="ctrl-head"><label data-i18n="lblTreeLen">Extension below valley</label><span id="vTreeLen"
+            <div class="ctrl-head"><label for="pTreeLen" data-i18n="lblTreeLen">Extension below valley</label><span id="vTreeLen"
                 class="val">55 mm</span></div>
             <input id="pTreeLen" type="range" min="25" max="110" step="5" value="55" />
           </div>
@@ -520,7 +526,7 @@
           <button id="dlClip" data-i18n="btnDlClip">⬇ Loose Slide Clip</button>
           <button id="dlScad" class="full" style="background:#334155;border-color:#64748b;color:#f8fafc;font-weight:600;" data-i18n="btnDlScad">⬇ Download Parametric OpenSCAD (.scad)</button>
         </div>
-        <p id="exportMsg" class="hint" data-i18n="exportDefault">All STLs are computed directly in your browser at exact
+        <p id="exportMsg" class="hint" aria-live="polite" data-i18n="exportDefault">All STLs are computed directly in your browser at exact
           mm scale.</p>
       </div>
     </aside>
@@ -528,19 +534,19 @@
     <main class="panel">
       <div class="toolbar">
         <div class="row">
-          <button data-view="star" class="view-btn active" data-i18n="vwStar">3D Star + Frame</button>
-          <button data-view="hub" class="view-btn" data-i18n="vwHub">Frame Hub Only</button>
-          <button data-view="flat" class="view-btn" data-i18n="vwFlat">Unfolded Print Bed</button>
+          <button data-view="star" class="view-btn active" aria-pressed="true" data-i18n="vwStar">3D Star + Frame</button>
+          <button data-view="hub" class="view-btn" aria-pressed="false" data-i18n="vwHub">Frame Hub Only</button>
+          <button data-view="flat" class="view-btn" aria-pressed="false" data-i18n="vwFlat">Unfolded Print Bed</button>
         </div>
         <div class="row" style="min-width:210px;">
-          <span style="font-size:12px;color:#94a3b8;" data-i18n="lblExplode">Explode:</span>
+          <label for="pExplode" style="font-size:12px;color:#94a3b8;" data-i18n="lblExplode">Explode:</label>
           <input id="pExplode" type="range" min="0" max="100" value="22" style="width:120px;" />
           <span id="vExplode" class="val" style="width:36px;text-align:right;">22%</span>
         </div>
       </div>
 
       <div class="canvas-wrap">
-        <canvas id="view3d"></canvas>
+        <canvas id="view3d" tabindex="0" role="img" aria-label="Interactive 3D star and frame preview"></canvas>
         <div class="legend" id="legend">
           <span><span class="dot" style="background:#60a5fa;"></span><span data-i18n="legHub">Frame Hub (2
               halves)</span></span>
@@ -572,10 +578,10 @@
           <div class="stat-k" data-i18n="stHubK">Frame Hub Ø</div>
           <div id="stHubDia" class="stat-v">—</div>
         </div>
-        <div id="stFitCard" class="stat stat-tip" tabindex="0">
-          <div class="stat-k"><span data-i18n="stFitK">Print bed check</span><span class="tip-ico">ⓘ</span></div>
+        <div id="stFitCard" class="stat stat-tip" tabindex="0" aria-describedby="stFitTip">
+          <div class="stat-k"><span data-i18n="stFitK">Print bed check</span><span class="tip-ico" aria-hidden="true">ⓘ</span></div>
           <div id="stFit" class="stat-v">—</div>
-          <div id="stFitTip" class="tip-box"></div>
+          <div id="stFitTip" class="tip-box" role="tooltip"></div>
         </div>
         <div class="stat">
           <div class="stat-k" data-i18n="stWgtK">Est. PLA (full star)</div>
@@ -635,8 +641,11 @@
         legHub: 'Frame Hub (2 halves)', legTop: 'Top/Bottom Clips', legSide: 'Side Clips / Magnet Pads', legTree: 'Tree Topper Socket', legStar: 'Star Points (drag & zoom)',
         stBedK: 'Unfolded point (bed)', stAngK: 'Fold angles (front / side)', stMitK: 'Base miter angle', stHubK: 'Frame Hub Ø', stFitK: 'Print bed check', stWgtK: 'Est. PLA (full star)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitOver: (m) => `> Prusa XL (${m}mm)`,
         fitAlso: 'Also fits', fitCustomLarge: 'Custom large-format (>350 mm)',
         fitOverTip: 'Exceeds Prusa XL (360×360 mm) — reduce outer diameter or add more points.',
+        bedXL: '360×360 mm (Prusa XL)', bed256: '256×256 mm (Bambu A1/P1/X1)', bedMK4: (w, h) => `${w}×${h} mm (Prusa MK4 / CORE One)`, bedMini: '180×180 mm (Prusa MINI+)',
+        magTight: ' — tight fit', canvasAria: 'Interactive 3D star preview (drag or arrow keys to rotate, +/- or scroll to zoom, double-click to reset)',
         flatLabel: (n, w, h) => `Unfolded point (print ${n}×): ${w} × ${h} mm`
       },
       nl: {
@@ -684,8 +693,11 @@
         legHub: 'Frame Hub (2 helften)', legTop: 'Boven-/onderclips', legSide: 'Zij-clips / Magneet-pads', legTree: 'Kerstboom-koker', legStar: 'Sterpunten (sleep & zoom)',
         stBedK: 'Uitgevouwen punt (bed)', stAngK: 'Vouwhoeken (voor / zij)', stMitK: 'Basis verstekhoek', stHubK: 'Frame Hub Ø', stFitK: 'Printbed advies', stWgtK: 'Schatting PLA (hele ster)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitOver: (m) => `> Prusa XL (${m}mm)`,
         fitAlso: 'Past ook op', fitCustomLarge: 'Grootformaat printer (>350 mm)',
         fitOverTip: 'Groter dan Prusa XL (360×360 mm) — verklein de buitendiameter of kies meer punten.',
+        bedXL: '360×360 mm (Prusa XL)', bed256: '256×256 mm (Bambu A1/P1/X1)', bedMK4: (w, h) => `${w}×${h} mm (Prusa MK4 / CORE One)`, bedMini: '180×180 mm (Prusa MINI+)',
+        magTight: ' — krappe passing', canvasAria: 'Interactieve 3D-sterweergave (sleep of pijltjestoetsen om te draaien, +/- of scroll om te zoomen, dubbelklik om te resetten)',
         flatLabel: (n, w, h) => `Uitgevouwen punt (print ${n}×): ${w} × ${h} mm`
       },
       de: {
@@ -733,8 +745,11 @@
         legHub: 'Rahmen-Hub (2 Hälften)', legTop: 'Oben-/Unten-Clips', legSide: 'Seiten-Clips / Magnete', legTree: 'Baumspitzen-Hülse', legStar: 'Sternzacken (ziehen & zoomen)',
         stBedK: 'Flacher Zacken (Bett)', stAngK: 'Faltwinkel (vorne / seitl.)', stMitK: 'Basis-Gehrungswinkel', stHubK: 'Rahmen-Hub Ø', stFitK: 'Druckbett-Check', stWgtK: 'Gesch. PLA (ganzer Stern)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitOver: (m) => `> Prusa XL (${m}mm)`,
         fitAlso: 'Passt auch auf', fitCustomLarge: 'Großformat-Drucker (>350 mm)',
         fitOverTip: 'Größer als Prusa XL (360×360 mm) — Durchmesser verringern oder mehr Zacken wählen.',
+        bedXL: '360×360 mm (Prusa XL)', bed256: '256×256 mm (Bambu A1/P1/X1)', bedMK4: (w, h) => `${w}×${h} mm (Prusa MK4 / CORE One)`, bedMini: '180×180 mm (Prusa MINI+)',
+        magTight: ' — enge Passung', canvasAria: 'Interaktive 3D-Sternvorschau (ziehen oder Pfeiltasten zum Drehen, +/- oder Scrollen zum Zoomen, Doppelklick zum Zurücksetzen)',
         flatLabel: (n, w, h) => `Flacher Zacken (${n}× drucken): ${w} × ${h} mm`
       },
       fr: {
@@ -782,8 +797,11 @@
         legHub: 'Cadre Hub (2 moitiés)', legTop: 'Clips haut/bas', legSide: 'Clips latéraux / Aimants', legTree: 'Cône cimier sapin', legStar: 'Branches (glisser & zoomer)',
         stBedK: 'Branche à plat (plateau)', stAngK: 'Angles pliage (av. / côté)', stMitK: 'Angle onglet base', stHubK: 'Diamètre Hub', stFitK: 'Compatibilité plateau', stWgtK: 'PLA estimé (étoile)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitOver: (m) => `> Prusa XL (${m}mm)`,
         fitAlso: 'Compatible aussi', fitCustomLarge: 'Imprimante grand format (>350 mm)',
         fitOverTip: 'Dépasse la Prusa XL (360×360 mm) — réduisez le diamètre ou ajoutez des branches.',
+        bedXL: '360×360 mm (Prusa XL)', bed256: '256×256 mm (Bambu A1/P1/X1)', bedMK4: (w, h) => `${w}×${h} mm (Prusa MK4 / CORE One)`, bedMini: '180×180 mm (Prusa MINI+)',
+        magTight: ' — ajustement serré', canvasAria: 'Aperçu 3D interactif (glisser ou flèches pour pivoter, +/- ou molette pour zoomer, double-clic pour réinitialiser)',
         flatLabel: (n, w, h) => `Branche à plat (imprimer ${n}×) : ${w} × ${h} mm`
       },
       es: {
@@ -831,8 +849,11 @@
         legHub: 'Marco Hub (2 mitades)', legTop: 'Clips sup./inf.', legSide: 'Clips lat. / Imanes', legTree: 'Soporte de árbol', legStar: 'Puntas (arrastrar y zoom)',
         stBedK: 'Punta desplegada (cama)', stAngK: 'Ángulos pliegue (fr. / lat.)', stMitK: 'Ángulo inglete base', stHubK: 'Diámetro Hub', stFitK: 'Ajuste en cama', stWgtK: 'PLA est. (estrella)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitOver: (m) => `> Prusa XL (${m}mm)`,
         fitAlso: 'También cabe en', fitCustomLarge: 'Impresora gran formato (>350 mm)',
         fitOverTip: 'Supera la Prusa XL (360×360 mm) — reduce el diámetro o añade más puntas.',
+        bedXL: '360×360 mm (Prusa XL)', bed256: '256×256 mm (Bambu A1/P1/X1)', bedMK4: (w, h) => `${w}×${h} mm (Prusa MK4 / CORE One)`, bedMini: '180×180 mm (Prusa MINI+)',
+        magTight: ' — ajuste justo', canvasAria: 'Vista 3D interactiva (arrastrar o flechas para girar, +/- o rueda para zoom, doble clic para restablecer)',
         flatLabel: (n, w, h) => `Punta desplegada (imprimir ${n}×): ${w} × ${h} mm`
       },
       cs: {
@@ -880,13 +901,16 @@
         legHub: 'Středový rám (2 půlky)', legTop: 'Horní/dolní klipy', legSide: 'Boční klipy / Magnety', legTree: 'Držák na stromeček', legStar: 'Cípy hvězdy (táhni a přibliž)',
         stBedK: 'Rozložený cíp (podložka)', stAngK: 'Úhly ohybu (přední / boční)', stMitK: 'Pokosový úhel základny', stHubK: 'Průměr rámu', stFitK: 'Kontrola podložky', stWgtK: 'Odhad PLA (celá hvězda)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
+        fitOver: (m) => `> Prusa XL (${m}mm)`,
         fitAlso: 'Vejde se také na', fitCustomLarge: 'Velkoformátová tiskárna (>350 mm)',
         fitOverTip: 'Přesahuje Prusa XL (360×360 mm) — zmenšete průměr nebo přidejte více cípů.',
+        bedXL: '360×360 mm (Prusa XL)', bed256: '256×256 mm (Bambu A1/P1/X1)', bedMK4: (w, h) => `${w}×${h} mm (Prusa MK4 / CORE One)`, bedMini: '180×180 mm (Prusa MINI+)',
+        magTight: ' — těsné uložení', canvasAria: 'Interaktivní 3D náhled (táhněte nebo šipkami otáčejte, +/- nebo kolečkem přibližujte, dvojklikem obnovte pohled)',
         flatLabel: (n, w, h) => `Rozložený cíp (tisk ${n}×): ${w} × ${h} mm`
       }
     };
 
-    let currentLang = 'en';
+    let currentLang = 'en', lastExport = null;
     try { const saved = localStorage.getItem('starone_lang'); if (saved && I18N[saved]) currentLang = saved; } catch { }
 
     function setLang(lang) {
@@ -900,7 +924,17 @@
         const k = node.getAttribute('data-i18n');
         if (dict[k] && typeof dict[k] === 'string') node.textContent = dict[k];
       });
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      if (lastExport) {
+        el('exportMsg').textContent = lastExport.kind === 'scad'
+          ? dict.exportedScad(lastExport.file)
+          : dict.exported(lastExport.file, lastExport.tris);
+      }
+      canvas.setAttribute('aria-label', dict.canvasAria);
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
       update();
     }
 
@@ -1516,7 +1550,6 @@
         return buf;
       }
       function generateOpenSCAD(cfg, g) {
-        const defaultPart = cfg.treeMode === 'valley' ? 'hub_half' : 'hub_half';
         const mSp = g.magSpec;
         return `// =============================================================================
 // StarOne — Parametric 3D Foldable Star & Internal Frame (OpenSCAD Customizer)
@@ -1526,7 +1559,7 @@
 
 /* [Part to Generate] */
 // Select which part to render and export as STL
-part = "${defaultPart}"; // [unfolded_point:Star Point (unfolded), unfolded_point_tree_notch:Star Point with Tree Notch (x2 for valley mode), hub_half:Frame Hub Half (print x2), test_arm_half:1-Arm Test-Arm Half (print x2), slide_clip:Loose Slide Clip, assembled_preview:Assembled 3D Preview]
+part = "hub_half"; // [unfolded_point:Star Point (unfolded), unfolded_point_tree_notch:Star Point with Tree Notch (x2 for valley mode), hub_half:Frame Hub Half (print x2), test_arm_half:1-Arm Test-Arm Half (print x2), slide_clip:Loose Slide Clip, assembled_preview:Assembled 3D Preview]
 
 /* [Star Geometry] */
 // Number of star points
@@ -2066,9 +2099,25 @@ else if (part == "assembled_preview")         assembled_preview();
       return { computeGeometry, getArmAngleOffset, getTreeParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
     })();
 
+    const PLA_DENSITY_G_CM3 = 1.24; // Typical PLA filament density (g/cm³)
+    const HUB_REF_VOL_CM3 = 40;     // Reference hub volume (cm³) for N=5, D=400 mm
+    const TREE_SOCKET_VOL_CM3 = 18; // Approximate extra PLA volume (cm³) for tree topper socket
+    const RIB_BEVEL_FACTOR = 0.9;   // Effective cross-section factor for beveled perimeter ribs
+    const DEFAULT_YAW = -0.42, DEFAULT_PITCH = 0.52, DEFAULT_ZOOM = 1.0;
+
     const el = id => document.getElementById(id);
     const canvas = el('view3d'), ctx = canvas.getContext('2d');
-    let viewMode = 'star', yaw = -0.42, pitch = 0.52, zoom = 1.0, drag = false, lx = 0, ly = 0;
+    let viewMode = 'star', yaw = DEFAULT_YAW, pitch = DEFAULT_PITCH, zoom = DEFAULT_ZOOM, drag = false, lx = 0, ly = 0;
+    let cachedCfg = null, cachedG = null, cachedHubTris = null, rafPending = false;
+
+    function requestRender() {
+      if (rafPending || !cachedCfg || !cachedG) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        drawScene(cachedCfg, cachedG, I18N[currentLang]);
+      });
+    }
 
     function getCfg() {
       return {
@@ -2117,7 +2166,7 @@ else if (part == "assembled_preview")         assembled_preview();
       el('vTreeDia').textContent = `${cfg.treeDia} mm`;
       el('vTreeLen').textContent = `${cfg.treeLen} mm`;
       el('vExplode').textContent = `${cfg.explode}%`;
-      const magLbl = g.magSpec.label;
+      const magLbl = g.magSpec.label + (g.magMinClr < 0.15 ? dict.magTight : '');
       const chkMagEl = document.querySelector('[data-i18n="chkMagnets"]');
       if (chkMagEl && typeof dict.chkMagnets === 'function') chkMagEl.textContent = dict.chkMagnets(magLbl);
       const optMagEl = document.querySelector('[data-i18n="optMagnet"]');
@@ -2131,6 +2180,8 @@ else if (part == "assembled_preview")         assembled_preview();
       } else if (cfg.treeMode === 'point') {
         const tight = tpInfo.rOutTop > tpInfo.pointAvailR - 0.5 ? dict.treeTightWarn(tpInfo.pointMaxDia) : '';
         el('treeHint').textContent = dict.treePointHint(cfg.treeDia, dTop, cfg.N) + tight;
+      } else {
+        el('treeHint').textContent = '';
       }
 
       el('stBed').textContent = `${g.flatW.toFixed(0)} × ${g.flatH.toFixed(0)} mm`;
@@ -2164,7 +2215,7 @@ else if (part == "assembled_preview")         assembled_preview();
           : (minDim <= 318 && maxDim <= 348 ? 'Bambu Lab H2D (350×320), Voron 350 (350×350)' : dict.fitCustomLarge);
         fitHint = `Prusa XL (360×360 mm) · ${dict.fitAlso}: ${others}`;
       } else {
-        fitEl.textContent = `> Prusa XL (${maxDim.toFixed(0)}mm)`; fitEl.className = 'stat-v badge-err';
+        fitEl.textContent = dict.fitOver(maxDim.toFixed(0)); fitEl.className = 'stat-v badge-err';
         fitHint = dict.fitOverTip;
       }
       fitTipEl.textContent = fitHint;
@@ -2172,11 +2223,15 @@ else if (part == "assembled_preview")         assembled_preview();
 
       const activePts = cfg.treeMode === 'point' ? (cfg.N - 1) : cfg.N;
       const triArea = 0.5 * g.Lv * g.Lp * Math.sin(g.apexRad);
-      const volPerPt = (4 * triArea * g.wall + 4 * (g.Lv + g.Lp + g.Lb) * g.rimH * g.wall * 0.9) / 1000;
-      const treeExtra = cfg.treeMode !== 'none' ? 18 : 0;
-      el('stWeight').textContent = `~${Math.round((volPerPt * activePts + 40 * (cfg.D / 400) * (cfg.N / 5) + treeExtra) * 1.24)} g PLA`;
+      const volPerPt = (4 * triArea * g.wall + 4 * (g.Lv + g.Lp + g.Lb) * g.rimH * g.wall * RIB_BEVEL_FACTOR) / 1000;
+      const hubVol = HUB_REF_VOL_CM3 * (cfg.D / 400) * (cfg.N / 5);
+      const treeExtra = cfg.treeMode !== 'none' ? TREE_SOCKET_VOL_CM3 : 0;
+      el('stWeight').textContent = `~${Math.round((volPerPt * activePts + hubVol + treeExtra) * PLA_DENSITY_G_CM3)} g PLA`;
 
-      drawScene(cfg, g, dict);
+      cachedCfg = cfg;
+      cachedG = g;
+      cachedHubTris = [...StarEngine.buildHubHalfMesh(cfg, g, false, +1), ...StarEngine.buildHubHalfMesh(cfg, g, false, -1)];
+      requestRender();
     }
 
     function drawScene(cfg, g, dict) {
@@ -2200,14 +2255,14 @@ else if (part == "assembled_preview")         assembled_preview();
           ctx.fillText(label, tl[0] + 6, tl[1] + 14);
         };
         if (maxD > 254) {
-          drawBed(360, 360, '#475569', 1.5, '360×360 mm (Prusa XL)');
+          drawBed(360, 360, '#475569', 1.5, dict.bedXL);
         } else {
-          drawBed(256, 256, '#334155', 1.2, '256×256 mm (Bambu A1/P1/X1)');
+          drawBed(256, 256, '#334155', 1.2, dict.bed256);
         }
         const mkW = g.flatW >= g.flatH ? 250 : 210, mkH = g.flatW >= g.flatH ? 210 : 250;
-        drawBed(mkW, mkH, '#f59e0b', 1.5, `${mkW}×${mkH} mm (Prusa MK4 / CORE One)`);
+        drawBed(mkW, mkH, '#f59e0b', 1.5, dict.bedMK4(mkW, mkH));
         if (maxD <= 200) {
-          drawBed(180, 180, '#64748b', 1.2, '180×180 mm (Prusa MINI+)');
+          drawBed(180, 180, '#64748b', 1.2, dict.bedMini);
         }
         ctx.setLineDash([]);
         const sx = (bedSize - g.flatW) / 2 - g.minX, sy = (bedSize - g.flatH) / 2 - g.minY;
@@ -2245,7 +2300,7 @@ else if (part == "assembled_preview")         assembled_preview();
         ctx.restore(); return;
       }
 
-      const tris = [...StarEngine.buildHubHalfMesh(cfg, g, false, +1), ...StarEngine.buildHubHalfMesh(cfg, g, false, -1)];
+      const tris = [...cachedHubTris];
       if (viewMode === 'star') {
         const expDist = (cfg.explode / 100) * (g.Rout * 0.42), angOff = StarEngine.getArmAngleOffset(cfg, g);
         const notch3D = cfg.treeMode === 'valley' ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
@@ -2297,6 +2352,7 @@ else if (part == "assembled_preview")         assembled_preview();
       const url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      lastExport = { kind: 'stl', file: filename, tris: tris.length };
       el('exportMsg').textContent = I18N[currentLang].exported(filename, tris.length);
     }
 
@@ -2305,6 +2361,7 @@ else if (part == "assembled_preview")         assembled_preview();
       const url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      lastExport = { kind: 'scad', file: filename, tris: 0 };
       el('exportMsg').textContent = I18N[currentLang].exportedScad(filename);
     }
 
@@ -2316,22 +2373,44 @@ else if (part == "assembled_preview")         assembled_preview();
     el('dlScad').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadText(StarEngine.generateOpenSCAD(c, g), `StarOne_N${c.N}_D${c.D}x${c.thick}.scad`); });
 
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
-    document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', update));
+    document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', i.id === 'pExplode'
+      ? () => { el('vExplode').textContent = `${el('pExplode').value}%`; if (cachedCfg) { cachedCfg.explode = Number(el('pExplode').value); requestRender(); } else update(); }
+      : update));
     document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
       viewMode = btn.dataset.view;
-      document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
-      update();
+      document.querySelectorAll('.view-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      requestRender();
     }));
 
+    function resetCamera() { yaw = DEFAULT_YAW; pitch = DEFAULT_PITCH; zoom = DEFAULT_ZOOM; requestRender(); }
     canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', e => {
       if (!drag || viewMode === 'flat') return;
       yaw += (e.clientX - lx) * 0.01; pitch = Math.max(-1.45, Math.min(1.45, pitch + (e.clientY - ly) * 0.01));
-      lx = e.clientX; ly = e.clientY; update();
+      lx = e.clientX; ly = e.clientY; requestRender();
     });
-    canvas.addEventListener('pointerup', () => { drag = false; });
-    canvas.addEventListener('wheel', e => { if (viewMode === 'flat') return; e.preventDefault(); zoom = Math.max(0.5, Math.min(2.6, zoom * (e.deltaY > 0 ? 0.92 : 1.08))); update(); }, { passive: false });
-    window.addEventListener('resize', update);
+    const endDrag = () => { drag = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('lostpointercapture', endDrag);
+    canvas.addEventListener('dblclick', () => { if (viewMode !== 'flat') resetCamera(); });
+    canvas.addEventListener('wheel', e => { if (viewMode === 'flat') return; e.preventDefault(); zoom = Math.max(0.5, Math.min(2.6, zoom * (e.deltaY > 0 ? 0.92 : 1.08))); requestRender(); }, { passive: false });
+    canvas.addEventListener('keydown', e => {
+      if (viewMode === 'flat') return;
+      const step = 0.12;
+      if (e.key === 'ArrowLeft')       { yaw -= step; e.preventDefault(); requestRender(); }
+      else if (e.key === 'ArrowRight') { yaw += step; e.preventDefault(); requestRender(); }
+      else if (e.key === 'ArrowUp')    { pitch = Math.max(-1.45, pitch - step); e.preventDefault(); requestRender(); }
+      else if (e.key === 'ArrowDown')  { pitch = Math.min(1.45, pitch + step); e.preventDefault(); requestRender(); }
+      else if (e.key === '+' || e.key === '=') { zoom = Math.min(2.6, zoom * 1.1); e.preventDefault(); requestRender(); }
+      else if (e.key === '-' || e.key === '_') { zoom = Math.max(0.5, zoom * 0.9); e.preventDefault(); requestRender(); }
+      else if (e.key === '0' || e.key === 'r' || e.key === 'R') { e.preventDefault(); resetCamera(); }
+    });
+    window.addEventListener('resize', requestRender);
 
     setLang(currentLang);
   </script>
