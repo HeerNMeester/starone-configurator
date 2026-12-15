@@ -21,7 +21,7 @@ Interactive, 100% browser-based parametric CAD configurator for foldable 3D star
 - **In OpenSCAD / MakerWorld:** Open [StarOne_Configurator.scad](StarOne_Configurator.scad) (or an exported `.scad` from the web app), pick a model under **Part to Generate** in the Customizer panel, adjust any dimensions, render (`F6`), and export to STL.
 
 ## Origin
-In 2025 I used Fusion3600 to create StarOne, a lighted 5 pointed star. The final assembly was a bit clumsy and not to my liking. In 2026 I drew a framework with magnets in Fusion360 to solve this problem. This worked perfectly. No messy glue-ups and instant good fit. 
+In 2025 I used Fusion360 to create StarOne, a lighted 5 pointed star. The final assembly was a bit clumsy and not to my liking. In 2026 I drew a framework with magnets in Fusion360 to solve this problem. This worked perfectly. No messy glue-ups and instant good fit. 
 However the non-LED version was not scalable anymore. As I am not a very good CAD user, and also not a good programmer I used an AI-agent to help me code a new frame, based on my original drawings. This is what you are looking at now.
 
 ## Printables App
