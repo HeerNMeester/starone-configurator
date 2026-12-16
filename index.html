@@ -1652,18 +1652,30 @@
           }
         };
         const clipBeamStart = (xStart, xEnd, ys, rad) => {
-          if (!tp && !(hp && (hp.botChannelActive || hp.topChannelActive))) return xStart;
+          if (!tp) return xStart;
           let x = xStart;
           while (x < xEnd - 4) {
             const yO = Math.max(4, yTip(x) - 0.7), yI = Math.max(1.5, yO - armW);
             const pO = rotZ([x, ys * yO, 0], rad), pI = rotZ([x, ys * yI, 0], rad);
-            const inBore = p => (tp && p[0] < tp.xTop + 0.5 && p[0] > tp.xBot && Math.abs(p[1]) < tp.rInAt(p[0]) + 0.6)
-              || (hp && hp.botChannelActive && p[0] < -hp.xChIn + 0.5 && p[0] > -hp.xChOut && Math.abs(p[1]) < hp.rChIn + 0.5)
-              || (hp && hp.topChannelActive && p[0] > hp.xChIn - 0.5 && p[0] < hp.xChOut && Math.abs(p[1]) < hp.rChIn + 0.5);
+            const inBore = p => p[0] < tp.xTop + 0.5 && p[0] > tp.xBot && Math.abs(p[1]) < tp.rInAt(p[0]) + 0.6;
             if (!inBore(pO) && !inBore(pI)) break;
             x += 1.5;
           }
           return x;
+        };
+        const clampBeamYForChannel = (x, ys, yVal, rad) => {
+          if (!hp || (!hp.botChannelActive && !hp.topChannelActive)) return yVal;
+          const cR = Math.cos(rad), sR = Math.sin(rad);
+          if (Math.abs(cR) < 0.15 || Math.abs(sR) < 0.05) return yVal;
+          const sY = Math.sign(sR);
+          if (sY * ys * cR >= 0) return yVal; // Not the channel-facing side of this arm
+          const pTest = rotZ([x, ys * yVal, 0], rad);
+          const nearBot = hp.botChannelActive && cR < 0 && pTest[0] < -hp.xChIn + 4.0 && pTest[0] > -hp.xChOut - 4.0;
+          const nearTop = hp.topChannelActive && cR > 0 && pTest[0] > hp.xChIn - 4.0 && pTest[0] < hp.xChOut + 4.0;
+          if (!nearBot && !nearTop) return yVal;
+          const yMin = hp.rChIn + 0.55;
+          const yMax = (sY * x * sR - yMin) / Math.abs(cR);
+          return Math.min(yVal, Math.max(1.2, yMax));
         };
         const topIsArm = !onlyOneArm && Array.from({ length: N }, (_, k) => ((k * 2 * Math.PI / N + angOff) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI)).some(a => a < 0.05 || Math.abs(a - 2 * Math.PI) < 0.05);
         const hangInfo = (!onlyOneArm && cfg.hangMode === 'hub') ? pushHubHangLoopHalf(tris, cfg, g, topIsArm, zSign) : { armRads: [], xHangEnd: 0 };
@@ -1682,14 +1694,20 @@
             const xBeamStart = g.hubRBot * Math.cos(alpha) - 2.0, xC0 = g.xSideStart, xC1 = g.xSideEnd - 2.0, xC2 = g.xSideEnd;
             const xT0 = g.xTopStart, xT1 = g.xTopEnd - 2.0, xT2 = g.xTopEnd, zBeamH = g.zBeamH;
             const beamSec = (x, ys) => {
-              const yOB = Math.max(1.6, yWall(x, 0) - 0.9), yOT = Math.max(0.9, yWall(x, zBeamH) - 0.9);
+              const yOB = clampBeamYForChannel(x, ys, Math.max(1.6, yWall(x, 0) - 0.9), rad);
+              const yOT = clampBeamYForChannel(x, ys, Math.max(0.9, yWall(x, zBeamH) - 0.9), rad);
               const yIB = Math.max(0.5, yOB - effArmW), yIT = Math.max(0.35, yOT - effArmW * 0.85);
               return [[x, ys * yIB, 0], [x, ys * yOB, 0], [x, ys * yOT, zBeamH], [x, ys * yIT, zBeamH]];
             };
             for (const ys of [-1, 1]) {
               const xS0 = clipBeamStart(xBeamStart, xC0, ys, rad);
-              const xs = [xS0, xC0, xC2];
-              for (let s = 0; s < 2; s++) {
+              const xs = [xS0];
+              if (hp && (hp.botChannelActive || hp.topChannelActive)) {
+                if (xS0 + 6 < xC0 - 1.5) xs.push(xS0 + 6);
+                if (xS0 + 14 < xC0 - 1.5) xs.push(xS0 + 14);
+              }
+              xs.push(xC0, xC2);
+              for (let s = 0; s < xs.length - 1; s++) {
                 if (xs[s + 1] - xs[s] > 0.5) addRL(beamSec(xs[s], ys), beamSec(xs[s + 1], ys), zSign > 0 ? 0 : 1);
               }
               const y0In = Math.max(0.8, yWall(xC0, zBeamH) - 1.2), y0Mid = yTip(xC0) + g.sideJawDepth * 0.72, y0Out = yTip(xC0) + g.sideJawDepth;
@@ -1723,11 +1741,19 @@
             const xF0 = g.hubRBot * Math.cos(alpha) - 1.5, xF1 = Math.min(g.xBeamLim - 2.0, xF0 + Math.min(32, g.Rout * 0.16));
             for (const ys of [-1, 1]) {
               const xFA = clipBeamStart(xF0, xF1, ys, rad);
-              const yOAB = Math.max(1.8, yWall(xFA, 0) - 0.8), yOAT = Math.max(1.0, yWall(xFA, zFH) - 0.8);
-              const yIAB = Math.max(0.6, yOAB - effArmW), yIAT = Math.max(0.4, yOAT - effArmW * 0.85);
-              const yOBB = Math.max(1.6, yWall(xF1, 0) - 0.8), yOBT = Math.max(0.9, yWall(xF1, zFH) - 0.8);
-              const yIBB = Math.max(0.5, yOBB - effArmW * 0.85), yIBT = Math.max(0.35, yOBT - effArmW * 0.8);
-              addRL([[xFA, ys * yIAB, 0], [xFA, ys * yOAB, 0], [xFA, ys * yOAT, zFH], [xFA, ys * yIAT, zFH]], [[xF1, ys * yIBB, 0], [xF1, ys * yOBB, 0], [xF1, ys * yOBT, zFH], [xF1, ys * yIBT, zFH]], zSign > 0 ? 0 : 1);
+              const magSec = (x, wScale) => {
+                const yOB = clampBeamYForChannel(x, ys, Math.max(1.6, yWall(x, 0) - 0.8), rad);
+                const yOT = clampBeamYForChannel(x, ys, Math.max(0.9, yWall(x, zFH) - 0.8), rad);
+                const yIB = Math.max(0.5, yOB - effArmW * wScale), yIT = Math.max(0.35, yOT - effArmW * wScale * 0.88);
+                return [[x, ys * yIB, 0], [x, ys * yOB, 0], [x, ys * yOT, zFH], [x, ys * yIT, zFH]];
+              };
+              const mxs = [xFA];
+              if (hp && (hp.botChannelActive || hp.topChannelActive) && xFA + 8 < xF1 - 1.5) mxs.push(xFA + 8);
+              mxs.push(xF1);
+              for (let s = 0; s < mxs.length - 1; s++) {
+                const ws0 = s === 0 ? 1.0 : 0.92, ws1 = s === mxs.length - 2 ? 0.85 : 0.92;
+                addRL(magSec(mxs[s], ws0), magSec(mxs[s + 1], ws1), zSign > 0 ? 0 : 1);
+              }
               const mSp = g.magSpec;
               const nF = [g.nx, ys * g.ny, g.nz * zSign], pOut = [g.pOutMag[0], ys * Math.abs(g.pOutMag[1]), g.pOutMag[2] * zSign];
               const pPad = sub(pOut, mul(nF, g.padDepth)), pBak = sub(pPad, mul(nF, mSp.back));
