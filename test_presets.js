@@ -83,6 +83,30 @@ for (const [name, cfg] of Object.entries(PRESETS)) {
   console.log(`PASS [${name}]: flat=${g.flatW.toFixed(1)}×${g.flatH.toFixed(1)} mm, mag=${g.magSpec.label} (clr=${g.magMinClr.toFixed(2)} mm), pt=${ptTris.length} tris, hub=${hubTris.length} tris`);
 }
 
+// 4. Verify unified Hanging & Cable options (tip, hub eye, top-valley channel, bottom Type-B channel)
+const FEATURE_CASES = [
+  { name: 'hub+botChannel',     ...PRESETS.star5, D: 600, thick: 138, hangMode: 'hub',    cableChannel: true,  cableDia: 3.5 },
+  { name: 'valleyHang-5pt',     ...PRESETS.star5,                     hangMode: 'valley', cableChannel: false, cableDia: 3.5 },
+  { name: 'valley+botChan-6pt', ...PRESETS.star6, D: 450, thick: 92,  hangMode: 'valley', cableChannel: true,  cableDia: 4.0 },
+  { name: 'tipEyelet-5pt',      ...PRESETS.star5,                     hangMode: 'tip',    cableChannel: false, cableDia: 3.5 }
+];
+for (const cfg of FEATURE_CASES) {
+  const g = StarEngine.computeGeometry(cfg);
+  const hubTris = StarEngine.buildHubHalfMesh(cfg, g, false, +1);
+  assert(hubTris.length > 3000, `[${cfg.name}] expected hub geometry`);
+  if (cfg.hangMode === 'valley' || cfg.cableChannel) {
+    const notchTris = StarEngine.buildUnfoldedPointMesh(cfg, g, true);
+    assert(notchTris.length > 200, `[${cfg.name}] expected channel-notch unfolded point`);
+  }
+  if (cfg.hangMode === 'tip') {
+    const tipTris = StarEngine.buildUnfoldedPointMesh(cfg, g, false);
+    assert(tipTris.length > 350, `[${cfg.name}] expected tip eyelet triangles`);
+  }
+  const scad = StarEngine.generateOpenSCAD(cfg, g);
+  assert(!/\b(NaN|undefined|Infinity)\b/.test(scad) && scad.includes(`hang_mode = "${cfg.hangMode}"`), `[${cfg.name}] invalid OpenSCAD export`);
+  console.log(`PASS [${cfg.name}]: hub=${hubTris.length} tris, scad=${scad.length}B`);
+}
+
 if (!process.exitCode) {
-  console.log(`All ${Object.keys(PRESETS).length} presets and ${langs.length} languages passed!`);
+  console.log(`All ${Object.keys(PRESETS).length} presets, ${FEATURE_CASES.length} hanging/channel cases, and ${langs.length} languages passed!`);
 }

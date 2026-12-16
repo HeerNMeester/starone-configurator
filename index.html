@@ -449,8 +449,6 @@
               class="val">0.20 mm</span></div>
           <input id="pHinge" type="range" min="0.15" max="0.40" step="0.05" value="0.20" />
         </div>
-        <label class="chk"><input id="pEyelet" type="checkbox" /> <span data-i18n="chkEyelet">Hanging eyelet at
-            tip</span></label>
         <label class="chk"><input id="pMagnets" type="checkbox" /> <span data-i18n="chkMagnets">4× magnet bosses (Ø 6×3
             mm) in point</span></label>
       </div>
@@ -485,6 +483,28 @@
               class="val">5.0 mm</span></div>
           <input id="pArmW" type="range" min="3.5" max="7.5" step="0.5" value="5.0" />
         </div>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="secHang">Hanging &amp; Cable</h2>
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="pHangMode" data-i18n="lblHangMode">Hanging method</label></div>
+          <select id="pHangMode">
+            <option value="none" data-i18n="optHangNone">None</option>
+            <option value="tip" data-i18n="optHangTip">Small eyelet at point tip (light stars)</option>
+            <option value="hub" data-i18n="optHangHub">Heavy-duty eye on central hub (500–700 mm)</option>
+            <option value="valley" data-i18n="optHangValley">Cord channel through hub &amp; top valley (between 2 points)</option>
+          </select>
+        </div>
+        <label class="chk" style="margin-top:6px;"><input id="pCableChannel" type="checkbox" /> <span data-i18n="chkCableChannel">Compact cable channel in bottom valley (Type B)</span></label>
+        <div id="cableOpts" style="display:none;">
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="pCableDia" data-i18n="lblCableDia">Channel inner diameter</label><span
+                id="vCableDia" class="val">3.5 mm</span></div>
+            <input id="pCableDia" type="range" min="2.5" max="6.0" step="0.5" value="3.5" />
+          </div>
+        </div>
+        <p id="hangHint" class="hint" style="margin-top:2px;"></p>
       </div>
 
       <div class="sec">
@@ -555,6 +575,8 @@
               Pads</span></span>
           <span><span class="dot" style="background:#ef4444;"></span><span data-i18n="legTree">Tree Topper
               Socket</span></span>
+          <span><span class="dot" style="background:#06b6d4;"></span><span data-i18n="legHang">Hanging / Cable
+              Channel</span></span>
           <span><span class="dot" style="background:#a78bfa;"></span><span data-i18n="legStar">Star Points (drag &amp;
               zoom)</span></span>
         </div>
@@ -606,7 +628,7 @@
         lblD: 'Outer diameter', lblRatio: 'Valley ratio (R_in / R_out)', lblThick: 'Total thickness (2H)', btnAuto90: 'Auto 90°',
         secPoint: 'Point Construction & Options',
         lblRimH: 'Perimeter rib height', lblWall: 'Skin & rib thickness', lblHinge: 'Living hinge thickness',
-        chkEyelet: 'Hanging eyelet at tip', chkMagnets: (m) => `4× magnet bosses (${m}) in point`,
+        chkMagnets: (m) => `4× magnet bosses (${m}) in point`,
         secHub: 'Frame Hub & Clips',
         lblHubMode: 'Frame type',
         optClip: '4-Corner Clip-Hub (no glue/magnets, reinforced arms)',
@@ -618,6 +640,21 @@
         optScrewNone: 'None (glue / snap only)',
         chkArmBridge: 'Arm cross-bridge + screw hole (rigid, no glue)',
         lblSlot: 'Clip slot width (calibration)', lblArmW: 'Arm stiffness (beam width)',
+        secHang: 'Hanging & Cable',
+        lblHangMode: 'Hanging method',
+        optHangNone: 'None',
+        optHangTip: 'Small eyelet at point tip (light stars)',
+        optHangHub: 'Heavy-duty eye on central hub (500–700 mm)',
+        optHangValley: 'Cord channel through hub & top valley (between 2 points)',
+        chkCableChannel: 'Compact cable channel in bottom valley (Type B)',
+        lblCableDia: 'Channel inner diameter',
+        hangTipHint: 'Adds a small hanging eyelet to the tip of 1 star point (best for smaller, lightweight stars).',
+        hangHubHint: 'Reinforced Ø 6 mm XY-printed eye directly on the central hub — route the cord straight up through the top point.',
+        hangValleyHint: (d, n) => `Compact Ø ${d} mm channel straight through the hub & top valley to hang between 2 points. Print ${n - 2}× standard + 2× Channel-Notch points!`,
+        hangBothChanHint: (d, n) => `Compact Ø ${d} mm channels in both top & bottom valleys. Print ${Math.max(0, n - 4)}× standard + 4× Channel-Notch points!`,
+        hangBotChanHint: (d, n) => `Compact Ø ${d} mm Type-B cable channel through hub & bottom valley. Print ${n - 2}× standard + 2× Channel-Notch points!`,
+        hangOddWarn: ' On odd stars (N=3,5,7,9), top and bottom cannot both be valleys — bottom channel is disabled while hanging from top valley.',
+        hangTreeNote: ' Tree topper socket is active — route the power cable directly through the hollow topper bore.',
         secTree: 'Christmas Tree Topper',
         lblTreeMode: 'Topper socket position',
         optTreeNone: 'None (standard star)',
@@ -630,6 +667,7 @@
         secExport: 'STL Export (Binary STL)',
         btnDlPoint: '⬇ Download Star Point (unfolded STL)',
         btnDlPointNotch: '⬇ Download Tree-Notch Point x2 (STL)',
+        btnDlPointCable: '⬇ Download Cable-Notch Point x2 (STL)',
         btnDlHub: '⬇ Download Frame Hub Half x2 (STL)',
         btnDlTestArm: '⬇ Test-Arm Half x2', btnDlClip: '⬇ Loose Slide Clip',
         btnDlScad: '⬇ Download Parametric OpenSCAD (.scad)',
@@ -637,7 +675,7 @@
         exportDefault: 'All STLs are computed directly in your browser at exact mm scale.',
         exported: (f, n) => `Exported: ${f} (${n.toLocaleString()} triangles)`,
         vwStar: '3D Star + Frame', vwHub: 'Frame Hub Only', vwFlat: 'Unfolded Print Bed', lblExplode: 'Explode:',
-        legHub: 'Frame Hub (2 halves)', legTop: 'Top/Bottom Clips', legSide: 'Side Clips / Magnet Pads', legTree: 'Tree Topper Socket', legStar: 'Star Points (drag & zoom)',
+        legHub: 'Frame Hub (2 halves)', legTop: 'Top/Bottom Clips', legSide: 'Side Clips / Magnet Pads', legTree: 'Tree Topper Socket', legHang: 'Hanging / Cable Channel', legStar: 'Star Points (drag & zoom)',
         stBedK: 'Unfolded point (bed)', stAngK: 'Fold angles (front / side)', stMitK: 'Base miter angle', stHubK: 'Frame Hub Ø', stFitK: 'Print bed check', stWgtK: 'Est. PLA (full star)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -658,7 +696,7 @@
         lblD: 'Buitendiameter', lblRatio: 'Dal-verhouding (R_in / R_out)', lblThick: 'Totale dikte (2H)', btnAuto90: 'Auto 90°',
         secPoint: 'Punt-constructie & Opties',
         lblRimH: 'Randrib hoogte', lblWall: 'Huid- & ribdikte', lblHinge: 'Scharnierdikte (living hinge)',
-        chkEyelet: 'Ophangoogje aan de spitse punt', chkMagnets: (m) => `4× magneet-bussen (${m}) in punt`,
+        chkMagnets: (m) => `4× magneet-bussen (${m}) in punt`,
         secHub: 'Frame Hub & Clips',
         lblHubMode: 'Frame-type',
         optClip: '4-Hoek Clip-Hub (zonder lijm/magneten, versterkte armen)',
@@ -670,6 +708,21 @@
         optScrewNone: 'Geen (alleen lijmen)',
         chkArmBridge: 'Verbindingsbrug + schroefgat in armen (extra stijf, geen lijm)',
         lblSlot: 'Clip sleufbreedte (kalibratie)', lblArmW: 'Arm-stijfheid (balkdikte)',
+        secHang: 'Ophangen & Kabel',
+        lblHangMode: 'Ophangmethode',
+        optHangNone: 'Geen',
+        optHangTip: 'Klein oogje aan de spitse punt (lichte sterren)',
+        optHangHub: 'Stevig ophangoog aan de centrale hub (500–700 mm)',
+        optHangValley: 'Koordkanaal door hub & bovenste dal (tussen 2 punten)',
+        chkCableChannel: 'Compact kabelkanaal in onderste dal (Type B)',
+        lblCableDia: 'Kanaal binnendiameter',
+        hangTipHint: 'Voegt een klein ophangoogje toe aan de spitse punt van 1 sterpunt (geschikt voor lichte sterren).',
+        hangHubHint: 'Extra stevig Ø 6 mm oog direct aan de centrale hub — leid het koord omhoog door de bovenste sterpunt.',
+        hangValleyHint: (d, n) => `Compact Ø ${d} mm kanaal recht door de hub & het bovenste dal om tussen 2 punten op te hangen. Print ${n - 2}× standaard + 2× Kanaal-Uitsparing punt!`,
+        hangBothChanHint: (d, n) => `Compacte Ø ${d} mm kanalen in zowel bovenste als onderste dal. Print ${Math.max(0, n - 4)}× standaard + 4× Kanaal-Uitsparing punt!`,
+        hangBotChanHint: (d, n) => `Compact Ø ${d} mm Type-B kabelkanaal door hub & onderste dal. Print ${n - 2}× standaard + 2× Kanaal-Uitsparing punt!`,
+        hangOddWarn: ' Bij oneven sterren (N=3,5,7,9) zijn boven- en onderkant niet beide een dal — onderste kanaal vervalt bij ophangen in het bovenste dal.',
+        hangTreeNote: ' Kerstboom-koker is actief — leid de kabel direct door de holle piek-koker.',
         secTree: 'Kerstboom-piek Houder',
         lblTreeMode: 'Positie piek-koker',
         optTreeNone: 'Geen (normale ster)',
@@ -682,6 +735,7 @@
         secExport: 'STL Export (Binary STL)',
         btnDlPoint: '⬇ Download Sterpunt (uitgevouwen STL)',
         btnDlPointNotch: '⬇ Download Piek-Uitsparing Punt x2 (STL)',
+        btnDlPointCable: '⬇ Download Kabel-Uitsparing Punt x2 (STL)',
         btnDlHub: '⬇ Download Frame Hub Half x2 (STL)',
         btnDlTestArm: '⬇ Test-Arm Half x2', btnDlClip: '⬇ Losse Schuif Clip',
         btnDlScad: '⬇ Download Parametrische OpenSCAD (.scad)',
@@ -689,7 +743,7 @@
         exportDefault: "Alle STL's worden direct in je browser op exacte mm-schaal berekend.",
         exported: (f, n) => `Geëxporteerd: ${f} (${n.toLocaleString()} driehoeken)`,
         vwStar: '3D Ster + Frame', vwHub: 'Alleen Frame Hub', vwFlat: 'Uitgevouwen Printplaat', lblExplode: 'Explode:',
-        legHub: 'Frame Hub (2 helften)', legTop: 'Boven-/onderclips', legSide: 'Zij-clips / Magneet-pads', legTree: 'Kerstboom-koker', legStar: 'Sterpunten (sleep & zoom)',
+        legHub: 'Frame Hub (2 helften)', legTop: 'Boven-/onderclips', legSide: 'Zij-clips / Magneet-pads', legTree: 'Kerstboom-koker', legHang: 'Ophangoog / Kabelkanaal', legStar: 'Sterpunten (sleep & zoom)',
         stBedK: 'Uitgevouwen punt (bed)', stAngK: 'Vouwhoeken (voor / zij)', stMitK: 'Basis verstekhoek', stHubK: 'Frame Hub Ø', stFitK: 'Printbed advies', stWgtK: 'Schatting PLA (hele ster)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -710,7 +764,7 @@
         lblD: 'Außendurchmesser', lblRatio: 'Tal-Verhältnis (R_in / R_out)', lblThick: 'Gesamtdicke (2H)', btnAuto90: 'Auto 90°',
         secPoint: 'Zacken-Aufbau & Optionen',
         lblRimH: 'Randrippen-Höhe', lblWall: 'Haut- & Rippendicke', lblHinge: 'Filmschanier-Dicke',
-        chkEyelet: 'Aufhängeöse an der Spitze', chkMagnets: (m) => `4× Magnetaufnahmen (${m}) im Zacken`,
+        chkMagnets: (m) => `4× Magnetaufnahmen (${m}) im Zacken`,
         secHub: 'Zentralrahmen & Clips',
         lblHubMode: 'Rahmentyp',
         optClip: '4-Ecken Clip-Hub (ohne Kleber/Magnete, verstärkt)',
@@ -722,6 +776,21 @@
         optScrewNone: 'Keine (nur kleben)',
         chkArmBridge: 'Quersteg + Schraubenloch pro Arm (stabil, ohne Kleber)',
         lblSlot: 'Clip-Schlitzbreite (Kalibrierung)', lblArmW: 'Arm-Steifigkeit (Balkenbreite)',
+        secHang: 'Aufhängung & Kabel',
+        lblHangMode: 'Aufhänge-Methode',
+        optHangNone: 'Keine',
+        optHangTip: 'Kleine Öse an der Spitze (leichte Sterne)',
+        optHangHub: 'Stabile Öse am Zentral-Hub (500–700 mm)',
+        optHangValley: 'Schnurkanal durch Hub & oberes Tal (zwischen 2 Zacken)',
+        chkCableChannel: 'Kompakter Kabelkanal im unteren Tal (Typ B)',
+        lblCableDia: 'Kanal-Innendurchmesser',
+        hangTipHint: 'Fügt eine kleine Aufhängeöse an der Spitze eines Zackens hinzu (für leichte Sterne).',
+        hangHubHint: 'Verstärkte Ø 6 mm Öse direkt am Hub — Schnur gerade durch den oberen Zacken nach oben führen.',
+        hangValleyHint: (d, n) => `Kompakter Ø ${d} mm Kanal durch Hub & oberes Tal zum Aufhängen zwischen 2 Zacken. ${n - 2}× Standard + 2× Kanal-Aussparungs-Zacken drucken!`,
+        hangBothChanHint: (d, n) => `Kompakte Ø ${d} mm Kanäle im oberen und unteren Tal. ${Math.max(0, n - 4)}× Standard + 4× Kanal-Aussparungs-Zacken drucken!`,
+        hangBotChanHint: (d, n) => `Kompakter Ø ${d} mm Typ-B-Kabelkanal durch Hub & unteres Tal. ${n - 2}× Standard + 2× Kanal-Aussparungs-Zacken drucken!`,
+        hangOddWarn: ' Bei ungeraden Sternen (N=3,5,7,9) können oben und unten nicht beide ein Tal sein — unterer Kanal entfällt bei Aufhängung im oberen Tal.',
+        hangTreeNote: ' Baumspitzen-Hülse ist aktiv — Kabel direkt durch die hohle Hülse führen.',
         secTree: 'Christbaumspitzen-Halter',
         lblTreeMode: 'Position der Hülse',
         optTreeNone: 'Keine (normaler Stern)',
@@ -734,6 +803,7 @@
         secExport: 'STL-Export (Binary STL)',
         btnDlPoint: '⬇ Sternzacken herunterladen (flach STL)',
         btnDlPointNotch: '⬇ Aussparungs-Zacken x2 herunterladen (STL)',
+        btnDlPointCable: '⬇ Kabel-Aussparungs-Zacken x2 (STL)',
         btnDlHub: '⬇ Rahmen-Hub Hälfte x2 (STL)',
         btnDlTestArm: '⬇ Test-Arm Hälfte x2', btnDlClip: '⬇ Einzelner Schiebe-Clip',
         btnDlScad: '⬇ Parametrisches OpenSCAD (.scad) laden',
@@ -741,7 +811,7 @@
         exportDefault: 'Alle STLs werden direkt im Browser im exakten mm-Maßstab erzeugt.',
         exported: (f, n) => `Exportiert: ${f} (${n.toLocaleString()} Dreiecke)`,
         vwStar: '3D-Stern + Rahmen', vwHub: 'Nur Rahmen-Hub', vwFlat: 'Flaches Druckbett', lblExplode: 'Explosion:',
-        legHub: 'Rahmen-Hub (2 Hälften)', legTop: 'Oben-/Unten-Clips', legSide: 'Seiten-Clips / Magnete', legTree: 'Baumspitzen-Hülse', legStar: 'Sternzacken (ziehen & zoomen)',
+        legHub: 'Rahmen-Hub (2 Hälften)', legTop: 'Oben-/Unten-Clips', legSide: 'Seiten-Clips / Magnete', legTree: 'Baumspitzen-Hülse', legHang: 'Aufhängung / Kabelkanal', legStar: 'Sternzacken (ziehen & zoomen)',
         stBedK: 'Flacher Zacken (Bett)', stAngK: 'Faltwinkel (vorne / seitl.)', stMitK: 'Basis-Gehrungswinkel', stHubK: 'Rahmen-Hub Ø', stFitK: 'Druckbett-Check', stWgtK: 'Gesch. PLA (ganzer Stern)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -762,7 +832,7 @@
         lblD: 'Diamètre extérieur', lblRatio: 'Ratio creux (R_in / R_out)', lblThick: 'Épaisseur totale (2H)', btnAuto90: 'Auto 90°',
         secPoint: 'Structure & Options des branches',
         lblRimH: 'Hauteur des nervures', lblWall: 'Épaisseur paroi & nervure', lblHinge: 'Épaisseur charnière souple',
-        chkEyelet: 'Œillet de suspension à la pointe', chkMagnets: (m) => `4× logements aimants (${m})`,
+        chkMagnets: (m) => `4× logements aimants (${m})`,
         secHub: 'Cadre Central & Clips',
         lblHubMode: 'Type de cadre',
         optClip: 'Hub Clips 4 coins (sans colle ni aimants, bras renforcés)',
@@ -774,6 +844,21 @@
         optScrewNone: 'Aucun (collage uniquement)',
         chkArmBridge: 'Traverse + trou de vis par bras (rigide, sans colle)',
         lblSlot: 'Largeur fente clip (calibrage)', lblArmW: 'Rigidité des bras (largeur)',
+        secHang: 'Suspension & Câble',
+        lblHangMode: 'Mode de suspension',
+        optHangNone: 'Aucun',
+        optHangTip: 'Petit œillet à la pointe (étoiles légères)',
+        optHangHub: 'Œillet renforcé sur le hub central (500–700 mm)',
+        optHangValley: 'Canal fil par le hub & creux haut (entre 2 branches)',
+        chkCableChannel: 'Canal câble compact dans le creux bas (Type B)',
+        lblCableDia: 'Diamètre intérieur du canal',
+        hangTipHint: 'Ajoute un petit œillet à la pointe d’une branche (idéal pour les étoiles légères).',
+        hangHubHint: 'Œillet renforcé Ø 6 mm sur le hub central — passez la corde par la branche supérieure.',
+        hangValleyHint: (d, n) => `Canal compact Ø ${d} mm à travers le hub & le creux supérieur pour suspendre entre 2 branches. Imprimez ${n - 2}× standard + 2× avec encoche !`,
+        hangBothChanHint: (d, n) => `Canaux compacts Ø ${d} mm dans les creux haut et bas. Imprimez ${Math.max(0, n - 4)}× standard + 4× avec encoche !`,
+        hangBotChanHint: (d, n) => `Canal câble Type B compact Ø ${d} mm par le hub & le creux bas. Imprimez ${n - 2}× standard + 2× avec encoche !`,
+        hangOddWarn: ' Sur les étoiles impaires (N=3,5,7,9), haut et bas ne peuvent être deux creux — le canal bas est désactivé en suspension creux haut.',
+        hangTreeNote: ' Le cône de sapin est actif — passez le câble par son alésage creux.',
         secTree: 'Support Cimier de Sapin',
         lblTreeMode: 'Position du cône de sapin',
         optTreeNone: 'Aucun (étoile standard)',
@@ -786,6 +871,7 @@
         secExport: 'Export STL (STL Binaire)',
         btnDlPoint: '⬇ Télécharger Branche (STL à plat)',
         btnDlPointNotch: '⬇ Télécharger Branche Encoche Sapin x2 (STL)',
+        btnDlPointCable: '⬇ Télécharger Branche Encoche Câble x2 (STL)',
         btnDlHub: '⬇ Télécharger Demi-Hub x2 (STL)',
         btnDlTestArm: '⬇ Bras-Test x2', btnDlClip: '⬇ Clip Coulissant',
         btnDlScad: '⬇ Télécharger OpenSCAD paramétrique (.scad)',
@@ -793,7 +879,7 @@
         exportDefault: 'Tous les STL sont générés directement dans le navigateur à l’échelle exacte (mm).',
         exported: (f, n) => `Exporté : ${f} (${n.toLocaleString()} triangles)`,
         vwStar: 'Étoile 3D + Cadre', vwHub: 'Cadre seul', vwFlat: 'Plateau à plat', lblExplode: 'Éclaté :',
-        legHub: 'Cadre Hub (2 moitiés)', legTop: 'Clips haut/bas', legSide: 'Clips latéraux / Aimants', legTree: 'Cône cimier sapin', legStar: 'Branches (glisser & zoomer)',
+        legHub: 'Cadre Hub (2 moitiés)', legTop: 'Clips haut/bas', legSide: 'Clips latéraux / Aimants', legTree: 'Cône cimier sapin', legHang: 'Suspension / Canal câble', legStar: 'Branches (glisser & zoomer)',
         stBedK: 'Branche à plat (plateau)', stAngK: 'Angles pliage (av. / côté)', stMitK: 'Angle onglet base', stHubK: 'Diamètre Hub', stFitK: 'Compatibilité plateau', stWgtK: 'PLA estimé (étoile)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -814,7 +900,7 @@
         lblD: 'Diámetro exterior', lblRatio: 'Relación valle (R_in / R_out)', lblThick: 'Grosor total (2H)', btnAuto90: 'Auto 90°',
         secPoint: 'Construcción de punta y opciones',
         lblRimH: 'Altura del borde perimetral', lblWall: 'Grosor de pared y borde', lblHinge: 'Grosor bisagra flexible',
-        chkEyelet: 'Ojal para colgar en la punta', chkMagnets: (m) => `4× alojamientos de imán (${m})`,
+        chkMagnets: (m) => `4× alojamientos de imán (${m})`,
         secHub: 'Marco Central y Clips',
         lblHubMode: 'Tipo de marco',
         optClip: 'Hub Clips 4 esquinas (sin pegamento/imanes, reforzado)',
@@ -826,6 +912,21 @@
         optScrewNone: 'Ninguno (solo pegamento)',
         chkArmBridge: 'Puente transversal + tornillo en brazos (rígido, sin pegamento)',
         lblSlot: 'Ancho de ranura clip (calibración)', lblArmW: 'Rigidez de brazos (ancho)',
+        secHang: 'Suspensión y Cable',
+        lblHangMode: 'Método de suspensión',
+        optHangNone: 'Ninguno',
+        optHangTip: 'Pequeño ojal en la punta (estrellas ligeras)',
+        optHangHub: 'Anilla reforzada en el hub central (500–700 mm)',
+        optHangValley: 'Canal de cordón por hub y valle superior (entre 2 puntas)',
+        chkCableChannel: 'Canal de cable compacto en el valle inferior (Tipo B)',
+        lblCableDia: 'Diámetro interior del canal',
+        hangTipHint: 'Añade un pequeño ojal en la punta de 1 brazo (ideal para estrellas ligeras).',
+        hangHubHint: 'Anilla reforzada de Ø 6 mm directamente en el hub — pasa el cordón por la punta superior.',
+        hangValleyHint: (d, n) => `Canal compacto Ø ${d} mm por el hub y valle superior para colgar entre 2 puntas. ¡Imprime ${n - 2}× estándar + 2× con muesca!`,
+        hangBothChanHint: (d, n) => `Canales compactos Ø ${d} mm en valles superior e inferior. ¡Imprime ${Math.max(0, n - 4)}× estándar + 4× con muesca!`,
+        hangBotChanHint: (d, n) => `Canal de cable compacto Tipo B Ø ${d} mm por hub y valle inferior. ¡Imprime ${n - 2}× estándar + 2× con muesca!`,
+        hangOddWarn: ' En estrellas impares (N=3,5,7,9) no puede haber valle arriba y abajo a la vez — el canal inferior se desactiva al colgar desde el valle superior.',
+        hangTreeNote: ' Soporte de árbol activo — pasa el cable por el interior hueco del cono.',
         secTree: 'Soporte Punta de Árbol de Navidad',
         lblTreeMode: 'Posición del cono soporte',
         optTreeNone: 'Ninguno (estrella normal)',
@@ -838,6 +939,7 @@
         secExport: 'Exportar STL (STL Binario)',
         btnDlPoint: '⬇ Descargar Punta (STL desplegada)',
         btnDlPointNotch: '⬇ Descargar Punta Muesca Árbol x2 (STL)',
+        btnDlPointCable: '⬇ Descargar Punta Muesca Cable x2 (STL)',
         btnDlHub: '⬇ Descargar Medio Hub x2 (STL)',
         btnDlTestArm: '⬇ Brazo de prueba x2', btnDlClip: '⬇ Clip deslizante',
         btnDlScad: '⬇ Descargar OpenSCAD paramétrico (.scad)',
@@ -845,7 +947,7 @@
         exportDefault: 'Todos los STL se calculan directamente en el navegador a escala exacta en mm.',
         exported: (f, n) => `Exportado: ${f} (${n.toLocaleString()} triángulos)`,
         vwStar: 'Estrella 3D + Marco', vwHub: 'Solo Marco Hub', vwFlat: 'Cama de impresión', lblExplode: 'Despiece:',
-        legHub: 'Marco Hub (2 mitades)', legTop: 'Clips sup./inf.', legSide: 'Clips lat. / Imanes', legTree: 'Soporte de árbol', legStar: 'Puntas (arrastrar y zoom)',
+        legHub: 'Marco Hub (2 mitades)', legTop: 'Clips sup./inf.', legSide: 'Clips lat. / Imanes', legTree: 'Soporte de árbol', legHang: 'Suspensión / Canal cable', legStar: 'Puntas (arrastrar y zoom)',
         stBedK: 'Punta desplegada (cama)', stAngK: 'Ángulos pliegue (fr. / lat.)', stMitK: 'Ángulo inglete base', stHubK: 'Diámetro Hub', stFitK: 'Ajuste en cama', stWgtK: 'PLA est. (estrella)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -866,7 +968,7 @@
         lblD: 'Vnější průměr', lblRatio: 'Poměr středu (R_in / R_out)', lblThick: 'Celková tloušťka (2H)', btnAuto90: 'Auto 90°',
         secPoint: 'Konstrukce cípu a možnosti',
         lblRimH: 'Výška obvodového žebra', lblWall: 'Tloušťka stěny a žebra', lblHinge: 'Tloušťka ohybu (pant)',
-        chkEyelet: 'Očko na zavěšení ve špičce', chkMagnets: (m) => `4× lůžka pro magnety (${m})`,
+        chkMagnets: (m) => `4× lůžka pro magnety (${m})`,
         secHub: 'Středový Rám a Klipy',
         lblHubMode: 'Typ rámu',
         optClip: '4-rohový Clip-Hub (bez lepidla/magnetů, zesílený)',
@@ -878,6 +980,21 @@
         optScrewNone: 'Žádné (pouze lepení)',
         chkArmBridge: 'Příčná spojka + otvor pro šroub v ramenech (pevné, bez lepidla)',
         lblSlot: 'Šířka drážky klipu (kalibrace)', lblArmW: 'Tuhost ramen (šířka nosníku)',
+        secHang: 'Zavěšení a Kabel',
+        lblHangMode: 'Způsob zavěšení',
+        optHangNone: 'Žádné',
+        optHangTip: 'Malé očko ve špičce cípu (lehké hvězdy)',
+        optHangHub: 'Pevné očko na středovém rámu (500–700 mm)',
+        optHangValley: 'Kanálek rámem a horním údolím (mezi 2 cípy)',
+        chkCableChannel: 'Kompaktní kabelový kanálek v dolním údolí (Typ B)',
+        lblCableDia: 'Vnitřní průměr kanálku',
+        hangTipHint: 'Přidá malé závěsné očko na špičku 1 cípu (pro lehčí hvězdy).',
+        hangHubHint: 'Zesílené Ø 6 mm očko přímo na středovém rámu — šňůru veďte nahoru horním cípem.',
+        hangValleyHint: (d, n) => `Kompaktní Ø ${d} mm kanálek skrz rám a horní údolí pro zavěšení mezi 2 cípy. Vytiskněte ${n - 2}× standardní + 2× cíp s výřezem!`,
+        hangBothChanHint: (d, n) => `Kompaktní Ø ${d} mm kanálky v horním i dolním údolí. Vytiskněte ${Math.max(0, n - 4)}× standardní + 4× cíp s výřezem!`,
+        hangBotChanHint: (d, n) => `Kompaktní Ø ${d} mm Typ-B kabelový kanálek skrz rám a dolní údolí. Vytiskněte ${n - 2}× standardní + 2× cíp s výřezem!`,
+        hangOddWarn: ' U lichých hvězd (N=3,5,7,9) nemohou být obě strany údolí — spodní kanálek se při zavěšení v horním údolí vypne.',
+        hangTreeNote: ' Držák na stromeček je aktivní — kabel veďte dutým otvorem držáku.',
         secTree: 'Držák na špičku stromečku',
         lblTreeMode: 'Pozice kónického držáku',
         optTreeNone: 'Žádný (běžná hvězda)',
@@ -890,6 +1007,7 @@
         secExport: 'Export STL (Binární STL)',
         btnDlPoint: '⬇ Stáhnout cíp hvězdy (rozložené STL)',
         btnDlPointNotch: '⬇ Stáhnout cíp s výřezem x2 (STL)',
+        btnDlPointCable: '⬇ Stáhnout cíp s výřezem kabelu x2 (STL)',
         btnDlHub: '⬇ Stáhnout polovinu rámu x2 (STL)',
         btnDlTestArm: '⬇ Testovací rameno x2', btnDlClip: '⬇ Samostatný klip',
         btnDlScad: '⬇ Stáhnout parametrický OpenSCAD (.scad)',
@@ -897,7 +1015,7 @@
         exportDefault: 'Všechny STL soubory se generují přímo v prohlížeči v přesném měřítku mm.',
         exported: (f, n) => `Exportováno: ${f} (${n.toLocaleString()} trojúhelníků)`,
         vwStar: '3D Hvězda + Rám', vwHub: 'Pouze středový rám', vwFlat: 'Rozložená tisková podložka', lblExplode: 'Rozklad:',
-        legHub: 'Středový rám (2 půlky)', legTop: 'Horní/dolní klipy', legSide: 'Boční klipy / Magnety', legTree: 'Držák na stromeček', legStar: 'Cípy hvězdy (táhni a přibliž)',
+        legHub: 'Středový rám (2 půlky)', legTop: 'Horní/dolní klipy', legSide: 'Boční klipy / Magnety', legTree: 'Držák na stromeček', legHang: 'Zavěšení / Kabelový kanál', legStar: 'Cípy hvězdy (táhni a přibliž)',
         stBedK: 'Rozložený cíp (podložka)', stAngK: 'Úhly ohybu (přední / boční)', stMitK: 'Pokosový úhel základny', stHubK: 'Průměr rámu', stFitK: 'Kontrola podložky', stWgtK: 'Odhad PLA (celá hvězda)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -1119,18 +1237,54 @@
         return { rInBot, rInTop, wallT, rOutBot, rOutTop, openHub, xTop, xBot, xMid, rOutAt, rInAt, yCut, treeCutAng, pointAvailR, pointMaxDia };
       }
 
+      function getHangParams(cfg, g) {
+        const hangMode = cfg.hangMode || (cfg.eyelet ? 'tip' : 'none');
+        const hasTree = !!(cfg.treeMode && cfg.treeMode !== 'none');
+        const angOff = getArmAngleOffset(cfg, g);
+        const isValleyAt = (targetAng) => {
+          for (let k = 0; k < g.N; k++) {
+            const vAng = angOff + g.alpha + k * 2 * Math.PI / g.N;
+            let d = ((vAng - targetAng) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+            if (Math.abs(d) < 0.05) return true;
+          }
+          return false;
+        };
+        const topIsValley = isValleyAt(0);
+        const botIsValley = isValleyAt(Math.PI);
+        const cableDia = cfg.cableDia || 3.5;
+        const rChIn = cableDia / 2, chWall = 1.4, rChOut = rChIn + chWall;
+        const topChannelActive = (hangMode === 'valley') && topIsValley;
+        const botChannelActive = !!cfg.cableChannel && !hasTree && botIsValley;
+        const canOpenHub = g.hubRIn > rChIn + 0.8;
+        const openHubTopCh = topChannelActive && canOpenHub;
+        const openHubBotCh = botChannelActive && canOpenHub;
+        const xChIn = canOpenHub ? (g.hubRIn + 0.4) : (g.hubRBot * 0.94);
+        const xChOut = g.Rin - 0.8;
+        const chCutAng = canOpenHub ? Math.asin(Math.min(0.85, (rChIn + 0.35) / g.hubRIn)) : 0;
+        return {
+          hangMode, hasTree, topIsValley, botIsValley,
+          cableDia, rChIn, chWall, rChOut,
+          topChannelActive, botChannelActive,
+          openHubTopCh, openHubBotCh, xChIn, xChOut, chCutAng
+        };
+      }
+
       function computeTreeNotchUV(cfg, g, steps = 6) {
         const tp = getTreeParams(cfg, g);
+        const hp = getHangParams(cfg, g);
+        const useChannel = cfg.treeMode !== 'valley' && (hp.topChannelActive || hp.botChannelActive);
         const uvs = [];
         for (let i = 0; i <= steps; i++) {
           const th = (Math.PI / 2) * (i / steps);
-          let rCut = tp.rOutAt(-g.Rin) + 0.65;
+          let rCut = useChannel ? (hp.rChOut + 0.45) : (tp.rOutAt(-g.Rin) + 0.65);
           let u = 0, v = 0;
           for (let it = 0; it < 3; it++) {
             u = (rCut / Math.max(4, g.Rout * Math.sin(g.alpha))) * Math.cos(th);
             v = (rCut / Math.max(4, g.H)) * Math.sin(th);
-            const dAx = g.Rin + u * (g.Rout * Math.cos(g.alpha) - g.Rin) - v * g.Rin;
-            rCut = tp.rOutAt(-dAx) + 0.65;
+            if (!useChannel) {
+              const dAx = g.Rin + u * (g.Rout * Math.cos(g.alpha) - g.Rin) - v * g.Rin;
+              rCut = tp.rOutAt(-dAx) + 0.65;
+            }
           }
           uvs.push([Math.min(0.62, u), Math.min(0.68, v)]);
         }
@@ -1234,7 +1388,7 @@
           q2(b1, b2, u2, u1);
           q2(b3, b0, u0, u3);
         }
-        if (cfg.eyelet) {
+        if (cfg.hangMode === 'tip' || cfg.eyelet) {
           const t0 = sh(g.faces2D[0].tip);
           pushHollowCylinder(tris, [t0[0] - 3.2, t0[1] - 1.2, 0], [t0[0] - 3.2, t0[1] - 1.2, 2.2], 4.2, 1.8, 0.0, 20, 4);
         }
@@ -1245,6 +1399,8 @@
         const isOdd = (g.N % 2 === 1);
         if (cfg.treeMode === 'valley') return isOdd ? 0 : g.alpha;
         if (cfg.treeMode === 'point') return isOdd ? Math.PI : 0;
+        if (cfg.hangMode === 'valley') return isOdd ? Math.PI : g.alpha;
+        if (cfg.cableChannel) return isOdd ? 0 : g.alpha;
         return 0;
       }
 
@@ -1299,6 +1455,67 @@
         }
       }
 
+      function makeDLugLoop(xEye, xRoot, w, dir) {
+        const dx = Math.abs(xEye - xRoot), pts = [];
+        for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + Math.PI * i / 12; pts.push([w * Math.cos(a), w * Math.sin(a)]); }
+        for (let s = 1; s <= 3; s++) pts.push([-dx * s / 3, w]);
+        for (let s = 1; s <= 6; s++) pts.push([-dx, w - 2 * w * s / 6]);
+        for (let s = 1; s <= 2; s++) pts.push([-dx * (3 - s) / 3, -w]);
+        return pts.map(([lx, ly]) => dir > 0 ? [xEye + lx, ly] : [xEye - lx, -ly]);
+      }
+
+      function pushValleyChannelHalf(tris, g, hp, xSign, zSign) {
+        const { rChIn, rChOut, xChIn, xChOut } = hp;
+        const xStart = xSign * xChIn, xEnd = xSign * xChOut, segs = 12;
+        const ringPts = (x, ri, ro) => {
+          const pts = [];
+          for (let i = 0; i <= segs; i++) {
+            const a = Math.PI * i / segs;
+            pts.push({ inn: [x, ri * Math.cos(a), ri * Math.sin(a) * zSign], out: [x, ro * Math.cos(a), ro * Math.sin(a) * zSign] });
+          }
+          return pts;
+        };
+        const rA = ringPts(xStart, rChIn, rChOut), rB = ringPts(xEnd, rChIn, rChOut);
+        for (let i = 0; i < segs; i++) {
+          pushLoftQuad(tris, [rA[i].inn, rA[i].out, rA[i + 1].out, rA[i + 1].inn], [rB[i].inn, rB[i].out, rB[i + 1].out, rB[i + 1].inn], 8);
+        }
+      }
+
+      function pushHubHangLoopHalf(tris, cfg, g, topIsArm, zSign) {
+        const yWall = (x, z) => (g.rhsRim - g.nx * x - g.nz * z) / g.ny;
+        const buildArmLug = (rotRad) => {
+          const xHubEdge = g.hubRBot * Math.cos(g.alpha);
+          const zLug = Math.min(g.hubH, g.zBeamH);
+          const z0 = zSign > 0 ? 0 : -zLug, z1 = zSign > 0 ? zLug : 0;
+          const lugLen = Math.min(13.5, Math.max(9.0, g.Rout * 0.055));
+          const xRoot = xHubEdge - 2.0, x1 = xHubEdge + lugLen;
+          const ySafe = Math.max(4.6, yWall(x1, zLug) - 1.2);
+          const w = Math.min(7.2, ySafe);
+          const rEye = Math.min(3.0, Math.max(1.8, w - 3.0));
+          const xEye = Math.max(xRoot + rEye + 2.5, x1 - w);
+          const loop = makeDLugLoop(xEye, xRoot, w, +1);
+          pushPerforatedPrism(tris, loop, loop, z0, z1, xEye, 0, rEye, rotRad, 8, 7);
+          return xEye + w;
+        };
+        if (topIsArm) {
+          return { armRads: [0], xHangEnd: buildArmLug(0) };
+        }
+        const xRoot = g.hubRIn + 1.8, minX = 2.5, avail = xRoot - minX;
+        if (avail >= 8.0) {
+          const zLug = Math.min(g.hubH, 4.2);
+          const z0 = zSign > 0 ? 0 : -zLug, z1 = zSign > 0 ? zLug : 0;
+          const w = Math.min(6.8, Math.max(4.4, avail * 0.45));
+          const rEye = Math.min(2.8, Math.max(1.8, w - 2.6));
+          const xEye = Math.max(minX + w + 0.4, xRoot - w - 1.4);
+          const loop = makeDLugLoop(xEye, xRoot, w, -1);
+          pushPerforatedPrism(tris, loop, loop, z0, z1, xEye, 0, rEye, 0, 8, 7);
+          return { armRads: [], xHangEnd: 0 };
+        }
+        const endA = buildArmLug(g.alpha);
+        buildArmLug(-g.alpha);
+        return { armRads: [g.alpha, -g.alpha], xHangEnd: endA };
+      }
+
       function buildHubHalfMesh(cfg, g, onlyOneArm = false, zSign = 1.0) {
         const tris = [], N = g.N, alpha = g.alpha, armCount = onlyOneArm ? 1 : N, angOff = onlyOneArm ? 0 : getArmAngleOffset(cfg, g), halfSlot = cfg.slot / 2.0, armW = cfg.armW;
         const yTip = x => (g.rhsRim - g.nx * x) / g.ny, zTip = x => (g.rhsRim - g.nx * x) / g.nz;
@@ -1309,18 +1526,22 @@
         const bodyTag = zSign > 0 ? 0 : 1;
         const hasTree = !onlyOneArm && cfg.treeMode && cfg.treeMode !== 'none';
         const tp = hasTree ? getTreeParams(cfg, g) : null;
+        const hp = !onlyOneArm ? getHangParams(cfg, g) : null;
         const rScrew = (cfg.screwDia !== undefined ? cfg.screwDia : 3.2) / 2;
         const rOutMin = Math.min(g.hubRBot, g.hubRTop);
         const rHole = (g.hubRIn + rOutMin * Math.cos(alpha)) / (1 + Math.cos(alpha));
         const canFitScrew = rScrew > 0 && (rHole - g.hubRIn) >= (rScrew + 1.0);
         const dA = canFitScrew ? Math.min(alpha * 0.72, Math.max(0.14, Math.asin(Math.min(0.85, (rScrew + 1.6) / rHole)))) : 0;
         const distFromPi = a => { let d = ((a - Math.PI) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(d); };
+        const distFromZero = a => { let d = ((a % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(d); };
         const addSolidArc = (vAng, aStart, aEnd, steps) => {
           if (aEnd - aStart < 1e-4) return;
           for (let i = 0; i < steps; i++) {
             const la0 = aStart + (aEnd - aStart) * i / steps, la1 = aStart + (aEnd - aStart) * (i + 1) / steps;
             const g0 = vAng + la0, g1 = vAng + la1, gMid = (g0 + g1) * 0.5;
             if (tp && tp.openHub && distFromPi(gMid) < tp.treeCutAng) continue;
+            if (hp && hp.openHubBotCh && distFromPi(gMid) < hp.chCutAng) continue;
+            if (hp && hp.openHubTopCh && distFromZero(gMid) < hp.chCutAng) continue;
             const ro0b = outerR(rB, la0), ro1b = outerR(rB, la1), ro0t = outerR(rT, la0), ro1t = outerR(rT, la1);
             pushLoftQuad(tris,
               [[g.hubRIn * Math.cos(g0), g.hubRIn * Math.sin(g0), z0], [ro0b * Math.cos(g0), ro0b * Math.sin(g0), z0], [ro0t * Math.cos(g0), ro0t * Math.sin(g0), z1], [g.hubRIn * Math.cos(g0), g.hubRIn * Math.sin(g0), z1]],
@@ -1328,10 +1549,28 @@
           }
         };
         if (tp && tp.openHub) {
-          // Bridge hub-ring cut edges cleanly into the outer wall of the tree-topper socket
           for (const ys of [-1, 1]) {
             const gEdge = Math.PI - ys * tp.treeCutAng;
             const yWallIn = tp.rInTop + 0.6, yWallOut = tp.rOutTop - 0.3;
+            const xHubIn = g.hubRIn * Math.cos(gEdge), xHubOut = g.hubRBot * Math.cos(gEdge);
+            pushLoftQuad(tris,
+              [[xHubIn, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z1], [xHubIn, ys * yWallIn, z1]],
+              [[xHubIn, ys * yWallOut, z0], [xHubOut, ys * yWallOut, z0], [xHubOut, ys * yWallOut, z1], [xHubIn, ys * yWallOut, z1]], bodyTag);
+          }
+        } else if (hp && hp.openHubBotCh) {
+          for (const ys of [-1, 1]) {
+            const gEdge = Math.PI - ys * hp.chCutAng;
+            const yWallIn = hp.rChIn + 0.35, yWallOut = hp.rChOut - 0.15;
+            const xHubIn = g.hubRIn * Math.cos(gEdge), xHubOut = g.hubRBot * Math.cos(gEdge);
+            pushLoftQuad(tris,
+              [[xHubIn, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z1], [xHubIn, ys * yWallIn, z1]],
+              [[xHubIn, ys * yWallOut, z0], [xHubOut, ys * yWallOut, z0], [xHubOut, ys * yWallOut, z1], [xHubIn, ys * yWallOut, z1]], bodyTag);
+          }
+        }
+        if (hp && hp.openHubTopCh) {
+          for (const ys of [-1, 1]) {
+            const gEdge = ys * hp.chCutAng;
+            const yWallIn = hp.rChIn + 0.35, yWallOut = hp.rChOut - 0.15;
             const xHubIn = g.hubRIn * Math.cos(gEdge), xHubOut = g.hubRBot * Math.cos(gEdge);
             pushLoftQuad(tris,
               [[xHubIn, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z0], [xHubOut, ys * yWallIn, z1], [xHubIn, ys * yWallIn, z1]],
@@ -1354,12 +1593,15 @@
         const holeLoopB = canFitScrew ? buildHoleLoop(rB) : null;
         const holeLoopT = canFitScrew ? buildHoleLoop(rT) : null;
         const rTreeClr = (cfg.treeDia || 24) / 2 + 2.8 + rScrew + 1.4;
+        const rChClr = hp && (hp.topChannelActive || hp.botChannelActive) ? (hp.rChOut + rScrew + 1.0) : 0;
         const valleys = onlyOneArm ? [-alpha, +alpha] : Array.from({ length: N }, (_, k) => angOff + alpha + k * 2 * Math.PI / N);
         for (let vi = 0; vi < valleys.length; vi++) {
           const vAng = valleys[vi];
           const wx = rHole * Math.cos(vAng), wy = rHole * Math.sin(vAng);
           const blockedByTree = !onlyOneArm && cfg.treeMode && cfg.treeMode !== 'none' && wx < 0 && Math.abs(wy) < rTreeClr;
-          const doHole = canFitScrew && !blockedByTree;
+          const blockedByBotCh = !onlyOneArm && hp && hp.botChannelActive && wx < 0 && Math.abs(wy) < rChClr;
+          const blockedByTopCh = !onlyOneArm && hp && hp.topChannelActive && wx > 0 && Math.abs(wy) < rChClr;
+          const doHole = canFitScrew && !blockedByTree && !blockedByBotCh && !blockedByTopCh;
           if (onlyOneArm) {
             if (doHole) {
               pushPerforatedPrism(tris, holeLoopB, holeLoopT, z0, z1, rHole, 0, rScrew, vAng, bodyTag, 7);
@@ -1410,17 +1652,25 @@
           }
         };
         const clipBeamStart = (xStart, xEnd, ys, rad) => {
-          if (!tp) return xStart;
+          if (!tp && !(hp && (hp.botChannelActive || hp.topChannelActive))) return xStart;
           let x = xStart;
           while (x < xEnd - 4) {
             const yO = Math.max(4, yTip(x) - 0.7), yI = Math.max(1.5, yO - armW);
             const pO = rotZ([x, ys * yO, 0], rad), pI = rotZ([x, ys * yI, 0], rad);
-            const inBore = p => p[0] < tp.xTop + 0.5 && p[0] > tp.xBot && Math.abs(p[1]) < tp.rInAt(p[0]) + 0.6;
+            const inBore = p => (tp && p[0] < tp.xTop + 0.5 && p[0] > tp.xBot && Math.abs(p[1]) < tp.rInAt(p[0]) + 0.6)
+              || (hp && hp.botChannelActive && p[0] < -hp.xChIn + 0.5 && p[0] > -hp.xChOut && Math.abs(p[1]) < hp.rChIn + 0.5)
+              || (hp && hp.topChannelActive && p[0] > hp.xChIn - 0.5 && p[0] < hp.xChOut && Math.abs(p[1]) < hp.rChIn + 0.5);
             if (!inBore(pO) && !inBore(pI)) break;
             x += 1.5;
           }
           return x;
         };
+        const topIsArm = !onlyOneArm && Array.from({ length: N }, (_, k) => ((k * 2 * Math.PI / N + angOff) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI)).some(a => a < 0.05 || Math.abs(a - 2 * Math.PI) < 0.05);
+        const hangInfo = (!onlyOneArm && cfg.hangMode === 'hub') ? pushHubHangLoopHalf(tris, cfg, g, topIsArm, zSign) : { armRads: [], xHangEnd: 0 };
+        const isHangArm = rad => hangInfo.armRads.some(hr => {
+          let d = ((rad - hr) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+          return Math.abs(d) < 0.05;
+        });
         for (let k = 0; k < armCount; k++) {
           const rad = k * 2 * Math.PI / N + angOff;
           if (!onlyOneArm && cfg.treeMode === 'point') {
@@ -1466,7 +1716,8 @@
             }
             const zSp0 = zTip(xT0) - 2.1, zSp1 = zTip(xT1) - 2.1, ySp = g.yOutJ;
             addRL([[xT0, -ySp, zSp0 - 1.6], [xT0, ySp, zSp0 - 1.6], [xT0, ySp, zSp0 + 0.2], [xT0, -ySp, zSp0 + 0.2]], [[xT1, -ySp, zSp1 - 1.6], [xT1, ySp, zSp1 - 1.6], [xT1, ySp, zSp1 + 0.2], [xT1, -ySp, zSp1 + 0.2]], 2);
-            addArmBridge(xBeamStart + 1.5, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH, rad);
+            const xBrMin = isHangArm(rad) ? Math.max(xBeamStart + 1.5, hangInfo.xHangEnd + 1.2) : (xBeamStart + 1.5);
+            addArmBridge(xBrMin, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH, rad);
           } else {
             const zFH = Math.min(4.0, g.zBeamH);
             const xF0 = g.hubRBot * Math.cos(alpha) - 1.5, xF1 = Math.min(g.xBeamLim - 2.0, xF0 + Math.min(32, g.Rout * 0.16));
@@ -1494,10 +1745,15 @@
                 addRL([[xA, ys * yBrIn, zFH * 0.7], [xB, ys * yBrIn, zFH * 0.7], [xB, ys * yBrOut, zFH], [xA, ys * yBrOut, zFH]], [[xA, 0, zTopA - 2.4], [xB, 0, zTopA - 2.4], [xB, ys * 1.2, zTopA], [xA, ys * 1.2, zTopA]], 2);
               }
             }
-            addArmBridge(xF0 + 1.5, xF1 - 1.0, xF0 + (xF1 - xF0) * 0.55, zFH, rad);
+            const xBrMinM = isHangArm(rad) ? Math.max(xF0 + 1.5, hangInfo.xHangEnd + 1.2) : (xF0 + 1.5);
+            addArmBridge(xBrMinM, xF1 - 1.0, xF0 + (xF1 - xF0) * 0.55, zFH, rad);
           }
         }
         if (!onlyOneArm && cfg.treeMode && cfg.treeMode !== 'none') pushTreeTopperHalf(tris, cfg, g, zSign);
+        if (!onlyOneArm && hp) {
+          if (hp.botChannelActive) pushValleyChannelHalf(tris, g, hp, -1, zSign);
+          if (hp.topChannelActive) pushValleyChannelHalf(tris, g, hp, +1, zSign);
+        }
         return tris;
       }
 
@@ -1577,8 +1833,6 @@ rim_height = ${cfg.rimH.toFixed(1)}; // [5.0:0.2:16.0]
 wall_thickness = ${cfg.wall.toFixed(1)}; // [0.8:0.1:2.0]
 // Living hinge film thickness (mm — print at 0.20mm layer height)
 hinge_thickness = ${cfg.hinge.toFixed(2)}; // [0.15:0.05:0.40]
-// Add hanging eyelet at the tip of Face 0
-use_eyelet = ${cfg.eyelet ? 'true' : 'false'};
 // Add 4x magnet bosses inside each star point
 use_magnets = ${cfg.magnets ? 'true' : 'false'};
 
@@ -1593,6 +1847,14 @@ arm_bridge = ${cfg.armBridge !== false ? 'true' : 'false'};
 clip_slot = ${cfg.slot.toFixed(2)}; // [1.50:0.05:3.40]
 // Arm beam width / stiffness (mm)
 arm_width = ${cfg.armW.toFixed(1)}; // [3.5:0.5:7.5]
+
+/* [Hanging & Cable] */
+// Hanging method: none, tip (small tip eyelet), hub (heavy-duty hub eye), valley (cord channel through hub & top valley)
+hang_mode = "${cfg.hangMode || 'none'}"; // [none:None, tip:Small eyelet at point tip, hub:Heavy-duty eye on central hub, valley:Cord channel through hub & top valley]
+// Compact Type-B cable channel through hub & bottom valley
+cable_channel = ${cfg.cableChannel ? 'true' : 'false'};
+// Compact channel inner diameter (mm)
+cable_dia = ${(cfg.cableDia || 3.5).toFixed(1)}; // [2.5:0.5:6.0]
 
 /* [Christmas Tree Topper] */
 // Tree topper socket position
@@ -1683,7 +1945,20 @@ xTreeMid = min(xTreeTop - 2.0, -(hubRBot + 4.0));
 
 angOff_deg = (tree_mode == "valley") ? ((N % 2 == 1) ? 0 : alpha_deg)
            : (tree_mode == "point")  ? ((N % 2 == 1) ? 180 : 0)
+           : (hang_mode == "valley") ? ((N % 2 == 1) ? 180 : alpha_deg)
+           : cable_channel           ? ((N % 2 == 1) ? 0 : alpha_deg)
            : 0;
+
+// Compact Type-B channel & hanging parameters
+use_eyelet = (hang_mode == "tip");
+rChIn  = cable_dia / 2;
+rChOut = rChIn + 1.4;
+topIsValley = (N % 2 == 1) ? (abs(angOff_deg - 180) < 1) : (abs(angOff_deg - alpha_deg) < 1);
+botIsValley = (N % 2 == 1) ? (abs(angOff_deg) < 1)       : (abs(angOff_deg - alpha_deg) < 1);
+topChannelActive = (hang_mode == "valley") && topIsValley;
+botChannelActive = cable_channel && (tree_mode == "none") && botIsValley;
+xChIn  = (hubRIn > rChIn + 0.8) ? (hubRIn + 0.4) : (hubRBot * 0.94);
+xChOut = Rin - 0.8;
 
 // Adaptive magnet sizing (calibrated to current star size; auto-scales on tiny stars)
 mag_dia   = ${mSp.dia};
@@ -1733,11 +2008,11 @@ function _notch_uv_pt(th, r0, it) =
         u = (r0 / max(4, Rout * sin(alpha_deg))) * cos(th),
         v = (r0 / max(4, H)) * sin(th),
         dAx = Rin + u * (Rout * cos(alpha_deg) - Rin) - v * Rin,
-        rNext = rTreeOutAt(-dAx) + 0.65
+        rNext = (tree_mode == "valley") ? (rTreeOutAt(-dAx) + 0.65) : (rChOut + 0.45)
     )
     it <= 1 ? [min(0.62, u), min(0.68, v)] : _notch_uv_pt(th, rNext, it - 1);
 
-notchUV = [for (i = [0 : 6]) _notch_uv_pt(90 * i / 6, rTreeOutAt(-Rin) + 0.65, 3)];
+notchUV = [for (i = [0 : 6]) _notch_uv_pt(90 * i / 6, (tree_mode == "valley") ? (rTreeOutAt(-Rin) + 0.65) : (rChOut + 0.45), 3)];
 
 // --- Exact CW-from-outside polyhedron loft helpers ---
 function _tri_cw(pts, i0, i1, i2, cen) =
@@ -2016,16 +2291,36 @@ module hub_half(only_one_arm = false) {
                     );
                 }
             }
+            // Compact Type-B channels through hub & bottom/top valleys
+            if (!only_one_arm && botChannelActive) {
+                translate([-xChIn, 0, 0]) rotate([0, -90, 0]) cylinder(h = abs(xChOut - xChIn), r = rChOut, $fn = 32);
+            }
+            if (!only_one_arm && topChannelActive) {
+                translate([xChIn, 0, 0]) rotate([0, 90, 0]) cylinder(h = abs(xChOut - xChIn), r = rChOut, $fn = 32);
+            }
+            // Heavy-duty hanging lug directly on central hub
+            if (!only_one_arm && hang_mode == "hub" && angOff_deg == 0) {
+                xHubE = hubRBot * cos(alpha_deg);
+                zLug = min(hubH, zBeamH);
+                lugLen = min(13.5, max(9.0, Rout * 0.055));
+                wLug = min(7.2, max(4.6, yWall(xHubE + lugLen, zLug) - 1.2));
+                xEye = max(xHubE - 2.0 + min(3.0, max(1.8, wLug - 3.0)) + 2.5, xHubE + lugLen - wLug);
+                hull() {
+                    translate([xHubE - 2.0, -wLug, 0]) cube([2.0, 2 * wLug, zLug]);
+                    translate([xEye, 0, 0]) cylinder(h = zLug, r = wLug, $fn = 24);
+                }
+            }
         }
         // Central open chamber
         translate([0, 0, -1]) cylinder(h = hubH + 2, r = hubRIn, $fn = 48);
         // Valley corner screw through-holes
         if (canFitScrew) {
             rTreeClr = rOutBot + rScrew + 1.4;
+            rChClr = (botChannelActive || topChannelActive) ? (rChOut + rScrew + 1.0) : 0;
             valleys = only_one_arm ? [-alpha_deg, alpha_deg] : [for (k = [0 : N - 1]) angOff_deg + alpha_deg + k * (360 / N)];
             for (vA = valleys) {
                 wx = rHole * cos(vA); wy = rHole * sin(vA);
-                if (!(hasTree && wx < 0 && abs(wy) < rTreeClr))
+                if (!(hasTree && wx < 0 && abs(wy) < rTreeClr) && !(botChannelActive && wx < 0 && abs(wy) < rChClr) && !(topChannelActive && wx > 0 && abs(wy) < rChClr))
                     translate([wx, wy, -1]) cylinder(h = hubH + 2, d = screw_dia, $fn = 24);
             }
         }
@@ -2039,6 +2334,23 @@ module hub_half(only_one_arm = false) {
                 for (ys = [-1, 1])
                     translate([xH, ys * yH, -1]) cylinder(h = 6, d = screw_dia, $fn = 24);
             }
+        }
+        // Compact valley channel inner bores (cut straight through hub wall)
+        if (!only_one_arm && botChannelActive) {
+            translate([-(xChIn - 2.0), 0, 0]) rotate([0, -90, 0]) cylinder(h = abs(xChOut - xChIn) + 4.0, r = rChIn, $fn = 32);
+        }
+        if (!only_one_arm && topChannelActive) {
+            translate([xChIn - 2.0, 0, 0]) rotate([0, 90, 0]) cylinder(h = abs(xChOut - xChIn) + 4.0, r = rChIn, $fn = 32);
+        }
+        // Hanging lug cord eye hole
+        if (!only_one_arm && hang_mode == "hub" && angOff_deg == 0) {
+            xHubE = hubRBot * cos(alpha_deg);
+            zLug = min(hubH, zBeamH);
+            lugLen = min(13.5, max(9.0, Rout * 0.055));
+            wLug = min(7.2, max(4.6, yWall(xHubE + lugLen, zLug) - 1.2));
+            rEye = min(3.0, max(1.8, wLug - 3.0));
+            xEye = max(xHubE - 2.0 + rEye + 2.5, xHubE + lugLen - wLug);
+            translate([xEye, 0, -1]) cylinder(h = zLug + 2, r = rEye, $fn = 24);
         }
         // Keep Z >= 0 razor-flat on print bed
         translate([-500, -500, -100]) cube([1000, 1000, 100]);
@@ -2095,7 +2407,7 @@ else if (part == "assembled_preview")         assembled_preview();
 `;
       }
 
-      return { computeGeometry, getArmAngleOffset, getTreeParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
+      return { computeGeometry, getArmAngleOffset, getTreeParams, getHangParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
     })();
 
     const PLA_DENSITY_G_CM3 = 1.24; // Typical PLA filament density (g/cm³)
@@ -2122,8 +2434,9 @@ else if (part == "assembled_preview")         assembled_preview();
       return {
         N: Number(el('pN').value), D: Number(el('pD').value), ratio: Number(el('pRatio').value),
         thick: Number(el('pThick').value), rimH: Number(el('pRimH').value), wall: Number(el('pWall').value),
-        hinge: Number(el('pHinge').value), eyelet: el('pEyelet').checked, magnets: el('pMagnets').checked,
+        hinge: Number(el('pHinge').value), eyelet: el('pHangMode').value === 'tip', magnets: el('pMagnets').checked,
         hubMode: el('pHubMode').value, screwDia: Number(el('pScrew').value), armBridge: el('pArmBridge').checked, slot: Number(el('pSlot').value), armW: Number(el('pArmW').value),
+        hangMode: el('pHangMode').value, cableChannel: el('pCableChannel').checked, cableDia: Number(el('pCableDia').value),
         treeMode: el('pTreeMode').value, treeDia: Number(el('pTreeDia').value), treeLen: Number(el('pTreeLen').value),
         explode: Number(el('pExplode').value)
       };
@@ -2161,6 +2474,7 @@ else if (part == "assembled_preview")         assembled_preview();
       el('vHinge').textContent = `${cfg.hinge.toFixed(2)} mm`;
       el('vSlot').textContent = `${cfg.slot.toFixed(2)} mm`;
       el('vArmW').textContent = `${cfg.armW.toFixed(1)} mm`;
+      el('vCableDia').textContent = `${cfg.cableDia.toFixed(1)} mm`;
       el('vTreeDia').textContent = `${cfg.treeDia} mm`;
       el('vTreeLen').textContent = `${cfg.treeLen} mm`;
       el('vExplode').textContent = `${cfg.explode}%`;
@@ -2169,8 +2483,23 @@ else if (part == "assembled_preview")         assembled_preview();
       if (chkMagEl && typeof dict.chkMagnets === 'function') chkMagEl.textContent = dict.chkMagnets(magLbl);
       const optMagEl = document.querySelector('[data-i18n="optMagnet"]');
       if (optMagEl && typeof dict.optMagnet === 'function') optMagEl.textContent = dict.optMagnet(magLbl);
+      const hpInfo = StarEngine.getHangParams(cfg, g);
+      const anyChannel = cfg.hangMode === 'valley' || cfg.cableChannel;
+      el('cableOpts').style.display = anyChannel ? 'block' : 'none';
+      const diaStr = cfg.cableDia.toFixed(1);
+      let hHint = '';
+      if (hpInfo.topChannelActive && hpInfo.botChannelActive) hHint = dict.hangBothChanHint(diaStr, cfg.N);
+      else if (hpInfo.topChannelActive) hHint = dict.hangValleyHint(diaStr, cfg.N);
+      else if (hpInfo.botChannelActive) hHint = dict.hangBotChanHint(diaStr, cfg.N);
+      else if (cfg.hangMode === 'hub') hHint = dict.hangHubHint;
+      else if (cfg.hangMode === 'tip') hHint = dict.hangTipHint;
+      if (cfg.cableChannel && hpInfo.hasTree) hHint += dict.hangTreeNote;
+      else if (cfg.cableChannel && cfg.hangMode === 'valley' && !hpInfo.botIsValley) hHint += dict.hangOddWarn;
+      el('hangHint').textContent = hHint;
       el('treeOpts').style.display = cfg.treeMode === 'none' ? 'none' : 'block';
-      el('dlPointNotch').style.display = cfg.treeMode === 'valley' ? 'block' : 'none';
+      const needsValleyNotch = cfg.treeMode === 'valley' || hpInfo.topChannelActive || hpInfo.botChannelActive;
+      el('dlPointNotch').style.display = needsValleyNotch ? 'block' : 'none';
+      el('dlPointNotch').textContent = cfg.treeMode === 'valley' ? dict.btnDlPointNotch : dict.btnDlPointCable;
       const tpInfo = StarEngine.getTreeParams(cfg, g);
       const dTop = Math.max(9, cfg.treeDia - 5.6).toFixed(0);
       if (cfg.treeMode === 'valley') {
@@ -2264,7 +2593,9 @@ else if (part == "assembled_preview")         assembled_preview();
         }
         ctx.setLineDash([]);
         const sx = (bedSize - g.flatW) / 2 - g.minX, sy = (bedSize - g.flatH) / 2 - g.minY;
-        const notch2D = cfg.treeMode === 'valley' ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
+        const hp2D = StarEngine.getHangParams(cfg, g);
+        const hasValleyNotch = cfg.treeMode === 'valley' || hp2D.topChannelActive || hp2D.botChannelActive;
+        const notch2D = hasValleyNotch ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
         for (const f of g.faces2D) {
           const t = pt(f.tip[0] + sx, f.tip[1] + sy), a = pt(f.pA[0] + sx, f.pA[1] + sy), b = pt(f.pB[0] + sx, f.pB[1] + sy);
           if (notch2D && (f.fi === 0 || f.fi === 3)) {
@@ -2301,11 +2632,18 @@ else if (part == "assembled_preview")         assembled_preview();
       const tris = [...cachedHubTris];
       if (viewMode === 'star') {
         const expDist = (cfg.explode / 100) * (g.Rout * 0.42), angOff = StarEngine.getArmAngleOffset(cfg, g);
-        const notch3D = cfg.treeMode === 'valley' ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
+        const hp3D = StarEngine.getHangParams(cfg, g);
+        const botNotch3D = cfg.treeMode === 'valley' || hp3D.botChannelActive;
+        const topNotch3D = hp3D.topChannelActive;
+        const notch3D = (botNotch3D || topNotch3D) ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
         const pushNotchedFace = (T3, V3, P3) => {
           const arc = notch3D.map(([u, v]) => StarEngine.add(V3, StarEngine.add(StarEngine.mul(StarEngine.sub(T3, V3), u), StarEngine.mul(StarEngine.sub(P3, V3), v))));
           for (let i = 0; i < arc.length - 1; i++) tris.push({ a: T3, b: arc[i], c: arc[i + 1], tag: 4 });
           tris.push({ a: T3, b: arc[arc.length - 1], c: P3, tag: 4 });
+        };
+        const matchesNotchAng = (ang) => {
+          const a = ((ang % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          return (botNotch3D && Math.abs(a - Math.PI) < 0.05) || (topNotch3D && (a < 0.05 || Math.abs(a - 2 * Math.PI) < 0.05));
         };
         for (let k = 0; k < cfg.N; k++) {
           const rad = k * 2 * Math.PI / cfg.N + angOff;
@@ -2314,8 +2652,8 @@ else if (part == "assembled_preview")         assembled_preview();
           const off = StarEngine.rotZ([expDist, 0, 0], rad);
           const Tp = StarEngine.add(StarEngine.rotZ(g.T, rad), off), VL = StarEngine.add(StarEngine.rotZ(g.VL, rad), off), VR = StarEngine.add(StarEngine.rotZ(g.VR, rad), off);
           const PF = StarEngine.add(g.PF, off), PB = StarEngine.add(g.PB, off);
-          const notchVL = notch3D && Math.abs(((rad + g.alpha) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < 0.05;
-          const notchVR = notch3D && Math.abs(((rad - g.alpha) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < 0.05;
+          const notchVL = notch3D && matchesNotchAng(rad + g.alpha);
+          const notchVR = notch3D && matchesNotchAng(rad - g.alpha);
           if (notchVL) { pushNotchedFace(Tp, VL, PF); pushNotchedFace(Tp, VL, PB); }
           else { tris.push({ a: Tp, b: VL, c: PF, tag: 4 }, { a: Tp, b: PB, c: VL, tag: 4 }); }
           if (notchVR) { pushNotchedFace(Tp, VR, PF); pushNotchedFace(Tp, VR, PB); }
@@ -2333,7 +2671,7 @@ else if (part == "assembled_preview")         assembled_preview();
         pTris.push({ ax: cx + ra[0] * scale, ay: cy - ra[1] * scale, bx: cx + rb[0] * scale, by: cy - rb[1] * scale, cx: cx + rc[0] * scale, cy: cy - rc[1] * scale, z: (ra[2] + rb[2] + rc[2]) / 3, tag: t.tag, shade: 0.32 + 0.68 * Math.abs(StarEngine.dot(n, L)) });
       }
       pTris.sort((u, v) => u.z - v.z);
-      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98] };
+      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98], 8: [6, 182, 212, 0.96] };
       for (const p of pTris) {
         const c = pal[p.tag] || [148, 163, 184, 0.8];
         ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(p.bx, p.by); ctx.lineTo(p.cx, p.cy); ctx.closePath();
@@ -2364,8 +2702,21 @@ else if (part == "assembled_preview")         assembled_preview();
     }
 
     el('dlPoint').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, false), `StarOne_Point_N${c.N}_D${c.D}x${c.thick}.stl`, `StarOne Point N=${c.N}`); });
-    el('dlPointNotch').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, true), `StarOne_Point_TreeNotch_N${c.N}_D${c.D}x${c.thick}_Tree${c.treeDia}mm_x2.stl`, `StarOne TreeNotch Point N=${c.N}`); });
-    el('dlHub').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); const tTag = c.treeMode !== 'none' ? `_Tree-${c.treeMode}-${c.treeDia}mm` : ''; downloadSTL(StarEngine.buildHubHalfMesh(c, g, false, +1), `StarOne_Hub_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${tTag}_x2.stl`, `StarOne Hub N=${c.N}`); });
+    el('dlPointNotch').addEventListener('click', () => {
+      const c = getCfg(), g = StarEngine.computeGeometry(c);
+      const isTree = c.treeMode === 'valley';
+      const fn = isTree
+        ? `StarOne_Point_TreeNotch_N${c.N}_D${c.D}x${c.thick}_Tree${c.treeDia}mm_x2.stl`
+        : `StarOne_Point_CableNotch_N${c.N}_D${c.D}x${c.thick}_Cable${c.cableDia.toFixed(1)}mm_x2.stl`;
+      downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, true), fn, isTree ? `StarOne TreeNotch Point N=${c.N}` : `StarOne CableNotch Point N=${c.N}`);
+    });
+    el('dlHub').addEventListener('click', () => {
+      const c = getCfg(), g = StarEngine.computeGeometry(c);
+      const tTag = c.treeMode !== 'none' ? `_Tree-${c.treeMode}-${c.treeDia}mm` : '';
+      const hTag = c.hangMode !== 'none' ? `_Hang-${c.hangMode}` : '';
+      const cTag = c.cableChannel ? `_TypeB-${c.cableDia.toFixed(1)}mm` : '';
+      downloadSTL(StarEngine.buildHubHalfMesh(c, g, false, +1), `StarOne_Hub_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${tTag}${hTag}${cTag}_x2.stl`, `StarOne Hub N=${c.N}`);
+    });
     el('dlTestArm').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildHubHalfMesh(c, g, true, +1), `StarOne_TestArm_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}_x2.stl`, `StarOne TestArm N=${c.N}`); });
     el('dlClip').addEventListener('click', () => { const c = getCfg(); downloadSTL(StarEngine.buildSchuifClipMesh(c), `StarOne_SlideClip_${c.slot.toFixed(2)}mm.stl`, `StarOne Clip`); });
     el('dlScad').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadText(StarEngine.generateOpenSCAD(c, g), `StarOne_N${c.N}_D${c.D}x${c.thick}.scad`); });

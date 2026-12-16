@@ -25,8 +25,6 @@ rim_height = 10.2; // [5.0:0.2:16.0]
 wall_thickness = 1.0; // [0.8:0.1:2.0]
 // Living hinge film thickness (mm — print at 0.20mm layer height)
 hinge_thickness = 0.20; // [0.15:0.05:0.40]
-// Add hanging eyelet at the tip of Face 0
-use_eyelet = false;
 // Add 4x magnet bosses inside each star point
 use_magnets = false;
 
@@ -41,6 +39,14 @@ arm_bridge = true;
 clip_slot = 2.00; // [1.50:0.05:3.40]
 // Arm beam width / stiffness (mm)
 arm_width = 5.0; // [3.5:0.5:7.5]
+
+/* [Hanging & Cable] */
+// Hanging method: none, tip (small tip eyelet), hub (heavy-duty hub eye), valley (cord channel through hub & top valley)
+hang_mode = "none"; // [none:None, tip:Small eyelet at point tip, hub:Heavy-duty eye on central hub, valley:Cord channel through hub & top valley]
+// Compact Type-B cable channel through hub & bottom valley
+cable_channel = false;
+// Compact channel inner diameter (mm)
+cable_dia = 3.5; // [2.5:0.5:6.0]
 
 /* [Christmas Tree Topper] */
 // Tree topper socket position
@@ -131,7 +137,20 @@ xTreeMid = min(xTreeTop - 2.0, -(hubRBot + 4.0));
 
 angOff_deg = (tree_mode == "valley") ? ((N % 2 == 1) ? 0 : alpha_deg)
            : (tree_mode == "point")  ? ((N % 2 == 1) ? 180 : 0)
+           : (hang_mode == "valley") ? ((N % 2 == 1) ? 180 : alpha_deg)
+           : cable_channel           ? ((N % 2 == 1) ? 0 : alpha_deg)
            : 0;
+
+// Compact Type-B channel & hanging parameters
+use_eyelet = (hang_mode == "tip");
+rChIn  = cable_dia / 2;
+rChOut = rChIn + 1.4;
+topIsValley = (N % 2 == 1) ? (abs(angOff_deg - 180) < 1) : (abs(angOff_deg - alpha_deg) < 1);
+botIsValley = (N % 2 == 1) ? (abs(angOff_deg) < 1)       : (abs(angOff_deg - alpha_deg) < 1);
+topChannelActive = (hang_mode == "valley") && topIsValley;
+botChannelActive = cable_channel && (tree_mode == "none") && botIsValley;
+xChIn  = (hubRIn > rChIn + 0.8) ? (hubRIn + 0.4) : (hubRBot * 0.94);
+xChOut = Rin - 0.8;
 
 // Adaptive magnet sizing (calibrated to current star size; auto-scales on tiny stars)
 mag_dia   = 6.2;
@@ -181,11 +200,11 @@ function _notch_uv_pt(th, r0, it) =
         u = (r0 / max(4, Rout * sin(alpha_deg))) * cos(th),
         v = (r0 / max(4, H)) * sin(th),
         dAx = Rin + u * (Rout * cos(alpha_deg) - Rin) - v * Rin,
-        rNext = rTreeOutAt(-dAx) + 0.65
+        rNext = (tree_mode == "valley") ? (rTreeOutAt(-dAx) + 0.65) : (rChOut + 0.45)
     )
     it <= 1 ? [min(0.62, u), min(0.68, v)] : _notch_uv_pt(th, rNext, it - 1);
 
-notchUV = [for (i = [0 : 6]) _notch_uv_pt(90 * i / 6, rTreeOutAt(-Rin) + 0.65, 3)];
+notchUV = [for (i = [0 : 6]) _notch_uv_pt(90 * i / 6, (tree_mode == "valley") ? (rTreeOutAt(-Rin) + 0.65) : (rChOut + 0.45), 3)];
 
 // --- Exact CW-from-outside polyhedron loft helpers ---
 function _tri_cw(pts, i0, i1, i2, cen) =
@@ -464,16 +483,36 @@ module hub_half(only_one_arm = false) {
                     );
                 }
             }
+            // Compact Type-B channels through hub & bottom/top valleys
+            if (!only_one_arm && botChannelActive) {
+                translate([-xChIn, 0, 0]) rotate([0, -90, 0]) cylinder(h = abs(xChOut - xChIn), r = rChOut, $fn = 32);
+            }
+            if (!only_one_arm && topChannelActive) {
+                translate([xChIn, 0, 0]) rotate([0, 90, 0]) cylinder(h = abs(xChOut - xChIn), r = rChOut, $fn = 32);
+            }
+            // Heavy-duty hanging lug directly on central hub
+            if (!only_one_arm && hang_mode == "hub" && angOff_deg == 0) {
+                xHubE = hubRBot * cos(alpha_deg);
+                zLug = min(hubH, zBeamH);
+                lugLen = min(13.5, max(9.0, Rout * 0.055));
+                wLug = min(7.2, max(4.6, yWall(xHubE + lugLen, zLug) - 1.2));
+                xEye = max(xHubE - 2.0 + min(3.0, max(1.8, wLug - 3.0)) + 2.5, xHubE + lugLen - wLug);
+                hull() {
+                    translate([xHubE - 2.0, -wLug, 0]) cube([2.0, 2 * wLug, zLug]);
+                    translate([xEye, 0, 0]) cylinder(h = zLug, r = wLug, $fn = 24);
+                }
+            }
         }
         // Central open chamber
         translate([0, 0, -1]) cylinder(h = hubH + 2, r = hubRIn, $fn = 48);
         // Valley corner screw through-holes
         if (canFitScrew) {
             rTreeClr = rOutBot + rScrew + 1.4;
+            rChClr = (botChannelActive || topChannelActive) ? (rChOut + rScrew + 1.0) : 0;
             valleys = only_one_arm ? [-alpha_deg, alpha_deg] : [for (k = [0 : N - 1]) angOff_deg + alpha_deg + k * (360 / N)];
             for (vA = valleys) {
                 wx = rHole * cos(vA); wy = rHole * sin(vA);
-                if (!(hasTree && wx < 0 && abs(wy) < rTreeClr))
+                if (!(hasTree && wx < 0 && abs(wy) < rTreeClr) && !(botChannelActive && wx < 0 && abs(wy) < rChClr) && !(topChannelActive && wx > 0 && abs(wy) < rChClr))
                     translate([wx, wy, -1]) cylinder(h = hubH + 2, d = screw_dia, $fn = 24);
             }
         }
@@ -487,6 +526,23 @@ module hub_half(only_one_arm = false) {
                 for (ys = [-1, 1])
                     translate([xH, ys * yH, -1]) cylinder(h = 6, d = screw_dia, $fn = 24);
             }
+        }
+        // Compact valley channel inner bores (cut straight through hub wall)
+        if (!only_one_arm && botChannelActive) {
+            translate([-(xChIn - 2.0), 0, 0]) rotate([0, -90, 0]) cylinder(h = abs(xChOut - xChIn) + 4.0, r = rChIn, $fn = 32);
+        }
+        if (!only_one_arm && topChannelActive) {
+            translate([xChIn - 2.0, 0, 0]) rotate([0, 90, 0]) cylinder(h = abs(xChOut - xChIn) + 4.0, r = rChIn, $fn = 32);
+        }
+        // Hanging lug cord eye hole
+        if (!only_one_arm && hang_mode == "hub" && angOff_deg == 0) {
+            xHubE = hubRBot * cos(alpha_deg);
+            zLug = min(hubH, zBeamH);
+            lugLen = min(13.5, max(9.0, Rout * 0.055));
+            wLug = min(7.2, max(4.6, yWall(xHubE + lugLen, zLug) - 1.2));
+            rEye = min(3.0, max(1.8, wLug - 3.0));
+            xEye = max(xHubE - 2.0 + rEye + 2.5, xHubE + lugLen - wLug);
+            translate([xEye, 0, -1]) cylinder(h = zLug + 2, r = rEye, $fn = 24);
         }
         // Keep Z >= 0 razor-flat on print bed
         translate([-500, -500, -100]) cube([1000, 1000, 100]);
