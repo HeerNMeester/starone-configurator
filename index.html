@@ -20,12 +20,13 @@
     }
 
     .app {
-      max-width: 1360px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 12px 16px;
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 16px;
+      grid-template-columns: 340px 1fr;
+      gap: 14px;
+      align-items: start;
     }
 
     @media (max-width: 960px) {
@@ -224,7 +225,7 @@
     canvas {
       display: block;
       width: 100%;
-      height: 500px;
+      height: 430px;
       cursor: grab;
       touch-action: none;
     }
@@ -325,14 +326,94 @@
     }
 
     .dl-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
-    .dl-grid .full {
-      grid-column: 1 / -1;
+    .dl-grid button {
+      flex: 1 1 180px;
+      width: auto;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sub-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .sub-card h2 {
+      margin-bottom: 8px;
+    }
+
+    .sub-card .ctrl {
+      margin-bottom: 7px;
+    }
+
+    .sub-card .hint {
+      margin: 4px 0 0 0;
+      font-size: 11px;
+    }
+
+    .export-card {
+      margin-top: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .export-card h2 {
+      margin-bottom: 6px;
+    }
+
+    .export-card .hint {
+      margin: 6px 0 0 0;
+      font-size: 11px;
+    }
+
+    .disabled-box {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px dashed var(--accent);
+      background: rgba(56, 189, 248, 0.10);
+      color: #7dd3fc;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.15s;
+    }
+
+    .file-btn:hover {
+      background: rgba(56, 189, 248, 0.20);
+    }
+
+    .file-name {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .legend {
@@ -476,77 +557,13 @@
         <div class="ctrl">
           <div class="ctrl-head"><label for="pSlot" data-i18n="lblSlot">Clip slot width (calibration)</label><span id="vSlot"
               class="val">2.00 mm</span></div>
-          <input id="pSlot" type="range" min="1.50" max="3.40" step="0.05" value="2.00" />
+          <input id="pSlot" type="range" min="1.50" max="4.50" step="0.05" value="2.00" />
         </div>
         <div class="ctrl">
           <div class="ctrl-head"><label for="pArmW" data-i18n="lblArmW">Arm stiffness (beam width)</label><span id="vArmW"
               class="val">5.0 mm</span></div>
           <input id="pArmW" type="range" min="3.5" max="7.5" step="0.5" value="5.0" />
         </div>
-      </div>
-
-      <div class="sec">
-        <h2 data-i18n="secHang">Hanging &amp; Cable</h2>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="pHangMode" data-i18n="lblHangMode">Hanging method</label></div>
-          <select id="pHangMode">
-            <option value="none" data-i18n="optHangNone">None</option>
-            <option value="tip" data-i18n="optHangTip">Small eyelet at point tip (light stars)</option>
-            <option value="hub" data-i18n="optHangHub">Heavy-duty eye on central hub (500–700 mm)</option>
-            <option value="valley" data-i18n="optHangValley">Cord channel through hub &amp; top valley (between 2 points)</option>
-          </select>
-        </div>
-        <label class="chk" style="margin-top:6px;"><input id="pCableChannel" type="checkbox" /> <span data-i18n="chkCableChannel">Compact cable channel in bottom valley (Type B)</span></label>
-        <div id="cableOpts" style="display:none;">
-          <div class="ctrl">
-            <div class="ctrl-head"><label for="pCableDia" data-i18n="lblCableDia">Channel inner diameter</label><span
-                id="vCableDia" class="val">3.5 mm</span></div>
-            <input id="pCableDia" type="range" min="2.5" max="6.0" step="0.5" value="3.5" />
-          </div>
-        </div>
-        <p id="hangHint" class="hint" style="margin-top:2px;"></p>
-      </div>
-
-      <div class="sec">
-        <h2 data-i18n="secTree">Christmas Tree Topper</h2>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="pTreeMode" data-i18n="lblTreeMode">Topper socket position</label></div>
-          <select id="pTreeMode">
-            <option value="none" data-i18n="optTreeNone">None (standard star)</option>
-            <option value="valley" data-i18n="optTreeValley">Between 2 points (in valley — ideal for N=3,5,7,9)</option>
-            <option value="point" data-i18n="optTreePoint">On a point (replaces bottom point — ideal for N=4,6,8)
-            </option>
-          </select>
-        </div>
-        <div id="treeOpts" style="display:none;">
-          <div class="ctrl">
-            <div class="ctrl-head"><label for="pTreeDia" data-i18n="lblTreeDia">Socket inner diameter (bottom)</label><span
-                id="vTreeDia" class="val">24 mm</span></div>
-            <input id="pTreeDia" type="range" min="14" max="36" step="1" value="24" />
-          </div>
-          <div class="ctrl">
-            <div class="ctrl-head"><label for="pTreeLen" data-i18n="lblTreeLen">Extension below valley</label><span id="vTreeLen"
-                class="val">55 mm</span></div>
-            <input id="pTreeLen" type="range" min="25" max="110" step="5" value="55" />
-          </div>
-          <p id="treeHint" class="hint" style="margin-top:2px;"></p>
-        </div>
-      </div>
-
-      <div class="sec">
-        <h2 data-i18n="secExport">STL Export (Binary STL)</h2>
-        <div class="dl-grid">
-          <button id="dlPoint" class="primary full" data-i18n="btnDlPoint">⬇ Download Star Point (unfolded STL)</button>
-          <button id="dlPointNotch" class="primary full"
-            style="display:none;background:#f59e0b;border-color:#d97706;color:#1c1917;" data-i18n="btnDlPointNotch">⬇
-            Download Tree-Notch Point x2 (STL)</button>
-          <button id="dlHub" class="secondary full" data-i18n="btnDlHub">⬇ Download Frame Hub Half x2 (STL)</button>
-          <button id="dlTestArm" data-i18n="btnDlTestArm">⬇ Test-Arm Half x2</button>
-          <button id="dlClip" data-i18n="btnDlClip">⬇ Loose Slide Clip</button>
-          <button id="dlScad" class="full" style="background:#334155;border-color:#64748b;color:#f8fafc;font-weight:600;" data-i18n="btnDlScad">⬇ Download Parametric OpenSCAD (.scad)</button>
-        </div>
-        <p id="exportMsg" class="hint" aria-live="polite" data-i18n="exportDefault">All STLs are computed directly in your browser at exact
-          mm scale.</p>
       </div>
     </aside>
 
@@ -609,6 +626,117 @@
           <div id="stWeight" class="stat-v">—</div>
         </div>
       </div>
+
+      <div class="sub-grid">
+        <div class="sub-card">
+          <h2 data-i18n="secPattern">Light Pattern &amp; Ribs</h2>
+          <div id="ribPatternControls">
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="pRibStyle" data-i18n="lblRibStyle">Perimeter ribs</label></div>
+              <select id="pRibStyle">
+                <option value="full" data-i18n="optRibFull">Full ribs (max rigidity)</option>
+                <option value="local" data-i18n="optRibLocal">Clip-zone ribs only (minimal shadow)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="pPatternMode" data-i18n="lblPatternMode">Hidden 1-layer pattern</label></div>
+              <select id="pPatternMode">
+                <option value="none" data-i18n="optPatNone">None (solid wall)</option>
+                <option value="snowflakes" data-i18n="optPatSnowflakes">Snowflake Flurry (all-over mix)</option>
+                <option value="xmasmix" data-i18n="optPatXmasMix">Christmas Icons (bells, trees, gifts, reindeer)</option>
+                <option value="angels" data-i18n="optPatAngels">Christmas Angels &amp; Stars</option>
+                <option value="starfield" data-i18n="optPatStarfield">Starry Night (8-pt &amp; 4-pt scatter)</option>
+                <option value="custom" data-i18n="optPatCustom">Custom image upload (PNG / JPG / SVG)</option>
+              </select>
+            </div>
+            <div id="patternOpts" style="display:none;">
+              <div id="patternUploadBox" class="ctrl" style="display:none;">
+                <label class="file-btn" for="pPatternFile"><span data-i18n="btnPatUpload">Choose pattern image (PNG/JPG/SVG)</span></label>
+                <input id="pPatternFile" type="file" accept="image/*,.svg" style="display:none;" />
+                <div id="patFileName" class="file-name"></div>
+                <div class="ctrl-head" style="margin-top:6px;"><label for="pPatternThresh" data-i18n="lblPatThresh">Contrast threshold</label><span id="vPatThresh" class="val">50%</span></div>
+                <input id="pPatternThresh" type="range" min="15" max="85" step="1" value="50" />
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="pPatternScale" data-i18n="lblPatScale">Pattern scale</label><span id="vPatScale" class="val">100%</span></div>
+                <input id="pPatternScale" type="range" min="50" max="180" step="5" value="100" />
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="pPatternFaces" data-i18n="lblPatternFaces">Patterned faces</label></div>
+                <select id="pPatternFaces">
+                  <option value="2" data-i18n="optPatFaces2">Front only (2 faces)</option>
+                  <option value="4" data-i18n="optPatFaces4">All around (4 faces)</option>
+                </select>
+              </div>
+              <label class="chk" style="margin-bottom:2px;"><input id="pPatternInvert" type="checkbox" /> <span data-i18n="chkPatternInvert">Invert (dark silhouette on lit star)</span></label>
+            </div>
+          </div>
+          <p id="patternHint" class="hint"></p>
+        </div>
+
+        <div class="sub-card">
+          <h2 data-i18n="secHang">Hanging &amp; Cable</h2>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="pHangMode" data-i18n="lblHangMode">Hanging method</label></div>
+            <select id="pHangMode">
+              <option value="none" data-i18n="optHangNone">None</option>
+              <option value="tip" data-i18n="optHangTip">Small eyelet at point tip (light stars)</option>
+              <option value="hub" data-i18n="optHangHub">Heavy-duty eye on central hub (500–700 mm)</option>
+              <option value="valley" data-i18n="optHangValley">Cord channel through hub &amp; top valley (between 2 points)</option>
+            </select>
+          </div>
+          <label class="chk" style="margin-top:4px;"><input id="pCableChannel" type="checkbox" /> <span data-i18n="chkCableChannel">Compact cable channel in bottom valley (Type B)</span></label>
+          <div id="cableOpts" style="display:none;">
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="pCableDia" data-i18n="lblCableDia">Channel inner diameter</label><span
+                  id="vCableDia" class="val">3.5 mm</span></div>
+              <input id="pCableDia" type="range" min="2.5" max="6.0" step="0.5" value="3.5" />
+            </div>
+          </div>
+          <p id="hangHint" class="hint"></p>
+        </div>
+
+        <div class="sub-card">
+          <h2 data-i18n="secTree">Christmas Tree Topper</h2>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="pTreeMode" data-i18n="lblTreeMode">Topper socket position</label></div>
+            <select id="pTreeMode">
+              <option value="none" data-i18n="optTreeNone">None (standard star)</option>
+              <option value="valley" data-i18n="optTreeValley">Between 2 points (in valley — ideal for N=3,5,7,9)</option>
+              <option value="point" data-i18n="optTreePoint">On a point (replaces bottom point — ideal for N=4,6,8)</option>
+            </select>
+          </div>
+          <div id="treeOpts" style="display:none;">
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="pTreeDia" data-i18n="lblTreeDia">Socket inner diameter (bottom)</label><span
+                  id="vTreeDia" class="val">24 mm</span></div>
+              <input id="pTreeDia" type="range" min="14" max="36" step="1" value="24" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="pTreeLen" data-i18n="lblTreeLen">Extension below valley</label><span id="vTreeLen"
+                  class="val">55 mm</span></div>
+              <input id="pTreeLen" type="range" min="25" max="110" step="5" value="55" />
+            </div>
+            <p id="treeHint" class="hint"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-card">
+        <h2 data-i18n="secExport">STL Export (Binary STL)</h2>
+        <div class="dl-grid">
+          <button id="dlPoint" class="primary" data-i18n="btnDlPoint">⬇ Download Star Point (unfolded STL)</button>
+          <button id="dlPointNotch" class="primary"
+            style="display:none;background:#f59e0b;border-color:#d97706;color:#1c1917;" data-i18n="btnDlPointNotch">⬇
+            Download Tree-Notch Point x2 (STL)</button>
+          <button id="dlHub" class="secondary" data-i18n="btnDlHub">⬇ Download Frame Hub Half x2 (STL)</button>
+          <button id="dlTestArm" data-i18n="btnDlTestArm">⬇ Test-Arm Half x2</button>
+          <button id="dlClip" data-i18n="btnDlClip">⬇ Loose Slide Clip</button>
+          <button id="dlScad" style="background:#334155;border-color:#64748b;color:#f8fafc;font-weight:600;" data-i18n="btnDlScad">⬇ Download Parametric OpenSCAD (.scad)</button>
+        </div>
+        <p id="exportMsg" class="hint" aria-live="polite" data-i18n="exportDefault">All STLs are computed directly in your browser at exact
+          mm scale.</p>
+      </div>
     </main>
   </div>
 
@@ -640,6 +768,29 @@
         optScrewNone: 'None (glue / snap only)',
         chkArmBridge: 'Arm cross-bridge + screw hole (rigid, no glue)',
         lblSlot: 'Clip slot width (calibration)', lblArmW: 'Arm stiffness (beam width)',
+        secPattern: 'Light Pattern & Ribs',
+        lblRibStyle: 'Perimeter ribs',
+        optRibFull: 'Full ribs (max rigidity)',
+        optRibLocal: 'Clip-zone ribs only (minimal shadow)',
+        lblPatternMode: 'Hidden 1-layer pattern',
+        optPatNone: 'None (solid wall)',
+        optPatSnowflakes: 'Snowflake Flurry (all-over mix)',
+        optPatXmasMix: 'Christmas Icons (bells, trees, gifts, reindeer)',
+        optPatAngels: 'Christmas Angels & Stars',
+        optPatStarfield: 'Starry Night (8-pt & 4-pt scatter)',
+        optPatCustom: 'Custom image upload (PNG / JPG / SVG)',
+        btnPatUpload: 'Choose pattern image (PNG/JPG/SVG)',
+        lblPatScale: 'Pattern scale',
+        lblPatThresh: 'Contrast threshold',
+        patNoFile: 'Upload a high-contrast B&W or silhouette image to tile across the star.',
+        lblPatternFaces: 'Patterned faces',
+        optPatFaces2: 'Front only (2 faces)',
+        optPatFaces4: 'All around (4 faces)',
+        chkPatternInvert: 'Invert (dark silhouette on lit star)',
+        patClipOnlyNote: 'Switch Frame type to 4-Corner Clip-Hub to enable clip-zone ribs & hidden light patterns.',
+        patLocalRibHint: 'Ribs are placed only at the 4 clip zones (with 45° tapers) — minimal shadow and less PLA.',
+        patActiveHint: 'First layer (0.20 mm) stays solid & textured; pattern glows cleanly when backlit. Switch to "Unfolded Print Bed" to inspect.',
+        patWallTip: ' Tip: set skin thickness to 1.4–1.8 mm (light PLA) for crisp contrast.',
         secHang: 'Hanging & Cable',
         lblHangMode: 'Hanging method',
         optHangNone: 'None',
@@ -708,6 +859,29 @@
         optScrewNone: 'Geen (alleen lijmen)',
         chkArmBridge: 'Verbindingsbrug + schroefgat in armen (extra stijf, geen lijm)',
         lblSlot: 'Clip sleufbreedte (kalibratie)', lblArmW: 'Arm-stijfheid (balkdikte)',
+        secPattern: 'Lichtpatroon & Ribben',
+        lblRibStyle: 'Randribben',
+        optRibFull: 'Volledige ribben (max. stijfheid)',
+        optRibLocal: 'Alleen op klemzones (minimale schaduw)',
+        lblPatternMode: 'Verborgen 1-laags patroon',
+        optPatNone: 'Geen (dichte wand)',
+        optPatSnowflakes: 'Sneeuwvlokken-mix (all-over)',
+        optPatXmasMix: 'Kerst-iconen mix (klok, boom, cadeau, rendier)',
+        optPatAngels: 'Kerstengeltjes & Sterren',
+        optPatStarfield: 'Sterrenhemel (8- & 4-puntige sterren)',
+        optPatCustom: 'Eigen afbeelding uploaden (PNG / JPG / SVG)',
+        btnPatUpload: 'Kies patroon-afbeelding (PNG/JPG/SVG)',
+        lblPatScale: 'Patroonschaal',
+        lblPatThresh: 'Contrast-drempel',
+        patNoFile: 'Upload een zwart-wit of silhouet-afbeelding; wordt naadloos herhaald op de punten.',
+        lblPatternFaces: 'Aantal vlakken met patroon',
+        optPatFaces2: 'Alleen voorkant (2 vlakken)',
+        optPatFaces4: 'Rondom (4 vlakken)',
+        chkPatternInvert: 'Omkeren (donker silhouet op verlichte ster)',
+        patClipOnlyNote: 'Kies Frame-type "4-Hoek Clip-Hub" om klem-ribben en lichtpatronen te gebruiken.',
+        patLocalRibHint: 'Ribben zitten alleen op de 4 klemzones (met 45° uitloop) — minimale schaduw en minder PLA.',
+        patActiveHint: 'Laag 1 (0,20 mm) blijft volledig dicht met bed-textuur; het patroon licht scherp op met licht erachter. Bekijk het op "Uitgevouwen Printplaat".',
+        patWallTip: ' Tip: zet huid- & ribdikte op 1,4–1,8 mm (licht PLA) voor hoog contrast.',
         secHang: 'Ophangen & Kabel',
         lblHangMode: 'Ophangmethode',
         optHangNone: 'Geen',
@@ -776,6 +950,29 @@
         optScrewNone: 'Keine (nur kleben)',
         chkArmBridge: 'Quersteg + Schraubenloch pro Arm (stabil, ohne Kleber)',
         lblSlot: 'Clip-Schlitzbreite (Kalibrierung)', lblArmW: 'Arm-Steifigkeit (Balkenbreite)',
+        secPattern: 'Lichtmuster & Rippen',
+        lblRibStyle: 'Randrippen',
+        optRibFull: 'Volle Rippen (max. Steifigkeit)',
+        optRibLocal: 'Nur an Clip-Zonen (weniger Schatten)',
+        lblPatternMode: 'Verstecktes 1-Schicht-Muster',
+        optPatNone: 'Keines (volle Wand)',
+        optPatSnowflakes: 'Schneeflocken-Mix (All-Over)',
+        optPatXmasMix: 'Weihnachts-Icons (Glocke, Baum, Geschenk, Rentier)',
+        optPatAngels: 'Weihnachtsengel & Sterne',
+        optPatStarfield: 'Sternenhimmel (8- & 4-zackige Sterne)',
+        optPatCustom: 'Eigenes Bild hochladen (PNG / JPG / SVG)',
+        btnPatUpload: 'Musterbild wählen (PNG/JPG/SVG)',
+        lblPatScale: 'Muster-Größe',
+        lblPatThresh: 'Kontrast-Schwelle',
+        patNoFile: 'Lade ein kontrastreiches Schwarz-Weiß- oder Silhouettenbild hoch.',
+        lblPatternFaces: 'Flächen mit Muster',
+        optPatFaces2: 'Nur Vorderseite (2 Flächen)',
+        optPatFaces4: 'Rundum (4 Flächen)',
+        chkPatternInvert: 'Invertieren (dunkle Silhouette)',
+        patClipOnlyNote: 'Wähle "4-Ecken Clip-Hub", um Clip-Zonen-Rippen und Lichtmuster zu nutzen.',
+        patLocalRibHint: 'Rippen sitzen nur an den 4 Clip-Zonen (mit 45°-Auslauf) — kaum Schatten und weniger PLA.',
+        patActiveHint: 'Erste Schicht (0,20 mm) bleibt geschlossen & texturiert; das Muster leuchtet bei Gegenlicht auf. Vorschau unter "Flaches Druckbett".',
+        patWallTip: ' Tipp: Wandstärke 1,4–1,8 mm (helles PLA) für starken Kontrast.',
         secHang: 'Aufhängung & Kabel',
         lblHangMode: 'Aufhänge-Methode',
         optHangNone: 'Keine',
@@ -844,6 +1041,29 @@
         optScrewNone: 'Aucun (collage uniquement)',
         chkArmBridge: 'Traverse + trou de vis par bras (rigide, sans colle)',
         lblSlot: 'Largeur fente clip (calibrage)', lblArmW: 'Rigidité des bras (largeur)',
+        secPattern: 'Motif Lumineux & Nervures',
+        lblRibStyle: 'Nervures périphériques',
+        optRibFull: 'Nervures complètes (rigidité max)',
+        optRibLocal: 'Zones de clips seules (ombre min.)',
+        lblPatternMode: 'Motif caché 1 couche (lithophane)',
+        optPatNone: 'Aucun (paroi pleine)',
+        optPatSnowflakes: 'Pluie de flocons (mix intégral)',
+        optPatXmasMix: 'Icônes de Noël (cloche, sapin, cadeau, renne)',
+        optPatAngels: 'Anges de Noël & Étoiles',
+        optPatStarfield: 'Nuit étoilée (étoiles 8 & 4 branches)',
+        optPatCustom: 'Importer une image (PNG / JPG / SVG)',
+        btnPatUpload: 'Choisir une image (PNG/JPG/SVG)',
+        lblPatScale: 'Échelle du motif',
+        lblPatThresh: 'Seuil de contraste',
+        patNoFile: 'Importez une image noir & blanc ou silhouette à répéter sur l’étoile.',
+        lblPatternFaces: 'Faces avec motif',
+        optPatFaces2: 'Face avant seule (2 faces)',
+        optPatFaces4: 'Tout autour (4 faces)',
+        chkPatternInvert: 'Inverser (silhouette sombre)',
+        patClipOnlyNote: 'Sélectionnez "Hub Clips 4 coins" pour activer les nervures locales et motifs lumineux.',
+        patLocalRibHint: 'Nervures uniquement sur les 4 zones de clips (biseau 45°) — ombre minimale et moins de PLA.',
+        patActiveHint: 'La 1re couche (0,20 mm) reste lisse et fermée ; le motif s’illumine par transparence. Aperçu dans "Plateau à plat".',
+        patWallTip: ' Conseil : épaisseur 1,4–1,8 mm (PLA clair) pour un contraste net.',
         secHang: 'Suspension & Câble',
         lblHangMode: 'Mode de suspension',
         optHangNone: 'Aucun',
@@ -912,6 +1132,29 @@
         optScrewNone: 'Ninguno (solo pegamento)',
         chkArmBridge: 'Puente transversal + tornillo en brazos (rígido, sin pegamento)',
         lblSlot: 'Ancho de ranura clip (calibración)', lblArmW: 'Rigidez de brazos (ancho)',
+        secPattern: 'Patrón de Luz y Nervios',
+        lblRibStyle: 'Bordes perimetrales',
+        optRibFull: 'Bordes completos (máx. rigidez)',
+        optRibLocal: 'Solo zonas de clip (sombra mín.)',
+        lblPatternMode: 'Patrón oculto de 1 capa',
+        optPatNone: 'Ninguno (pared sólida)',
+        optPatSnowflakes: 'Mezcla de copos de nieve',
+        optPatXmasMix: 'Iconos navideños (campana, árbol, regalo, reno)',
+        optPatAngels: 'Ángeles de Navidad y Estrellas',
+        optPatStarfield: 'Cielo estrellado (estrellas de 8 y 4 puntas)',
+        optPatCustom: 'Subir imagen propia (PNG / JPG / SVG)',
+        btnPatUpload: 'Elegir imagen de patrón (PNG/JPG/SVG)',
+        lblPatScale: 'Escala del patrón',
+        lblPatThresh: 'Umbral de contraste',
+        patNoFile: 'Sube una imagen de silueta o alto contraste para repetir en la estrella.',
+        lblPatternFaces: 'Caras con patrón',
+        optPatFaces2: 'Solo frente (2 caras)',
+        optPatFaces4: 'Todo alrededor (4 caras)',
+        chkPatternInvert: 'Invertir (silueta oscura)',
+        patClipOnlyNote: 'Elige "Hub Clips 4 esquinas" para activar nervios locales y patrones de luz.',
+        patLocalRibHint: 'Nervios solo en las 4 zonas de clip (chaflán 45°) — sombra mínima y menos PLA.',
+        patActiveHint: 'La 1ª capa (0,20 mm) queda cerrada y texturizada; el patrón brilla al retroiluminarlo. Míralo en "Cama de impresión".',
+        patWallTip: ' Consejo: grosor 1,4–1,8 mm (PLA claro) para mayor contraste.',
         secHang: 'Suspensión y Cable',
         lblHangMode: 'Método de suspensión',
         optHangNone: 'Ninguno',
@@ -980,6 +1223,29 @@
         optScrewNone: 'Žádné (pouze lepení)',
         chkArmBridge: 'Příčná spojka + otvor pro šroub v ramenech (pevné, bez lepidla)',
         lblSlot: 'Šířka drážky klipu (kalibrace)', lblArmW: 'Tuhost ramen (šířka nosníku)',
+        secPattern: 'Světelný Vzor a Žebra',
+        lblRibStyle: 'Obvodová žebra',
+        optRibFull: 'Plná žebra (max. tuhost)',
+        optRibLocal: 'Jen na klipech (minimální stín)',
+        lblPatternMode: 'Skrytý 1-vrstvý vzor',
+        optPatNone: 'Žádný (plná stěna)',
+        optPatSnowflakes: 'Směs sněhových vloček',
+        optPatXmasMix: 'Vánoční ikony (zvon, stromek, dárek, sob)',
+        optPatAngels: 'Vánoční andělé a hvězdy',
+        optPatStarfield: 'Hvězdná obloha (8- a 4-cípé hvězdy)',
+        optPatCustom: 'Nahrát vlastní obrázek (PNG / JPG / SVG)',
+        btnPatUpload: 'Vybrat obrázek vzoru (PNG/JPG/SVG)',
+        lblPatScale: 'Měřítko vzoru',
+        lblPatThresh: 'Práh kontrastu',
+        patNoFile: 'Nahrajte kontrastní černobílý obrázek nebo siluetu k opakování na hvězdě.',
+        lblPatternFaces: 'Strany se vzorem',
+        optPatFaces2: 'Jen přední strana (2 plochy)',
+        optPatFaces4: 'Kolem dokola (4 plochy)',
+        chkPatternInvert: 'Invertovat (tmavá silueta)',
+        patClipOnlyNote: 'Vyberte "4-rohový Clip-Hub" pro aktivaci lokálních žeber a světelných vzorů.',
+        patLocalRibHint: 'Žebra jen v místech 4 klipů (45° náběh) — minimální stín a méně PLA.',
+        patActiveHint: 'První vrstva (0,20 mm) zůstává plná s texturou; vzor se rozsvítí při podsvícení. Náhled v "Rozložená tisková podložka".',
+        patWallTip: ' Tip: tloušťka stěny 1,4–1,8 mm (světlé PLA) pro silný kontrast.',
         secHang: 'Zavěšení a Kabel',
         lblHangMode: 'Způsob zavěšení',
         optHangNone: 'Žádné',
@@ -1117,7 +1383,7 @@
         const hubRIn = Math.max(5.0, Math.min(hubRTop - minRingWall, hubRTop * Math.cos(alpha) - 3.5, hubRBot * 0.64));
         const baseValY = innerValleyR * Math.sin(alpha);
         const halfSlotEst = (cfg.slot || 2.0) / 2;
-        const zBeamH = Math.min(4.4, Math.max(halfSlotEst + 1.5, Math.min(hubH * 0.76, innerPeakH * 0.19)));
+        const zBeamH = Math.min(4.8, Math.max(halfSlotEst + 1.5, Math.min(hubH * 0.76, innerPeakH * 0.19)));
         const sideJawDepth = Math.min(4.6, Math.max(2.3, Math.min(rimH * 0.44, baseValY * 0.25)));
         const topJawH = Math.min(4.6, Math.max(2.3, Math.min(rimH * 0.44, innerPeakH * 0.22)));
         const yOutJ = halfSlotEst + 1.75;
@@ -1291,8 +1557,513 @@
         return uvs;
       }
 
+      function getLocalRibRanges(g) {
+        const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const valSpan = Math.max(10, g.Rout - g.Rin * Math.cos(g.alpha));
+        const tSide0 = cl((g.Rout - (g.xSideEnd + 3.5)) / valSpan, 0.04, 0.88);
+        const tSide1 = cl((g.Rout - (g.xSideStart - 3.5)) / valSpan, tSide0 + 0.08, 0.96);
+        const tTop0 = cl((g.Rout - (g.xTopEnd + 3.5)) / Math.max(10, g.Rout), 0.04, 0.88);
+        const tTop1 = cl((g.Rout - (g.xTopStart - 3.5)) / Math.max(10, g.Rout), tTop0 + 0.08, 0.96);
+        return { tSide0, tSide1, tTop0, tTop1 };
+      }
+
+      const TILE_SZ = 512;
+      const _tileCache = new Map();
+      let _customImg = null, _customVersion = 0;
+
+      function setCustomPatternImage(img) {
+        _customImg = img;
+        _customVersion++;
+        for (const k of [..._tileCache.keys()]) if (k.startsWith('custom|')) _tileCache.delete(k);
+      }
+
+      function hasCustomPatternImage() { return !!_customImg; }
+
+      function _drawStarPath(ctx, cx, cy, nPts, rOut, rIn, rot = -Math.PI / 2) {
+        ctx.beginPath();
+        for (let i = 0; i < nPts * 2; i++) {
+          const r = (i % 2 === 0) ? rOut : rIn;
+          const a = rot + i * Math.PI / nPts;
+          const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      }
+
+      function _drawWrap(ctx, S, cx, cy, margin, fn) {
+        for (let ox = -S; ox <= S; ox += S) {
+          const x = cx + ox;
+          if (x < -margin || x > S + margin) continue;
+          for (let oy = -S; oy <= S; oy += S) {
+            const y = cy + oy;
+            if (y < -margin || y > S + margin) continue;
+            ctx.save();
+            ctx.translate(x, y);
+            fn(ctx);
+            ctx.restore();
+          }
+        }
+      }
+
+      function _drawSnowflake(ctx, type, r, rot) {
+        ctx.rotate(rot);
+        ctx.strokeStyle = '#fff';
+        ctx.fillStyle = '#fff';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const lw = Math.max(5.2, r * 0.135);
+        if (type === 0) {
+          // Classic branched crystal
+          ctx.lineWidth = lw;
+          for (let i = 0; i < 6; i++) {
+            ctx.save(); ctx.rotate(i * Math.PI / 3);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r, 0); ctx.stroke();
+            ctx.lineWidth = lw * 0.85;
+            ctx.beginPath();
+            ctx.moveTo(0.46 * r, 0); ctx.lineTo(0.70 * r, 0.25 * r);
+            ctx.moveTo(0.46 * r, 0); ctx.lineTo(0.70 * r, -0.25 * r);
+            ctx.moveTo(0.74 * r, 0); ctx.lineTo(0.92 * r, 0.16 * r);
+            ctx.moveTo(0.74 * r, 0); ctx.lineTo(0.92 * r, -0.16 * r);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.21, 0, Math.PI * 2); ctx.fill();
+        } else if (type === 1) {
+          // Lacy medallion rosette with carved inner star
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3;
+            const c = Math.cos(a), s = Math.sin(a), p = -s, q = c;
+            ctx.moveTo(0.20 * r * c, 0.20 * r * s);
+            ctx.quadraticCurveTo(0.55 * r * c + 0.24 * r * p, 0.55 * r * s + 0.24 * r * q, 0.96 * r * c, 0.96 * r * s);
+            ctx.quadraticCurveTo(0.55 * r * c - 0.24 * r * p, 0.55 * r * s - 0.24 * r * q, 0.20 * r * c, 0.20 * r * s);
+          }
+          ctx.arc(0, 0, r * 0.44, 0, Math.PI * 2);
+          // inner cutout hexagon
+          for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3 + Math.PI / 6;
+            const px = 0.22 * r * Math.cos(a), py = 0.22 * r * Math.sin(a);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill('evenodd');
+          for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3 + Math.PI / 6;
+            ctx.beginPath(); ctx.arc(0.74 * r * Math.cos(a), 0.74 * r * Math.sin(a), Math.max(3.6, r * 0.11), 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (type === 2) {
+          // 8-pointed frost crystal
+          ctx.lineWidth = lw * 0.92;
+          for (let i = 0; i < 8; i++) {
+            const len = (i % 2 === 0) ? r : r * 0.74;
+            ctx.save(); ctx.rotate(i * Math.PI / 4);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke();
+            if (i % 2 === 0) {
+              ctx.beginPath();
+              ctx.moveTo(0.56 * len, -0.19 * len); ctx.lineTo(0.72 * len, 0); ctx.lineTo(0.56 * len, 0.19 * len);
+              ctx.stroke();
+            } else {
+              ctx.beginPath(); ctx.arc(len, 0, Math.max(3.5, r * 0.10), 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          }
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2); ctx.fill();
+        } else if (type === 3) {
+          // Fern crystal with 3 pairs of needles
+          ctx.lineWidth = lw;
+          for (let i = 0; i < 6; i++) {
+            ctx.save(); ctx.rotate(i * Math.PI / 3);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r * 0.96, 0); ctx.stroke();
+            ctx.lineWidth = lw * 0.78;
+            for (const [t0, dx, dy] of [[0.34, 0.20, 0.22], [0.56, 0.21, 0.22], [0.76, 0.16, 0.15]]) {
+              ctx.beginPath();
+              ctx.moveTo(t0 * r, 0); ctx.lineTo((t0 + dx) * r, dy * r);
+              ctx.moveTo(t0 * r, 0); ctx.lineTo((t0 + dx) * r, -dy * r);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        } else {
+          // Mini 6-pointed sparkle with beaded tips
+          ctx.lineWidth = Math.max(4.8, r * 0.18);
+          for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r * 0.85 * Math.cos(a), r * 0.85 * Math.sin(a)); ctx.stroke();
+            ctx.beginPath(); ctx.arc(r * 0.88 * Math.cos(a), r * 0.88 * Math.sin(a), Math.max(3.2, r * 0.16), 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+
+      function _drawXmasIcon(ctx, kind, s, rot) {
+        ctx.rotate(rot);
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#fff';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (kind === 'pine') {
+          // Layered evergreen Christmas tree
+          ctx.beginPath();
+          ctx.moveTo(0, -1.0 * s);
+          ctx.quadraticCurveTo(0.28 * s, -0.58 * s, 0.56 * s, -0.34 * s);
+          ctx.lineTo(0.28 * s, -0.34 * s);
+          ctx.quadraticCurveTo(0.55 * s, 0.02 * s, 0.78 * s, 0.22 * s);
+          ctx.lineTo(0.42 * s, 0.22 * s);
+          ctx.quadraticCurveTo(0.72 * s, 0.56 * s, 0.94 * s, 0.74 * s);
+          ctx.lineTo(0.20 * s, 0.74 * s); ctx.lineTo(0.20 * s, 1.02 * s);
+          ctx.lineTo(-0.20 * s, 1.02 * s); ctx.lineTo(-0.20 * s, 0.74 * s);
+          ctx.lineTo(-0.94 * s, 0.74 * s);
+          ctx.quadraticCurveTo(-0.72 * s, 0.56 * s, -0.42 * s, 0.22 * s);
+          ctx.lineTo(-0.78 * s, 0.22 * s);
+          ctx.quadraticCurveTo(-0.55 * s, 0.02 * s, -0.28 * s, -0.34 * s);
+          ctx.lineTo(-0.56 * s, -0.34 * s);
+          ctx.quadraticCurveTo(-0.28 * s, -0.58 * s, 0, -1.0 * s);
+          ctx.closePath(); ctx.fill();
+        } else if (kind === 'bell') {
+          // Christmas bell with top ribbon bow & clapper
+          ctx.beginPath();
+          ctx.moveTo(0, -0.60 * s);
+          ctx.bezierCurveTo(0.52 * s, -0.60 * s, 0.56 * s, 0.08 * s, 0.86 * s, 0.54 * s);
+          ctx.quadraticCurveTo(0.92 * s, 0.68 * s, 0.76 * s, 0.70 * s);
+          ctx.lineTo(-0.76 * s, 0.70 * s);
+          ctx.quadraticCurveTo(-0.92 * s, 0.68 * s, -0.86 * s, 0.54 * s);
+          ctx.bezierCurveTo(-0.56 * s, 0.08 * s, -0.52 * s, -0.60 * s, 0, -0.60 * s);
+          ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.arc(0, 0.78 * s, 0.21 * s, 0, Math.PI * 2); ctx.fill();
+          // Twin ribbon bow loops on top
+          for (const sx of [-1, 1]) {
+            ctx.beginPath();
+            ctx.moveTo(0, -0.66 * s);
+            ctx.bezierCurveTo(sx * 0.28 * s, -1.06 * s, sx * 0.86 * s, -0.96 * s, sx * 0.78 * s, -0.60 * s);
+            ctx.bezierCurveTo(sx * 0.68 * s, -0.40 * s, sx * 0.25 * s, -0.48 * s, 0, -0.62 * s);
+            ctx.closePath(); ctx.fill();
+          }
+        } else if (kind === 'gift') {
+          // Gift box with crisp negative-space cross ribbon & bow
+          const w = 0.74 * s, h = 0.64 * s, g = 0.14 * s, y0 = -0.18 * s;
+          const rRect = (x, y, rw, rh) => {
+            ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, rw, rh, 3) : ctx.rect(x, y, rw, rh); ctx.fill();
+          };
+          rRect(-w, y0, w - g, h * 0.42);
+          rRect(g, y0, w - g, h * 0.42);
+          rRect(-w, y0 + h * 0.42 + g * 1.4, w - g, h * 0.78);
+          rRect(g, y0 + h * 0.42 + g * 1.4, w - g, h * 0.78);
+          // Bow loops on top
+          ctx.lineWidth = Math.max(5.5, 0.14 * s);
+          for (const sx of [-1, 1]) {
+            ctx.beginPath();
+            ctx.moveTo(0, y0 - 2);
+            ctx.bezierCurveTo(sx * 0.12 * s, y0 - 0.66 * s, sx * 0.66 * s, y0 - 0.54 * s, sx * 0.46 * s, y0 - 0.14 * s);
+            ctx.bezierCurveTo(sx * 0.34 * s, y0 + 0.02 * s, sx * 0.12 * s, y0 - 0.04 * s, 0, y0 - 2);
+            ctx.stroke();
+          }
+        } else if (kind === 'bauble') {
+          // Round ornament with carved 5-pointed star inside (evenodd)
+          ctx.beginPath();
+          ctx.arc(0, 0.12 * s, 0.78 * s, 0, Math.PI * 2);
+          // Inner star cutout
+          for (let i = 0; i < 10; i++) {
+            const rr = (i % 2 === 0) ? 0.52 * s : 0.22 * s;
+            const a = -Math.PI / 2 + i * Math.PI / 5;
+            const px = rr * Math.cos(a), py = 0.12 * s + rr * Math.sin(a);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill('evenodd');
+          // Cap & ring
+          ctx.fillRect(-0.20 * s, -0.80 * s, 0.40 * s, 0.20 * s);
+          ctx.lineWidth = Math.max(4.5, 0.11 * s);
+          ctx.beginPath(); ctx.arc(0, -0.90 * s, 0.16 * s, 0, Math.PI * 2); ctx.stroke();
+        } else if (kind === 'reindeer') {
+          // Leaping reindeer silhouette with branched antlers
+          ctx.beginPath();
+          // Torso + chest + neck
+          ctx.moveTo(-0.56 * s, 0.05 * s);
+          ctx.quadraticCurveTo(-0.10 * s, -0.14 * s, 0.30 * s, -0.06 * s);
+          ctx.quadraticCurveTo(0.42 * s, -0.38 * s, 0.56 * s, -0.58 * s);
+          // Head & muzzle
+          ctx.lineTo(0.84 * s, -0.54 * s);
+          ctx.quadraticCurveTo(0.88 * s, -0.44 * s, 0.76 * s, -0.40 * s);
+          ctx.lineTo(0.56 * s, -0.34 * s);
+          // Chest & front leaping legs
+          ctx.quadraticCurveTo(0.50 * s, 0.02 * s, 0.34 * s, 0.22 * s);
+          ctx.lineTo(0.72 * s, 0.56 * s); ctx.lineTo(0.60 * s, 0.64 * s); ctx.lineTo(0.24 * s, 0.34 * s);
+          ctx.lineTo(0.46 * s, 0.76 * s); ctx.lineTo(0.32 * s, 0.80 * s); ctx.lineTo(0.10 * s, 0.30 * s);
+          // Belly & hind leaping legs
+          ctx.quadraticCurveTo(-0.22 * s, 0.28 * s, -0.46 * s, 0.30 * s);
+          ctx.lineTo(-0.84 * s, 0.74 * s); ctx.lineTo(-0.96 * s, 0.66 * s); ctx.lineTo(-0.62 * s, 0.22 * s);
+          ctx.lineTo(-0.82 * s, 0.44 * s); ctx.lineTo(-0.92 * s, 0.34 * s); ctx.lineTo(-0.64 * s, 0.08 * s);
+          // Bobtail
+          ctx.lineTo(-0.80 * s, -0.06 * s); ctx.lineTo(-0.64 * s, -0.10 * s);
+          ctx.closePath(); ctx.fill();
+          // Antlers
+          ctx.lineWidth = Math.max(4.6, 0.11 * s);
+          ctx.beginPath();
+          ctx.moveTo(0.56 * s, -0.56 * s); ctx.quadraticCurveTo(0.40 * s, -0.84 * s, 0.16 * s, -0.96 * s);
+          ctx.moveTo(0.44 * s, -0.74 * s); ctx.lineTo(0.48 * s, -0.98 * s);
+          ctx.moveTo(0.32 * s, -0.84 * s); ctx.lineTo(0.28 * s, -1.04 * s);
+          ctx.moveTo(0.62 * s, -0.56 * s); ctx.quadraticCurveTo(0.64 * s, -0.82 * s, 0.78 * s, -0.96 * s);
+          ctx.stroke();
+        } else if (kind === 'flake') {
+          _drawSnowflake(ctx, 0, 0.86 * s, 0);
+        } else if (kind === 'heart') {
+          ctx.beginPath();
+          ctx.moveTo(0, 0.72 * s);
+          ctx.bezierCurveTo(-0.95 * s, 0.10 * s, -0.92 * s, -0.68 * s, -0.34 * s, -0.68 * s);
+          ctx.bezierCurveTo(-0.08 * s, -0.68 * s, 0, -0.44 * s, 0, -0.34 * s);
+          ctx.bezierCurveTo(0, -0.44 * s, 0.08 * s, -0.68 * s, 0.34 * s, -0.68 * s);
+          ctx.bezierCurveTo(0.92 * s, -0.68 * s, 0.95 * s, 0.10 * s, 0, 0.72 * s);
+          ctx.closePath(); ctx.fill();
+        } else {
+          _drawStarPath(ctx, 0, 0, 5, s, 0.44 * s);
+          ctx.fill();
+        }
+      }
+
+      function _drawAngel(ctx, s, flipX, rot) {
+        ctx.rotate(rot);
+        if (flipX) ctx.scale(-1, 1);
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#fff';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        // 1. Feathered swept wing (upper back)
+        ctx.beginPath();
+        ctx.moveTo(0.02 * s, -0.06 * s);
+        ctx.bezierCurveTo(0.24 * s, -0.46 * s, 0.64 * s, -0.68 * s, 0.98 * s, -0.90 * s);
+        ctx.bezierCurveTo(1.06 * s, -0.66 * s, 0.96 * s, -0.42 * s, 0.84 * s, -0.32 * s);
+        ctx.quadraticCurveTo(0.94 * s, -0.22 * s, 0.74 * s, -0.14 * s);
+        ctx.quadraticCurveTo(0.82 * s, -0.02 * s, 0.60 * s, 0.02 * s);
+        ctx.quadraticCurveTo(0.64 * s, 0.14 * s, 0.42 * s, 0.16 * s);
+        ctx.quadraticCurveTo(0.40 * s, 0.26 * s, 0.18 * s, 0.24 * s);
+        ctx.closePath(); ctx.fill();
+        // 2. Flowing robe / flying cherub body + trailing feet
+        ctx.beginPath();
+        ctx.moveTo(-0.34 * s, -0.06 * s);
+        ctx.bezierCurveTo(-0.18 * s, 0.18 * s, 0.06 * s, 0.48 * s, 0.44 * s, 0.68 * s);
+        ctx.quadraticCurveTo(0.68 * s, 0.54 * s, 0.78 * s, 0.36 * s);
+        ctx.quadraticCurveTo(0.92 * s, 0.42 * s, 0.96 * s, 0.30 * s);
+        ctx.quadraticCurveTo(0.84 * s, 0.22 * s, 0.70 * s, 0.24 * s);
+        ctx.quadraticCurveTo(0.80 * s, 0.12 * s, 0.86 * s, 0.04 * s);
+        ctx.quadraticCurveTo(0.68 * s, 0.00 * s, 0.56 * s, 0.12 * s);
+        ctx.bezierCurveTo(0.36 * s, 0.06 * s, 0.16 * s, -0.10 * s, -0.08 * s, -0.18 * s);
+        ctx.closePath(); ctx.fill();
+        // 3. Cherub head profile + curly hair puffs
+        ctx.beginPath(); ctx.arc(-0.26 * s, -0.34 * s, 0.24 * s, 0, Math.PI * 2); ctx.fill();
+        for (const [hx, hy, hr] of [[-0.22, -0.56, 0.12], [-0.08, -0.52, 0.12], [-0.02, -0.38, 0.11], [-0.36, -0.50, 0.11]]) {
+          ctx.beginPath(); ctx.arc(hx * s, hy * s, hr * s, 0, Math.PI * 2); ctx.fill();
+        }
+        // Cute profile nose/chin facing left
+        ctx.beginPath(); ctx.arc(-0.48 * s, -0.31 * s, 0.07 * s, 0, Math.PI * 2); ctx.fill();
+        // 4. Outstretched arm holding harp
+        ctx.lineWidth = Math.max(7, 0.16 * s);
+        ctx.beginPath();
+        ctx.moveTo(-0.18 * s, -0.02 * s);
+        ctx.quadraticCurveTo(-0.46 * s, 0.10 * s, -0.66 * s, -0.02 * s);
+        ctx.stroke();
+        // 5. Classic curved lyre / harp with printable strings
+        ctx.save();
+        ctx.translate(-0.88 * s, -0.22 * s);
+        ctx.rotate(-0.22);
+        ctx.lineWidth = Math.max(6.0, 0.12 * s);
+        ctx.beginPath();
+        ctx.moveTo(-0.26 * s, -0.34 * s);
+        ctx.bezierCurveTo(-0.34 * s, 0.36 * s, 0.34 * s, 0.36 * s, 0.26 * s, -0.34 * s);
+        ctx.stroke();
+        // Scrolled lyre horns & crossbar
+        ctx.beginPath(); ctx.arc(-0.32 * s, -0.34 * s, 0.07 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0.32 * s, -0.34 * s, 0.07 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = Math.max(4.8, 0.085 * s);
+        ctx.beginPath(); ctx.moveTo(-0.28 * s, -0.24 * s); ctx.lineTo(0.28 * s, -0.24 * s); ctx.stroke();
+        // 3 printable harp strings
+        ctx.lineWidth = Math.max(3.6, 0.055 * s);
+        for (const sx of [-0.11, 0, 0.11]) {
+          ctx.beginPath(); ctx.moveTo(sx * s, -0.24 * s); ctx.lineTo(sx * s, 0.22 * s); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function getPatternTile(mode, invert = false, threshPct = 50) {
+        if (!mode || mode === 'none') return null;
+        if (typeof document === 'undefined') return null;
+        const key = `${mode}|${invert ? 1 : 0}|${mode === 'custom' ? threshPct + '|' + _customVersion : 0}`;
+        if (_tileCache.has(key)) return _tileCache.get(key);
+
+        const S = TILE_SZ;
+        const maskC = document.createElement('canvas');
+        maskC.width = S; maskC.height = S;
+        const mctx = maskC.getContext('2d');
+        mctx.fillStyle = '#000';
+        mctx.fillRect(0, 0, S, S);
+
+        let isCustomDarkOnLight = false;
+        let usedCustom = false;
+        if (mode === 'custom' && _customImg) {
+          usedCustom = true;
+          // Fill white behind transparent PNG/SVG silhouettes, then cover-draw
+          mctx.fillStyle = '#fff';
+          mctx.fillRect(0, 0, S, S);
+          const iw = _customImg.naturalWidth || _customImg.width || S;
+          const ih = _customImg.naturalHeight || _customImg.height || S;
+          const sc = Math.max(S / iw, S / ih);
+          const dw = iw * sc, dh = ih * sc;
+          mctx.drawImage(_customImg, (S - dw) * 0.5, (S - dh) * 0.5, dw, dh);
+          // Auto-detect background polarity from edge border samples
+          const bd = mctx.getImageData(0, 0, S, S).data;
+          let sumEdge = 0, cntEdge = 0;
+          for (let i = 0; i < S; i += 8) {
+            for (const [px, py] of [[i, 2], [i, S - 3], [2, i], [S - 3, i]]) {
+              const idx = (py * S + px) * 4;
+              sumEdge += (0.299 * bd[idx] + 0.587 * bd[idx + 1] + 0.114 * bd[idx + 2]) / 255;
+              cntEdge++;
+            }
+          }
+          isCustomDarkOnLight = (sumEdge / Math.max(1, cntEdge)) > 0.52;
+        } else if (mode === 'snowflakes' || (mode === 'custom' && !_customImg)) {
+          const items = [
+            [74, 72, 0, 52, 0.1], [218, 58, 1, 44, 0.3], [362, 76, 2, 50, 0.2], [468, 56, 4, 24, 0.5],
+            [144, 156, 3, 42, 0.4], [296, 152, 4, 26, 0.1], [440, 168, 0, 48, 0.35],
+            [42, 224, 1, 38, 0.2], [218, 250, 2, 54, 0.05], [352, 262, 3, 44, 0.45],
+            [114, 326, 0, 46, 0.25], [276, 356, 1, 40, 0.15], [454, 338, 2, 48, 0.3],
+            [40, 428, 3, 40, 0.1], [190, 448, 4, 26, 0.4], [344, 442, 0, 50, 0.2], [472, 456, 4, 22, 0.0],
+            [128, 484, 2, 34, 0.35]
+          ];
+          for (const [cx, cy, tp, r, rot] of items) {
+            _drawWrap(mctx, S, cx, cy, r + 12, c => _drawSnowflake(c, tp, r, rot));
+          }
+        } else if (mode === 'xmasmix') {
+          const items = [
+            [68, 66, 'bell', 40, -0.18], [192, 64, 'pine', 42, 0.08], [326, 72, 'gift', 38, -0.14], [448, 66, 'bauble', 38, 0.12],
+            [126, 168, 'reindeer', 44, -0.10], [268, 166, 'flake', 38, 0.20], [404, 178, 'bell', 38, 0.20],
+            [56, 268, 'gift', 38, 0.16], [194, 276, 'bauble', 40, -0.10], [336, 278, 'pine', 42, -0.06], [462, 278, 'reindeer', 42, 0.12],
+            [122, 388, 'flake', 38, 0.15], [262, 398, 'bell', 40, -0.15], [398, 396, 'gift', 38, 0.14],
+            [54, 466, 'pine', 36, -0.08], [332, 476, 'bauble', 34, 0.08]
+          ];
+          const accents = [
+            [132, 44, 'star', 14, 0.2], [258, 96, 'heart', 12, -0.2], [386, 42, 'star', 13, 0.4],
+            [44, 158, 'star', 15, 0.1], [202, 184, 'heart', 11, 0.15], [336, 168, 'star', 13, 0.3], [486, 166, 'heart', 12, -0.1],
+            [126, 274, 'star', 14, 0.25], [268, 286, 'heart', 11, -0.15], [400, 294, 'star', 14, 0.1],
+            [48, 368, 'heart', 12, 0.2], [192, 384, 'star', 14, 0.3], [332, 380, 'heart', 11, -0.2], [472, 396, 'star', 15, 0.15],
+            [196, 478, 'star', 14, 0.2], [448, 480, 'heart', 12, 0.1]
+          ];
+          for (const [cx, cy, kind, sc, rot] of [...items, ...accents]) {
+            _drawWrap(mctx, S, cx, cy, sc * 1.4, c => _drawXmasIcon(c, kind, sc, rot));
+          }
+        } else if (mode === 'angels') {
+          const angels = [
+            [136, 134, false, -0.08, 66],
+            [392, 92,  false,  0.06, 62],
+            [368, 316, true,   0.08, 66],
+            [140, 412, true,  -0.06, 64]
+          ];
+          for (const [cx, cy, fl, rot, sc] of angels) {
+            _drawWrap(mctx, S, cx, cy, sc * 1.6, c => _drawAngel(c, sc, fl, rot));
+          }
+          const stars = [
+            [56, 44, 24], [244, 54, 28], [486, 44, 17],
+            [262, 164, 18], [476, 210, 26], [42, 232, 26],
+            [224, 274, 29], [116, 282, 16], [462, 424, 27],
+            [302, 446, 28], [44, 462, 18], [218, 490, 16]
+          ];
+          for (const [cx, cy, r] of stars) {
+            _drawWrap(mctx, S, cx, cy, r + 8, c => {
+              c.fillStyle = '#fff';
+              _drawStarPath(c, 0, 0, 8, r, r * 0.44, Math.PI / 8);
+              c.fill();
+            });
+          }
+        } else if (mode === 'starfield') {
+          const stars = [
+            [68, 66, 8, 38, 0.42], [198, 52, 4, 24, 0.26], [336, 78, 8, 44, 0.40], [458, 58, 6, 26, 0.44],
+            [132, 166, 4, 30, 0.28], [268, 152, 6, 22, 0.42], [426, 176, 8, 34, 0.42],
+            [44, 244, 6, 26, 0.42], [196, 264, 8, 46, 0.40], [344, 256, 4, 28, 0.26], [476, 286, 4, 20, 0.28],
+            [106, 356, 8, 34, 0.42], [268, 368, 6, 30, 0.44], [412, 376, 8, 40, 0.40],
+            [42, 456, 4, 26, 0.26], [178, 464, 6, 28, 0.42], [322, 468, 8, 32, 0.42], [468, 464, 4, 22, 0.28]
+          ];
+          for (const [cx, cy, nPts, r, ri] of stars) {
+            _drawWrap(mctx, S, cx, cy, r + 6, c => {
+              c.fillStyle = '#fff';
+              _drawStarPath(c, 0, 0, nPts, r, r * ri, -Math.PI / 2);
+              c.fill();
+            });
+          }
+          const dots = [[140, 92, 6], [268, 92, 5], [400, 114, 6], [56, 158, 5], [332, 178, 6], [126, 258, 5], [416, 272, 6], [186, 358, 5], [344, 342, 5], [486, 368, 6], [116, 446, 6], [254, 444, 5], [396, 458, 6]];
+          for (const [cx, cy, r] of dots) {
+            _drawWrap(mctx, S, cx, cy, r + 4, c => { c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); });
+          }
+        }
+
+        const raw = mctx.getImageData(0, 0, S, S).data;
+        const lum = new Float32Array(S * S);
+        const prevC = document.createElement('canvas');
+        prevC.width = S; prevC.height = S;
+        const pctx = prevC.getContext('2d');
+        const pImg = pctx.createImageData(S, S);
+        const pd = pImg.data;
+        const thr = threshPct / 100;
+        const soft = 0.08;
+        for (let i = 0; i < S * S; i++) {
+          const r0 = raw[i * 4], g0 = raw[i * 4 + 1], b0 = raw[i * 4 + 2];
+          let v = (0.299 * r0 + 0.587 * g0 + 0.114 * b0) / 255;
+          if (usedCustom) {
+            if (isCustomDarkOnLight) v = 1 - v;
+            v = Math.max(0, Math.min(1, (v - (thr - soft)) / (2 * soft)));
+          }
+          if (invert) v = 1 - v;
+          lum[i] = v;
+          // Warm backlit amber-gold preview tile
+          pd[i * 4] = 253;
+          pd[i * 4 + 1] = 224;
+          pd[i * 4 + 2] = 71;
+          pd[i * 4 + 3] = Math.round(v * 235);
+        }
+        pctx.putImageData(pImg, 0, 0);
+
+        const entry = { size: S, lum, previewCanvas: prevC };
+        _tileCache.set(key, entry);
+        return entry;
+      }
+
+      function makePatternEvaluator(mode, faceBaseTri, isAValley, invert, scalePct = 100, threshPct = 50) {
+        const [T, A, B] = faceBaseTri;
+        const V = isAValley ? A : B, P = isAValley ? B : A;
+        const vx = P[0] - V[0], vy = P[1] - V[1], Lb = Math.max(1e-6, Math.hypot(vx, vy));
+        const eX = [vx / Lb, vy / Lb];
+        let eY = [-eX[1], eX[0]];
+        if ((T[0] - V[0]) * eY[0] + (T[1] - V[1]) * eY[1] < 0) eY = [-eY[0], -eY[1]];
+        const tileMM = Math.max(24, 78 * (Number(scalePct || 100) / 100));
+        const tile = getPatternTile(mode, invert, threshPct);
+        if (tile) {
+          const S = tile.size, lum = tile.lum;
+          return (q) => {
+            const uMM = (q[0] - V[0]) * eX[0] + (q[1] - V[1]) * eX[1];
+            const vMM = (q[0] - V[0]) * eY[0] + (q[1] - V[1]) * eY[1];
+            const fu = (((uMM / tileMM) % 1) + 1) % 1;
+            const fv = (((1 - (vMM / tileMM)) % 1) + 1) % 1;
+            const px = fu * S, py = fv * S;
+            const x0 = Math.floor(px) % S, y0 = Math.floor(py) % S;
+            const x1 = (x0 + 1) % S, y1 = (y0 + 1) % S;
+            const tx = px - Math.floor(px), ty = py - Math.floor(py);
+            const c00 = lum[y0 * S + x0], c10 = lum[y0 * S + x1];
+            const c01 = lum[y1 * S + x0], c11 = lum[y1 * S + x1];
+            return (c00 * (1 - tx) + c10 * tx) * (1 - ty) + (c01 * (1 - tx) + c11 * tx) * ty;
+          };
+        }
+        // Pure-JS analytic fallback (used in headless Node.js regression tests)
+        return (q) => {
+          const u = (((((q[0] - V[0]) * eX[0] + (q[1] - V[1]) * eX[1]) / tileMM) % 1) + 1) % 1;
+          const v = (((((q[0] - V[0]) * eY[0] + (q[1] - V[1]) * eY[1]) / tileMM) % 1) + 1) % 1;
+          const d = Math.hypot(u - 0.5, v - 0.5);
+          const lit = (d < 0.28 || Math.hypot(u - 0.15, v - 0.2) < 0.12) ? 1.0 : 0.0;
+          return invert ? (1.0 - lit) : lit;
+        };
+      }
+
       function buildUnfoldedPointMesh(cfg, g, withTreeNotch = false) {
         const tris = [], zHinge = g.hinge, zSkin = Math.max(zHinge + 0.4, g.wall), zRim = g.rimH;
+        const useLocalRibs = (cfg.hubMode === 'clip') && (cfg.ribStyle === 'local');
+        const usePattern = (cfg.hubMode === 'clip') && cfg.patternMode && cfg.patternMode !== 'none';
+        const patFaces = Number(cfg.patternFaces || 2);
+        const ribRng = useLocalRibs ? getLocalRibRanges(g) : null;
         // Exact half-dihedral bevel slopes (front/back peak ridges vs side valley ridges vs base miter)
         // Guarantees 0.000° flush folding and coplanar base miters for ANY N, diameter, and thickness (even non-90°!)
         const kPeak = 1.0 / Math.tan((g.frontDeg * Math.PI / 180) / 2);
@@ -1317,12 +2088,12 @@
           const inSkin  = insetTriangle2D(T, A, B, k0 * dzSkin + t0, kBase * dzSkin + tBase, k2 * dzSkin + t2);
           const inTop   = insetTriangle2D(T, A, B, k0 * dzRim  + t0, kBase * dzRim  + tBase, k2 * dzRim  + t2);
           // Build matching base polygon (at Z=0..zHinge) and 45°-beveled skin top polygon (at Z=zSkin)
-          let polyBase, polySkin;
+          let polyBase, polySkin, arcS = null;
           if (notchThis) {
             const V = f.fi === 0 ? A : B, P = f.fi === 0 ? B : A;
             const Ts = outSkin[0], Vs = f.fi === 0 ? outSkin[1] : outSkin[2], Ps = f.fi === 0 ? outSkin[2] : outSkin[1];
             const arcB = notchUV.map(([u, v]) => [V[0] + u * (T[0] - V[0]) + v * (P[0] - V[0]), V[1] + u * (T[1] - V[1]) + v * (P[1] - V[1])]);
-            const arcS = notchUV.map(([u, v]) => [Vs[0] + u * (Ts[0] - Vs[0]) + v * (Ps[0] - Vs[0]), Vs[1] + u * (Ts[1] - Vs[1]) + v * (Ps[1] - Vs[1])]);
+            arcS = notchUV.map(([u, v]) => [Vs[0] + u * (Ts[0] - Vs[0]) + v * (Ps[0] - Vs[0]), Vs[1] + u * (Ts[1] - Vs[1]) + v * (Ps[1] - Vs[1])]);
             polyBase = f.fi === 0 ? [T, ...arcB, B] : [T, A, ...arcB.slice().reverse()];
             polySkin = f.fi === 0 ? [Ts, ...arcS, outSkin[2]] : [Ts, outSkin[1], ...arcS.slice().reverse()];
           } else {
@@ -1333,9 +2104,82 @@
           const p0 = polyBase.map(p => [p[0], p[1], 0]);
           const pH = polyBase.map(p => [p[0], p[1], zHinge]);
           const pS = polySkin.map(p => [p[0], p[1], zSkin]);
-          // Bottom face (Z=0) and beveled skin top face (Z=zSkin)
+          // Bottom face (Z=0)
           for (let i = 1; i < nP - 1; i++) {
-            tris.push({ a: p0[0], b: p0[i + 1], c: p0[i], tag: 4 }, { a: pS[0], b: pS[i], c: pS[i + 1], tag: 4 });
+            tris.push({ a: p0[0], b: p0[i + 1], c: p0[i], tag: 4 });
+          }
+          // Top skin face (Z=zSkin), with optional hidden 1-layer Christmas light pattern recessed to zHinge
+          const patThis = usePattern && (patFaces === 4 || f.fi === 0 || f.fi === 1);
+          let didPattern = false;
+          if (patThis) {
+            const patMargin = Math.max(3.2, g.wall + 2.0);
+            let patTri = insetTriangle2D(outSkin[0], outSkin[1], outSkin[2], patMargin, patMargin, patMargin);
+            if (notchThis && arcS) {
+              const Ts = outSkin[0], Vs = f.fi === 0 ? outSkin[1] : outSkin[2], Ps = f.fi === 0 ? outSkin[2] : outSkin[1];
+              const uM = Math.min(0.68, notchUV[0][0] * 0.72 + 0.10), vM = Math.min(0.72, notchUV[notchUV.length - 1][1] * 0.72 + 0.10);
+              const pNew = [Vs[0] + uM * (Ts[0] - Vs[0]) + vM * (Ps[0] - Vs[0]), Vs[1] + uM * (Ts[1] - Vs[1]) + vM * (Ps[1] - Vs[1])];
+              patTri = f.fi === 0 ? [patTri[0], pNew, patTri[2]] : [patTri[0], patTri[1], pNew];
+            }
+            const patArea2 = (patTri[1][0] - patTri[0][0]) * (patTri[2][1] - patTri[0][1]) - (patTri[1][1] - patTri[0][1]) * (patTri[2][0] - patTri[0][0]);
+            if (patArea2 > 25) {
+              didPattern = true;
+              const maxEdge = Math.max(g.Lv, g.Lp, g.Lb);
+              const M = Math.max(92, Math.min(128, Math.round(maxEdge / 1.25)));
+              const evalLit = makePatternEvaluator(cfg.patternMode, [T, A, B], f.isAValley, !!cfg.patternInvert, cfg.patternScale || 100, cfg.patternThresh || 50);
+              const grid = [];
+              for (let i = 0; i <= M; i++) {
+                const row = [];
+                for (let j = 0; j <= M - i; j++) {
+                  const k = M - i - j;
+                  const gx = (k * patTri[0][0] + i * patTri[1][0] + j * patTri[2][0]) / M;
+                  const gy = (k * patTri[0][1] + i * patTri[1][1] + j * patTri[2][1]) / M;
+                  const isBnd = (i === 0 || j === 0 || k === 0);
+                  const litVal = isBnd ? 0 : evalLit([gx, gy]);
+                  const gz = zSkin - litVal * (zSkin - zHinge);
+                  row.push([gx, gy, gz]);
+                }
+                grid.push(row);
+              }
+              for (let i = 0; i < M; i++) {
+                for (let j = 0; j < M - i; j++) {
+                  const v00 = grid[i][j], v10 = grid[i + 1][j], v01 = grid[i][j + 1];
+                  tris.push({ a: v00, b: v10, c: v01, tag: 4 });
+                  if (i + j + 1 < M) {
+                    const v11 = grid[i + 1][j + 1];
+                    tris.push({ a: v10, b: v11, c: v01, tag: 4 });
+                  }
+                }
+              }
+              const e0 = Array.from({ length: M + 1 }, (_, s) => grid[s][0]);
+              const e1 = Array.from({ length: M + 1 }, (_, s) => grid[M - s][s]);
+              const e2 = Array.from({ length: M + 1 }, (_, s) => grid[0][M - s]);
+              const stitchEdge = (oStart, oEnd, innerArr) => {
+                for (let s = 0; s < M; s++) tris.push({ a: oStart, b: innerArr[s + 1], c: innerArr[s], tag: 4 });
+                tris.push({ a: oStart, b: oEnd, c: innerArr[M], tag: 4 });
+              };
+              if (!notchThis) {
+                stitchEdge(pS[0], pS[1], e0);
+                stitchEdge(pS[1], pS[2], e1);
+                stitchEdge(pS[2], pS[0], e2);
+              } else if (f.fi === 0) {
+                const K = arcS.length - 1;
+                stitchEdge(pS[0], pS[1], e0);
+                for (let r = 0; r < K; r++) tris.push({ a: e0[M], b: pS[1 + r], c: pS[2 + r], tag: 4 });
+                stitchEdge(pS[1 + K], pS[2 + K], e1);
+                stitchEdge(pS[2 + K], pS[0], e2);
+              } else {
+                const K = arcS.length - 1;
+                stitchEdge(pS[0], pS[1], e0);
+                stitchEdge(pS[1], pS[2], e1);
+                for (let r = 0; r < K; r++) tris.push({ a: e1[M], b: pS[2 + r], c: pS[3 + r], tag: 4 });
+                stitchEdge(pS[2 + K], pS[0], e2);
+              }
+            }
+          }
+          if (!didPattern) {
+            for (let i = 1; i < nP - 1; i++) {
+              tris.push({ a: pS[0], b: pS[i], c: pS[i + 1], tag: 4 });
+            }
           }
           // Vertical hinge-film wall (Z=0..zHinge) omitting internal edges shared with adjacent hinge ribbons, plus 45°-beveled wall (Z=zHinge..zSkin)
           for (let i = 0; i < nP; i++) {
@@ -1345,28 +2189,45 @@
             if (!isLeftHingeEdge && !isRightHingeEdge) q2(p0[i], p0[j], pH[j], pH[i]);
             q2(pH[i], pH[j], pS[j], pS[i]);
           }
-          // Raised 45°-beveled perimeter ribs (Z=zSkin..zRim)
-          if (notchThis) {
-            const uRib = Math.min(0.68, notchUV[0][0] + 2.2 / Math.max(10, g.Lv));
-            const vRib = Math.min(0.74, notchUV[notchUV.length - 1][1] + 2.2 / Math.max(10, g.Lb));
-            const addTrimRib = (eIdx, t0, t1) => {
-              if (t1 - t0 < 0.05) return;
-              const e2 = (eIdx + 1) % 3;
-              const sec = t => {
-                const os = lerp2(outSkin[eIdx], outSkin[e2], t), is = lerp2(inSkin[eIdx], inSkin[e2], t);
-                const it = lerp2(inTop[eIdx], inTop[e2], t), ot = lerp2(outTop[eIdx], outTop[e2], t);
-                return [[os[0], os[1], zSkin], [is[0], is[1], zSkin], [it[0], it[1], zRim], [ot[0], ot[1], zRim]];
-              };
-              pushLoftQuad(tris, sec(t0), sec(t1), 5);
-            };
+          // Raised 45°-beveled perimeter ribs (Z=zSkin..zRim) — full or clip-zone only (local)
+          const uRib = notchThis ? Math.min(0.68, notchUV[0][0] + 2.2 / Math.max(10, g.Lv)) : 0;
+          const vRib = notchThis ? Math.min(0.74, notchUV[notchUV.length - 1][1] + 2.2 / Math.max(10, g.Lb)) : 0;
+          const ribSec = (eIdx, t, zH) => {
+            const e2 = (eIdx + 1) % 3;
+            const frac = Math.max(0, Math.min(1, (zH - zSkin) / Math.max(1e-6, zRim - zSkin)));
+            const os = lerp2(outSkin[eIdx], outSkin[e2], t), is = lerp2(inSkin[eIdx], inSkin[e2], t);
+            const otF = lerp2(outTop[eIdx], outTop[e2], t), itF = lerp2(inTop[eIdx], inTop[e2], t);
+            const ot = lerp2(os, otF, frac), it = lerp2(is, itF, frac);
+            return [[os[0], os[1], zSkin], [is[0], is[1], zSkin], [it[0], it[1], zH], [ot[0], ot[1], zH]];
+          };
+          const addTrimRib = (eIdx, t0r, t1r) => {
+            if (t1r - t0r < 0.04) return;
+            pushLoftQuad(tris, ribSec(eIdx, t0r, zRim), ribSec(eIdx, t1r, zRim), 5);
+          };
+          const addLocalRib = (eIdx, tA, tB, tMinLim, tMaxLim) => {
+            const a0 = Math.max(tMinLim, tA), b0 = Math.min(tMaxLim, tB);
+            if (b0 - a0 < 0.03) return;
+            const ramp = Math.min(0.045, (b0 - a0) * 0.28);
+            const r0 = Math.max(tMinLim, a0 - ramp), r1 = Math.min(tMaxLim, b0 + ramp);
+            const zLow = zSkin + Math.min(0.6, (zRim - zSkin) * 0.12);
+            if (a0 - r0 > 0.005) pushLoftQuad(tris, ribSec(eIdx, r0, zLow), ribSec(eIdx, a0, zRim), 5);
+            pushLoftQuad(tris, ribSec(eIdx, a0, zRim), ribSec(eIdx, b0, zRim), 5);
+            if (r1 - b0 > 0.005) pushLoftQuad(tris, ribSec(eIdx, b0, zRim), ribSec(eIdx, r1, zLow), 5);
+          };
+          if (useLocalRibs) {
+            // Only build ribs at the 4 clip gripping zones (edge 0 = T->A, edge 2 = B->T; base edge 1 left open for light)
+            const e0A = f.isAValley ? ribRng.tSide0 : ribRng.tTop0, e0B = f.isAValley ? ribRng.tSide1 : ribRng.tTop1;
+            const e2A = f.isAValley ? (1 - ribRng.tTop1) : (1 - ribRng.tSide1), e2B = f.isAValley ? (1 - ribRng.tTop0) : (1 - ribRng.tSide0);
+            const lim0Max = (notchThis && f.fi === 0) ? (1 - uRib) : 0.98;
+            const lim2Min = (notchThis && f.fi === 3) ? uRib : 0.02;
+            addLocalRib(0, e0A, e0B, 0.02, lim0Max);
+            addLocalRib(2, e2A, e2B, lim2Min, 0.98);
+          } else if (notchThis) {
             if (f.fi === 0) { addTrimRib(0, 0, 1 - uRib); addTrimRib(1, vRib, 1); addTrimRib(2, 0, 1); }
             else { addTrimRib(0, 0, 1); addTrimRib(1, 0, 1 - vRib); addTrimRib(2, uRib, 1); }
           } else {
             for (let e = 0; e < 3; e++) {
-              const e2 = (e + 1) % 3;
-              pushLoftQuad(tris,
-                [[outSkin[e][0], outSkin[e][1], zSkin], [inSkin[e][0], inSkin[e][1], zSkin], [inTop[e][0], inTop[e][1], zRim], [outTop[e][0], outTop[e][1], zRim]],
-                [[outSkin[e2][0], outSkin[e2][1], zSkin], [inSkin[e2][0], inSkin[e2][1], zSkin], [inTop[e2][0], inTop[e2][1], zRim], [outTop[e2][0], outTop[e2][1], zRim]], 5);
+              addTrimRib(e, 0, 1);
             }
           }
           if (cfg.magnets) {
@@ -1869,8 +2730,8 @@ hub_mode = "${cfg.hubMode}"; // [clip:4-Corner Clip-Hub (no glue/magnets), magne
 screw_dia = ${cfg.screwDia}; // [0, 2.7, 3.2, 4.2]
 // Add stiffening cross-bridge + screw hole between each arm's side beams
 arm_bridge = ${cfg.armBridge !== false ? 'true' : 'false'};
-// Clip clamping slot width (mm — calibrated to 2.00mm for twin 1.0mm ribs)
-clip_slot = ${cfg.slot.toFixed(2)}; // [1.50:0.05:3.40]
+// Clip clamping slot width (mm — auto-synced to 2 × wall + calibration offset)
+clip_slot = ${cfg.slot.toFixed(2)}; // [1.50:0.05:4.50]
 // Arm beam width / stiffness (mm)
 arm_width = ${cfg.armW.toFixed(1)}; // [3.5:0.5:7.5]
 
@@ -1939,7 +2800,7 @@ hubRIn  = max(5.0, min(hubRTop - minRingWall, hubRTop * cos(alpha_deg) - 3.5, hu
 
 baseValY = innerValleyR * sin(alpha_deg);
 halfSlot = clip_slot / 2;
-zBeamH   = min(4.4, max(halfSlot + 1.5, min(hubH * 0.76, innerPeakH * 0.19)));
+zBeamH   = min(4.8, max(halfSlot + 1.5, min(hubH * 0.76, innerPeakH * 0.19)));
 sideJawDepth = min(4.6, max(2.3, min(rim_height * 0.44, baseValY * 0.25)));
 topJawH      = min(4.6, max(2.3, min(rim_height * 0.44, innerPeakH * 0.22)));
 yOutJ    = halfSlot + 1.75;
@@ -2433,7 +3294,7 @@ else if (part == "assembled_preview")         assembled_preview();
 `;
       }
 
-      return { computeGeometry, getArmAngleOffset, getTreeParams, getHangParams, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
+      return { computeGeometry, getArmAngleOffset, getTreeParams, getHangParams, getLocalRibRanges, getPatternTile, setCustomPatternImage, hasCustomPatternImage, makePatternEvaluator, insetTriangle2D, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
     })();
 
     const PLA_DENSITY_G_CM3 = 1.24; // Typical PLA filament density (g/cm³)
@@ -2446,6 +3307,7 @@ else if (part == "assembled_preview")         assembled_preview();
     const canvas = el('view3d'), ctx = canvas.getContext('2d');
     let viewMode = 'star', yaw = DEFAULT_YAW, pitch = DEFAULT_PITCH, zoom = DEFAULT_ZOOM, drag = false, lx = 0, ly = 0;
     let cachedCfg = null, cachedG = null, cachedHubTris = null, rafPending = false;
+    let slotOffset = 0.0; // Preserves user clip calibration (slot - 2*wall) when rib thickness changes
 
     function requestRender() {
       if (rafPending || !cachedCfg || !cachedG) return;
@@ -2462,6 +3324,8 @@ else if (part == "assembled_preview")         assembled_preview();
         thick: Number(el('pThick').value), rimH: Number(el('pRimH').value), wall: Number(el('pWall').value),
         hinge: Number(el('pHinge').value), eyelet: el('pHangMode').value === 'tip', magnets: el('pMagnets').checked,
         hubMode: el('pHubMode').value, screwDia: Number(el('pScrew').value), armBridge: el('pArmBridge').checked, slot: Number(el('pSlot').value), armW: Number(el('pArmW').value),
+        ribStyle: el('pRibStyle').value, patternMode: el('pPatternMode').value, patternFaces: Number(el('pPatternFaces').value), patternInvert: el('pPatternInvert').checked,
+        patternScale: Number(el('pPatternScale').value), patternThresh: Number(el('pPatternThresh').value),
         hangMode: el('pHangMode').value, cableChannel: el('pCableChannel').checked, cableDia: Number(el('pCableDia').value),
         treeMode: el('pTreeMode').value, treeDia: Number(el('pTreeDia').value), treeLen: Number(el('pTreeLen').value),
         explode: Number(el('pExplode').value)
@@ -2473,6 +3337,8 @@ else if (part == "assembled_preview")         assembled_preview();
       if (name === 'star6') { el('pN').value = 6; el('pD').value = 360; el('pRatio').value = 0.32; el('pThick').value = 74; el('pRimH').value = 9.6; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
       if (name === 'star8') { el('pN').value = 8; el('pD').value = 420; el('pRatio').value = 0.34; el('pThick').value = 68; el('pRimH').value = 9.6; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
       if (name === 'mini5') { el('pN').value = 5; el('pD').value = 240; el('pRatio').value = 0.32; el('pThick').value = 58; el('pRimH').value = 8.0; el('pWall').value = 1.0; el('pHubMode').value = 'clip'; el('pMagnets').checked = false; }
+      slotOffset = 0.0;
+      el('pSlot').value = (2 * Number(el('pWall').value)).toFixed(2);
       update();
     }
 
@@ -2501,6 +3367,8 @@ else if (part == "assembled_preview")         assembled_preview();
       el('vSlot').textContent = `${cfg.slot.toFixed(2)} mm`;
       el('vArmW').textContent = `${cfg.armW.toFixed(1)} mm`;
       el('vCableDia').textContent = `${cfg.cableDia.toFixed(1)} mm`;
+      el('vPatScale').textContent = `${cfg.patternScale}%`;
+      el('vPatThresh').textContent = `${cfg.patternThresh}%`;
       el('vTreeDia').textContent = `${cfg.treeDia} mm`;
       el('vTreeLen').textContent = `${cfg.treeLen} mm`;
       el('vExplode').textContent = `${cfg.explode}%`;
@@ -2509,6 +3377,21 @@ else if (part == "assembled_preview")         assembled_preview();
       if (chkMagEl && typeof dict.chkMagnets === 'function') chkMagEl.textContent = dict.chkMagnets(magLbl);
       const optMagEl = document.querySelector('[data-i18n="optMagnet"]');
       if (optMagEl && typeof dict.optMagnet === 'function') optMagEl.textContent = dict.optMagnet(magLbl);
+      const isClipHub = cfg.hubMode === 'clip';
+      el('ribPatternControls').classList.toggle('disabled-box', !isClipHub);
+      el('patternOpts').style.display = (isClipHub && cfg.patternMode !== 'none') ? 'block' : 'none';
+      el('patternUploadBox').style.display = (isClipHub && cfg.patternMode === 'custom') ? 'block' : 'none';
+      if (!isClipHub) {
+        el('patternHint').textContent = dict.patClipOnlyNote;
+      } else if (cfg.patternMode === 'custom' && !StarEngine.hasCustomPatternImage()) {
+        el('patternHint').textContent = dict.patNoFile;
+      } else if (cfg.patternMode !== 'none') {
+        el('patternHint').textContent = dict.patActiveHint + (cfg.wall < 1.3 ? dict.patWallTip : '');
+      } else if (cfg.ribStyle === 'local') {
+        el('patternHint').textContent = dict.patLocalRibHint;
+      } else {
+        el('patternHint').textContent = '';
+      }
       const hpInfo = StarEngine.getHangParams(cfg, g);
       const anyChannel = cfg.hangMode === 'valley' || cfg.cableChannel;
       el('cableOpts').style.display = anyChannel ? 'block' : 'none';
@@ -2576,7 +3459,8 @@ else if (part == "assembled_preview")         assembled_preview();
 
       const activePts = cfg.treeMode === 'point' ? (cfg.N - 1) : cfg.N;
       const triArea = 0.5 * g.Lv * g.Lp * Math.sin(g.apexRad);
-      const volPerPt = (4 * triArea * g.wall + 4 * (g.Lv + g.Lp + g.Lb) * g.rimH * g.wall * RIB_BEVEL_FACTOR) / 1000;
+      const ribFrac = (cfg.hubMode === 'clip' && cfg.ribStyle === 'local') ? 0.22 : 1.0;
+      const volPerPt = (4 * triArea * g.wall + 4 * (g.Lv + g.Lp + g.Lb) * g.rimH * g.wall * RIB_BEVEL_FACTOR * ribFrac) / 1000;
       const hubVol = HUB_REF_VOL_CM3 * (cfg.D / 400) * (cfg.N / 5);
       const treeExtra = cfg.treeMode !== 'none' ? TREE_SOCKET_VOL_CM3 : 0;
       el('stWeight').textContent = `~${Math.round((volPerPt * activePts + hubVol + treeExtra) * PLA_DENSITY_G_CM3)} g PLA`;
@@ -2585,6 +3469,35 @@ else if (part == "assembled_preview")         assembled_preview();
       cachedG = g;
       cachedHubTris = [...StarEngine.buildHubHalfMesh(cfg, g, false, +1), ...StarEngine.buildHubHalfMesh(cfg, g, false, -1)];
       requestRender();
+    }
+
+    function fillPatternInTri(c2d, clipPoly, scrTri, uvTri, tilePat, alpha = 1.0) {
+      const [u0, u1, u2] = uvTri, [s0, s1, s2] = scrTri;
+      const dx1 = u1[0] - u0[0], dy1 = u1[1] - u0[1];
+      const dx2 = u2[0] - u0[0], dy2 = u2[1] - u0[1];
+      const det = dx1 * dy2 - dx2 * dy1;
+      if (Math.abs(det) < 1e-4) return;
+      const dsx1 = s1[0] - s0[0], dsy1 = s1[1] - s0[1];
+      const dsx2 = s2[0] - s0[0], dsy2 = s2[1] - s0[1];
+      const a = (dsx1 * dy2 - dsx2 * dy1) / det;
+      const b = (dsy1 * dy2 - dsy2 * dy1) / det;
+      const c = (dx1 * dsx2 - dx2 * dsx1) / det;
+      const d = (dx1 * dsy2 - dx2 * dsy1) / det;
+      const e = s0[0] - a * u0[0] - c * u0[1];
+      const f = s0[1] - b * u0[0] - d * u0[1];
+      const minU = Math.min(u0[0], u1[0], u2[0]) - 24, maxU = Math.max(u0[0], u1[0], u2[0]) + 24;
+      const minV = Math.min(u0[1], u1[1], u2[1]) - 24, maxV = Math.max(u0[1], u1[1], u2[1]) + 24;
+      c2d.save();
+      c2d.beginPath();
+      c2d.moveTo(clipPoly[0][0], clipPoly[0][1]);
+      for (let i = 1; i < clipPoly.length; i++) c2d.lineTo(clipPoly[i][0], clipPoly[i][1]);
+      c2d.closePath();
+      c2d.clip();
+      c2d.globalAlpha = alpha;
+      c2d.transform(a, b, c, d, e, f);
+      c2d.fillStyle = tilePat;
+      c2d.fillRect(minU, minV, maxU - minU, maxV - minV);
+      c2d.restore();
     }
 
     function drawScene(cfg, g, dict) {
@@ -2622,12 +3535,24 @@ else if (part == "assembled_preview")         assembled_preview();
         const hp2D = StarEngine.getHangParams(cfg, g);
         const hasValleyNotch = cfg.treeMode === 'valley' || hp2D.topChannelActive || hp2D.botChannelActive;
         const notch2D = hasValleyNotch ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
+        const showLocalRibs2D = (cfg.hubMode === 'clip') && (cfg.ribStyle === 'local');
+        const showPat2D = (cfg.hubMode === 'clip') && cfg.patternMode && cfg.patternMode !== 'none';
+        const patTile2D = showPat2D ? StarEngine.getPatternTile(cfg.patternMode, !!cfg.patternInvert, cfg.patternThresh || 50) : null;
+        const patFill2D = patTile2D ? ctx.createPattern(patTile2D.previewCanvas, 'repeat') : null;
+        const tileMM2D = Math.max(24, 78 * ((cfg.patternScale || 100) / 100));
+        const xTipUv = (g.Lb * g.Lb + g.Lv * g.Lv - g.Lp * g.Lp) / (2 * Math.max(1e-6, g.Lb));
+        const yTipUv = Math.sqrt(Math.max(1, g.Lv * g.Lv - xTipUv * xTipUv));
+        const uvS2D = patTile2D ? (patTile2D.size / tileMM2D) : 1;
+        const canonUv = [[0, 0], [g.Lb * uvS2D, 0], [xTipUv * uvS2D, -yTipUv * uvS2D]];
+        const ribRng2D = showLocalRibs2D ? StarEngine.getLocalRibRanges(g) : null;
         for (const f of g.faces2D) {
           const t = pt(f.tip[0] + sx, f.tip[1] + sy), a = pt(f.pA[0] + sx, f.pA[1] + sy), b = pt(f.pB[0] + sx, f.pB[1] + sy);
+          let faceClipPoly = null;
           if (notch2D && (f.fi === 0 || f.fi === 3)) {
             const V2 = f.fi === 0 ? f.pA : f.pB, P2 = f.fi === 0 ? f.pB : f.pA;
             const arc = notch2D.map(([u, v]) => pt(V2[0] + u * (f.tip[0] - V2[0]) + v * (P2[0] - V2[0]) + sx, V2[1] + u * (f.tip[1] - V2[1]) + v * (P2[1] - V2[1]) + sy));
             const poly = f.fi === 0 ? [t, ...arc, b] : [t, a, ...arc.slice().reverse()];
+            faceClipPoly = poly;
             ctx.beginPath(); ctx.moveTo(poly[0][0], poly[0][1]);
             for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
             ctx.closePath();
@@ -2640,6 +3565,35 @@ else if (part == "assembled_preview")         assembled_preview();
             ctx.beginPath(); ctx.moveTo(t[0], t[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.closePath();
             ctx.fillStyle = 'rgba(139,92,246,0.22)'; ctx.fill();
             ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.stroke();
+          }
+          if (showPat2D && patFill2D && (cfg.patternFaces === 4 || f.fi === 0 || f.fi === 1)) {
+            const patMargin = Math.max(3.2, g.wall + 2.0);
+            const pTri = StarEngine.insetTriangle2D(f.tip, f.pA, f.pB, patMargin, patMargin, patMargin);
+            const pArea2 = (pTri[1][0] - pTri[0][0]) * (pTri[2][1] - pTri[0][1]) - (pTri[1][1] - pTri[0][1]) * (pTri[2][0] - pTri[0][0]);
+            if (pArea2 > 25) {
+              const scrV = f.isAValley ? a : b, scrP = f.isAValley ? b : a;
+              const pTriScr = pTri.map(q => pt(q[0] + sx, q[1] + sy));
+              ctx.save();
+              if (faceClipPoly) {
+                ctx.beginPath(); ctx.moveTo(faceClipPoly[0][0], faceClipPoly[0][1]);
+                for (let i = 1; i < faceClipPoly.length; i++) ctx.lineTo(faceClipPoly[i][0], faceClipPoly[i][1]);
+                ctx.closePath(); ctx.clip();
+              }
+              fillPatternInTri(ctx, pTriScr, [scrV, scrP, t], canonUv, patFill2D, 0.92);
+              ctx.restore();
+            }
+          }
+          if (showLocalRibs2D) {
+            const drawRibSeg = (P, Q, tA, tB) => {
+              const s0 = pt(P[0] + (Q[0] - P[0]) * tA + sx, P[1] + (Q[1] - P[1]) * tA + sy);
+              const s1 = pt(P[0] + (Q[0] - P[0]) * tB + sx, P[1] + (Q[1] - P[1]) * tB + sy);
+              ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]);
+              ctx.strokeStyle = '#34d399'; ctx.lineWidth = 4; ctx.stroke();
+            };
+            const e0A = f.isAValley ? ribRng2D.tSide0 : ribRng2D.tTop0, e0B = f.isAValley ? ribRng2D.tSide1 : ribRng2D.tTop1;
+            const e2A = f.isAValley ? ribRng2D.tTop0 : ribRng2D.tSide0, e2B = f.isAValley ? ribRng2D.tTop1 : ribRng2D.tSide1;
+            drawRibSeg(f.tip, f.pA, e0A, e0B);
+            drawRibSeg(f.tip, f.pB, e2A, e2B);
           }
           if (cfg.magnets) {
             const V2 = f.isAValley ? f.pA : f.pB, P2 = f.isAValley ? f.pB : f.pA;
@@ -2656,16 +3610,27 @@ else if (part == "assembled_preview")         assembled_preview();
       }
 
       const tris = [...cachedHubTris];
+      const patActive3D = (viewMode === 'star') && (cfg.hubMode === 'clip') && cfg.patternMode && cfg.patternMode !== 'none';
+      const patTile3D = patActive3D ? StarEngine.getPatternTile(cfg.patternMode, !!cfg.patternInvert, cfg.patternThresh || 50) : null;
+      const patFill3D = patTile3D ? ctx.createPattern(patTile3D.previewCanvas, 'repeat') : null;
+      const tileMM3D = Math.max(24, 78 * ((cfg.patternScale || 100) / 100));
+      const xTipUv3D = (g.Lb * g.Lb + g.Lv * g.Lv - g.Lp * g.Lp) / (2 * Math.max(1e-6, g.Lb));
+      const yTipUv3D = Math.sqrt(Math.max(1, g.Lv * g.Lv - xTipUv3D * xTipUv3D));
+      const uvS3D = patTile3D ? (patTile3D.size / tileMM3D) : 1;
+      const canonUv3D = [[0, 0], [g.Lb * uvS3D, 0], [xTipUv3D * uvS3D, -yTipUv3D * uvS3D]];
       if (viewMode === 'star') {
         const expDist = (cfg.explode / 100) * (g.Rout * 0.42), angOff = StarEngine.getArmAngleOffset(cfg, g);
         const hp3D = StarEngine.getHangParams(cfg, g);
         const botNotch3D = cfg.treeMode === 'valley' || hp3D.botChannelActive;
         const topNotch3D = hp3D.topChannelActive;
         const notch3D = (botNotch3D || topNotch3D) ? StarEngine.computeTreeNotchUV(cfg, g, 6) : null;
-        const pushNotchedFace = (T3, V3, P3) => {
+        const tagFront = patActive3D ? 9 : 4;
+        const tagBack = (patActive3D && cfg.patternFaces === 4) ? 9 : 4;
+        const pushNotchedFace = (T3, V3, P3, tag) => {
           const arc = notch3D.map(([u, v]) => StarEngine.add(V3, StarEngine.add(StarEngine.mul(StarEngine.sub(T3, V3), u), StarEngine.mul(StarEngine.sub(P3, V3), v))));
-          for (let i = 0; i < arc.length - 1; i++) tris.push({ a: T3, b: arc[i], c: arc[i + 1], tag: 4 });
-          tris.push({ a: T3, b: arc[arc.length - 1], c: P3, tag: 4 });
+          const uvRef = tag === 9 ? [V3, P3, T3] : null;
+          for (let i = 0; i < arc.length - 1; i++) tris.push({ a: T3, b: arc[i], c: arc[i + 1], tag, uvRef });
+          tris.push({ a: T3, b: arc[arc.length - 1], c: P3, tag, uvRef });
         };
         const matchesNotchAng = (ang) => {
           const a = ((ang % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
@@ -2680,31 +3645,42 @@ else if (part == "assembled_preview")         assembled_preview();
           const PF = StarEngine.add(g.PF, off), PB = StarEngine.add(g.PB, off);
           const notchVL = notch3D && matchesNotchAng(rad + g.alpha);
           const notchVR = notch3D && matchesNotchAng(rad - g.alpha);
-          if (notchVL) { pushNotchedFace(Tp, VL, PF); pushNotchedFace(Tp, VL, PB); }
-          else { tris.push({ a: Tp, b: VL, c: PF, tag: 4 }, { a: Tp, b: PB, c: VL, tag: 4 }); }
-          if (notchVR) { pushNotchedFace(Tp, VR, PF); pushNotchedFace(Tp, VR, PB); }
-          else { tris.push({ a: Tp, b: PF, c: VR, tag: 4 }, { a: Tp, b: VR, c: PB, tag: 4 }); }
+          if (notchVL) { pushNotchedFace(Tp, VL, PF, tagFront); pushNotchedFace(Tp, VL, PB, tagBack); }
+          else {
+            tris.push({ a: Tp, b: VL, c: PF, tag: tagFront, uvRef: tagFront === 9 ? [VL, PF, Tp] : null });
+            tris.push({ a: Tp, b: PB, c: VL, tag: tagBack, uvRef: tagBack === 9 ? [VL, PB, Tp] : null });
+          }
+          if (notchVR) { pushNotchedFace(Tp, VR, PF, tagFront); pushNotchedFace(Tp, VR, PB, tagBack); }
+          else {
+            tris.push({ a: Tp, b: PF, c: VR, tag: tagFront, uvRef: tagFront === 9 ? [VR, PF, Tp] : null });
+            tris.push({ a: Tp, b: VR, c: PB, tag: tagBack, uvRef: tagBack === 9 ? [VR, PB, Tp] : null });
+          }
         }
       }
       const treeReach = cfg.treeMode !== 'none' ? (g.Rin + cfg.treeLen) : 0;
       const span = (viewMode === 'hub') ? Math.max(g.xSideEnd * 2.4, treeReach * 2.15) : Math.max(g.Rout * 2.45 + (cfg.explode / 100) * g.Rout * 0.8, treeReach * 2.2);
       const scale = (Math.min(W, Hc) / Math.max(80, span)) * zoom, cx = W * 0.5, cy = Hc * 0.52, L = StarEngine.norm([0.45, 0.55, 0.70]);
       const displayYaw = yaw + Math.PI / 2;
+      const projPt = p3 => { const r = rot3(p3, displayYaw, pitch); return [cx + r[0] * scale, cy - r[1] * scale]; };
       const pTris = [];
       for (const t of tris) {
         const ra = rot3(t.a, displayYaw, pitch), rb = rot3(t.b, displayYaw, pitch), rc = rot3(t.c, displayYaw, pitch);
         const n = StarEngine.norm(StarEngine.cross(StarEngine.sub(rb, ra), StarEngine.sub(rc, ra)));
-        pTris.push({ ax: cx + ra[0] * scale, ay: cy - ra[1] * scale, bx: cx + rb[0] * scale, by: cy - rb[1] * scale, cx: cx + rc[0] * scale, cy: cy - rc[1] * scale, z: (ra[2] + rb[2] + rc[2]) / 3, tag: t.tag, shade: 0.32 + 0.68 * Math.abs(StarEngine.dot(n, L)) });
+        pTris.push({ ax: cx + ra[0] * scale, ay: cy - ra[1] * scale, bx: cx + rb[0] * scale, by: cy - rb[1] * scale, cx: cx + rc[0] * scale, cy: cy - rc[1] * scale, z: (ra[2] + rb[2] + rc[2]) / 3, tag: t.tag, shade: 0.32 + 0.68 * Math.abs(StarEngine.dot(n, L)), uvRef: t.uvRef || null });
       }
       pTris.sort((u, v) => u.z - v.z);
-      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98], 8: [6, 182, 212, 0.96] };
+      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98], 8: [6, 182, 212, 0.96], 9: [30, 41, 59, 0.56] };
       for (const p of pTris) {
         const c = pal[p.tag] || [148, 163, 184, 0.8];
         ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(p.bx, p.by); ctx.lineTo(p.cx, p.cy); ctx.closePath();
         ctx.fillStyle = `rgba(${Math.round(c[0] * p.shade)},${Math.round(c[1] * p.shade)},${Math.round(c[2] * p.shade)},${c[3]})`;
         ctx.fill();
-        ctx.strokeStyle = p.tag === 4 ? 'rgba(196,181,253,0.48)' : 'rgba(15,23,42,0.22)';
-        ctx.lineWidth = p.tag === 4 ? 1.0 : 0.5; ctx.stroke();
+        if (p.tag === 9 && patFill3D && p.uvRef) {
+          const sV = projPt(p.uvRef[0]), sP = projPt(p.uvRef[1]), sT = projPt(p.uvRef[2]);
+          fillPatternInTri(ctx, [[p.ax, p.ay], [p.bx, p.by], [p.cx, p.cy]], [sV, sP, sT], canonUv3D, patFill3D, 0.45 + 0.45 * p.shade);
+        }
+        ctx.strokeStyle = p.tag === 9 ? 'rgba(250,204,21,0.55)' : (p.tag === 4 ? 'rgba(196,181,253,0.48)' : 'rgba(15,23,42,0.22)');
+        ctx.lineWidth = (p.tag === 4 || p.tag === 9) ? 1.0 : 0.5; ctx.stroke();
       }
       ctx.restore();
     }
@@ -2727,13 +3703,20 @@ else if (part == "assembled_preview")         assembled_preview();
       el('exportMsg').textContent = I18N[currentLang].exportedScad(filename);
     }
 
-    el('dlPoint').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, false), `StarOne_Point_N${c.N}_D${c.D}x${c.thick}.stl`, `StarOne Point N=${c.N}`); });
+    el('dlPoint').addEventListener('click', () => {
+      const c = getCfg(), g = StarEngine.computeGeometry(c);
+      const rTag = (c.hubMode === 'clip' && c.ribStyle === 'local') ? '_LocalRibs' : '';
+      const pTag = (c.hubMode === 'clip' && c.patternMode !== 'none') ? `_Pat-${c.patternMode}-${c.patternFaces}f` : '';
+      downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, false), `StarOne_Point_N${c.N}_D${c.D}x${c.thick}${rTag}${pTag}.stl`, `StarOne Point N=${c.N}`);
+    });
     el('dlPointNotch').addEventListener('click', () => {
       const c = getCfg(), g = StarEngine.computeGeometry(c);
       const isTree = c.treeMode === 'valley';
+      const rTag = (c.hubMode === 'clip' && c.ribStyle === 'local') ? '_LocalRibs' : '';
+      const pTag = (c.hubMode === 'clip' && c.patternMode !== 'none') ? `_Pat-${c.patternMode}-${c.patternFaces}f` : '';
       const fn = isTree
-        ? `StarOne_Point_TreeNotch_N${c.N}_D${c.D}x${c.thick}_Tree${c.treeDia}mm_x2.stl`
-        : `StarOne_Point_CableNotch_N${c.N}_D${c.D}x${c.thick}_Cable${c.cableDia.toFixed(1)}mm_x2.stl`;
+        ? `StarOne_Point_TreeNotch_N${c.N}_D${c.D}x${c.thick}_Tree${c.treeDia}mm${rTag}${pTag}_x2.stl`
+        : `StarOne_Point_CableNotch_N${c.N}_D${c.D}x${c.thick}_Cable${c.cableDia.toFixed(1)}mm${rTag}${pTag}_x2.stl`;
       downloadSTL(StarEngine.buildUnfoldedPointMesh(c, g, true), fn, isTree ? `StarOne TreeNotch Point N=${c.N}` : `StarOne CableNotch Point N=${c.N}`);
     });
     el('dlHub').addEventListener('click', () => {
@@ -2748,9 +3731,38 @@ else if (part == "assembled_preview")         assembled_preview();
     el('dlScad').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadText(StarEngine.generateOpenSCAD(c, g), `StarOne_N${c.N}_D${c.D}x${c.thick}.scad`); });
 
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
-    document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', i.id === 'pExplode'
-      ? () => { el('vExplode').textContent = `${el('pExplode').value}%`; if (cachedCfg) { cachedCfg.explode = Number(el('pExplode').value); requestRender(); } else update(); }
-      : update));
+    el('pPatternFile').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      el('patFileName').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => { StarEngine.setCustomPatternImage(img); update(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.querySelectorAll('input, select').forEach(i => {
+      if (i.id === 'pPatternFile') return;
+      if (i.id === 'pExplode') {
+        i.addEventListener('input', () => { el('vExplode').textContent = `${el('pExplode').value}%`; if (cachedCfg) { cachedCfg.explode = Number(el('pExplode').value); requestRender(); } else update(); });
+      } else if (i.id === 'pWall') {
+        i.addEventListener('input', () => {
+          const w = Number(el('pWall').value);
+          const syncedSlot = Math.max(1.50, Math.min(4.50, Math.round((2 * w + slotOffset) * 20) / 20));
+          el('pSlot').value = syncedSlot.toFixed(2);
+          update();
+        });
+      } else if (i.id === 'pSlot') {
+        i.addEventListener('input', () => {
+          slotOffset = Number(el('pSlot').value) - 2 * Number(el('pWall').value);
+          update();
+        });
+      } else {
+        i.addEventListener('input', update);
+      }
+    });
     document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
       viewMode = btn.dataset.view;
       document.querySelectorAll('.view-btn').forEach(b => {

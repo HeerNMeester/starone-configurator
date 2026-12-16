@@ -107,6 +107,33 @@ for (const cfg of FEATURE_CASES) {
   console.log(`PASS [${cfg.name}]: hub=${hubTris.length} tris, scad=${scad.length}B`);
 }
 
+// 5. Verify Clip-Hub local clip-zone ribs, seamless wallpaper patterns (2/4 faces, invert, notched), wide wall/slot sync & Magnet-Hub exclusion
+const PAT_CASES = [
+  { name: 'localRibs-only',         ...PRESETS.star5, wall: 1.6, slot: 3.2, ribStyle: 'local', patternMode: 'none',       patternFaces: 2, patternInvert: false, patternScale: 100, notched: false },
+  { name: 'pat-snowflakes-2f',      ...PRESETS.star5, wall: 1.6, slot: 3.2, ribStyle: 'local', patternMode: 'snowflakes', patternFaces: 2, patternInvert: false, patternScale: 100, notched: false },
+  { name: 'pat-xmasmix-4f',         ...PRESETS.star5, wall: 1.6, slot: 3.2, ribStyle: 'local', patternMode: 'xmasmix',    patternFaces: 4, patternInvert: false, patternScale: 100, notched: false },
+  { name: 'pat-angels-2f-notched',  ...PRESETS.star5, wall: 1.6, slot: 3.2, ribStyle: 'local', patternMode: 'angels',     patternFaces: 2, patternInvert: false, patternScale: 110, notched: true, treeMode: 'valley' },
+  { name: 'pat-starfield-fullRib',  ...PRESETS.star6, wall: 1.8, slot: 3.6, ribStyle: 'full',  patternMode: 'starfield',  patternFaces: 2, patternInvert: false, patternScale: 90,  notched: false },
+  { name: 'pat-angels-inv-2mmWall', ...PRESETS.star5, wall: 2.0, slot: 4.0, ribStyle: 'local', patternMode: 'angels',     patternFaces: 2, patternInvert: true,  patternScale: 100, notched: false }
+];
+for (const cfg of PAT_CASES) {
+  const g = StarEngine.computeGeometry(cfg);
+  const tris = StarEngine.buildUnfoldedPointMesh(cfg, g, cfg.notched);
+  const minExpected = cfg.patternMode === 'none' ? 200 : 10000;
+  assert(tris.length >= minExpected, `[${cfg.name}] expected >=${minExpected} tris, got ${tris.length}`);
+  const hubTris = StarEngine.buildHubHalfMesh(cfg, g, false, +1);
+  assert(hubTris.length >= 2000, `[${cfg.name}] expected valid hub for slot=${cfg.slot}mm`);
+  console.log(`PASS [${cfg.name}]: pt=${tris.length} tris, hub=${hubTris.length} tris (slot=${cfg.slot.toFixed(2)}mm)`);
+}
+// Magnet-Hub must ignore local ribs & light patterns
+const magPlain = { ...PRESETS.star5, hubMode: 'magnet', magnets: true, wall: 1.4, ribStyle: 'full',  patternMode: 'none',       patternFaces: 2 };
+const magWithP = { ...PRESETS.star5, hubMode: 'magnet', magnets: true, wall: 1.4, ribStyle: 'local', patternMode: 'snowflakes', patternFaces: 4 };
+const gMag = StarEngine.computeGeometry(magPlain);
+const magPlainTris = StarEngine.buildUnfoldedPointMesh(magPlain, gMag, false);
+const magWithPTris = StarEngine.buildUnfoldedPointMesh(magWithP, gMag, false);
+assert(magPlainTris.length === magWithPTris.length, `[magnet-exclusion] expected identical tri counts (${magPlainTris.length} vs ${magWithPTris.length})`);
+console.log(`PASS [magnet-exclusion]: Clip-only features ignored in Magnet-Hub (${magPlainTris.length} tris)`);
+
 if (!process.exitCode) {
-  console.log(`All ${Object.keys(PRESETS).length} presets, ${FEATURE_CASES.length} hanging/channel cases, and ${langs.length} languages passed!`);
+  console.log(`All ${Object.keys(PRESETS).length} presets, ${FEATURE_CASES.length} hanging/channel cases, ${PAT_CASES.length} pattern/rib cases, and ${langs.length} languages passed!`);
 }
