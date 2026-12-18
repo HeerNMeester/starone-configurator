@@ -594,6 +594,7 @@
               Socket</span></span>
           <span><span class="dot" style="background:#06b6d4;"></span><span data-i18n="legHang">Hanging / Cable
               Channel</span></span>
+          <span><span class="dot" style="background:#facc15;"></span><span data-i18n="legLed">LED Strip Finger</span></span>
           <span><span class="dot" style="background:#a78bfa;"></span><span data-i18n="legStar">Star Points (drag &amp;
               zoom)</span></span>
         </div>
@@ -669,6 +670,17 @@
                 </select>
               </div>
               <label class="chk" style="margin-bottom:2px;"><input id="pPatternInvert" type="checkbox" /> <span data-i18n="chkPatternInvert">Invert (dark silhouette on lit star)</span></label>
+            </div>
+            <label class="chk" style="margin-top:8px;"><input id="pLedFinger" type="checkbox" /> <span data-i18n="chkLedFinger">Central LED strip finger per arm</span></label>
+            <div id="ledFingerOpts" style="display:none; margin-top:4px;">
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="pLedStripW" data-i18n="lblLedStripW">LED strip width</label><span id="vLedStripW" class="val">10 mm</span></div>
+                <input id="pLedStripW" type="range" min="5" max="12" step="1" value="10" />
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="pLedFingerPct" data-i18n="lblLedFingerPct">LED finger reach</label><span id="vLedFingerPct" class="val">60%</span></div>
+                <input id="pLedFingerPct" type="range" min="40" max="74" step="2" value="60" />
+              </div>
             </div>
           </div>
           <p id="patternHint" class="hint"></p>
@@ -787,6 +799,12 @@
         optPatFaces2: 'Front only (2 faces)',
         optPatFaces4: 'All around (4 faces)',
         chkPatternInvert: 'Invert (dark silhouette on lit star)',
+        chkLedFinger: 'Central LED strip finger per arm',
+        lblLedStripW: 'LED strip width',
+        lblLedFingerPct: 'LED finger reach',
+        ledFingerHint: (mm, totCm, n, w, fullRibTip) => `LED tray: ~${mm} mm strip/point (${totCm} cm per hub half for ${n} pts, ${w} mm strip).${fullRibTip}`,
+        ledFullRibTip: ' Switch to "Clip-zone ribs only" for longer reach into the tip.',
+        ledTooSmall: ' Star too compact for this LED strip width — reduce strip width or increase diameter.',
         patClipOnlyNote: 'Switch Frame type to 4-Corner Clip-Hub to enable clip-zone ribs & hidden light patterns.',
         patLocalRibHint: 'Ribs are placed only at the 4 clip zones (with 45° tapers) — minimal shadow and less PLA.',
         patActiveHint: 'First layer (0.20 mm) stays solid & textured; pattern glows cleanly when backlit. Switch to "Unfolded Print Bed" to inspect.',
@@ -826,7 +844,7 @@
         exportDefault: 'All STLs are computed directly in your browser at exact mm scale.',
         exported: (f, n) => `Exported: ${f} (${n.toLocaleString()} triangles)`,
         vwStar: '3D Star + Frame', vwHub: 'Frame Hub Only', vwFlat: 'Unfolded Print Bed', lblExplode: 'Explode:',
-        legHub: 'Frame Hub (2 halves)', legTop: 'Top/Bottom Clips', legSide: 'Side Clips / Magnet Pads', legTree: 'Tree Topper Socket', legHang: 'Hanging / Cable Channel', legStar: 'Star Points (drag & zoom)',
+        legHub: 'Frame Hub (2 halves)', legTop: 'Top/Bottom Clips', legSide: 'Side Clips / Magnet Pads', legTree: 'Tree Topper Socket', legHang: 'Hanging / Cable Channel', legLed: 'LED Strip Finger', legStar: 'Star Points (drag & zoom)',
         stBedK: 'Unfolded point (bed)', stAngK: 'Fold angles (front / side)', stMitK: 'Base miter angle', stHubK: 'Frame Hub Ø', stFitK: 'Print bed check', stWgtK: 'Est. PLA (full star)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -878,6 +896,12 @@
         optPatFaces2: 'Alleen voorkant (2 vlakken)',
         optPatFaces4: 'Rondom (4 vlakken)',
         chkPatternInvert: 'Omkeren (donker silhouet op verlichte ster)',
+        chkLedFinger: 'Centrale LED-strip vinger per arm',
+        lblLedStripW: 'LED-strip breedte',
+        lblLedFingerPct: 'Lengte LED-vinger',
+        ledFingerHint: (mm, totCm, n, w, fullRibTip) => `LED-vinger: ~${mm} mm strip/punt (${totCm} cm per hub-helft voor ${n} ptn, ${w} mm strip).${fullRibTip}`,
+        ledFullRibTip: ' Kies "Alleen op klemzones" zodat de vinger dieper in de punt past.',
+        ledTooSmall: ' Ster te krap voor deze LED-strip — kies een smallere strip of grotere diameter.',
         patClipOnlyNote: 'Kies Frame-type "4-Hoek Clip-Hub" om klem-ribben en lichtpatronen te gebruiken.',
         patLocalRibHint: 'Ribben zitten alleen op de 4 klemzones (met 45° uitloop) — minimale schaduw en minder PLA.',
         patActiveHint: 'Laag 1 (0,20 mm) blijft volledig dicht met bed-textuur; het patroon licht scherp op met licht erachter. Bekijk het op "Uitgevouwen Printplaat".',
@@ -917,7 +941,7 @@
         exportDefault: "Alle STL's worden direct in je browser op exacte mm-schaal berekend.",
         exported: (f, n) => `Geëxporteerd: ${f} (${n.toLocaleString()} driehoeken)`,
         vwStar: '3D Ster + Frame', vwHub: 'Alleen Frame Hub', vwFlat: 'Uitgevouwen Printplaat', lblExplode: 'Explode:',
-        legHub: 'Frame Hub (2 helften)', legTop: 'Boven-/onderclips', legSide: 'Zij-clips / Magneet-pads', legTree: 'Kerstboom-koker', legHang: 'Ophangoog / Kabelkanaal', legStar: 'Sterpunten (sleep & zoom)',
+        legHub: 'Frame Hub (2 helften)', legTop: 'Boven-/onderclips', legSide: 'Zij-clips / Magneet-pads', legTree: 'Kerstboom-koker', legHang: 'Ophangoog / Kabelkanaal', legLed: 'LED-strip vinger', legStar: 'Sterpunten (sleep & zoom)',
         stBedK: 'Uitgevouwen punt (bed)', stAngK: 'Vouwhoeken (voor / zij)', stMitK: 'Basis verstekhoek', stHubK: 'Frame Hub Ø', stFitK: 'Printbed advies', stWgtK: 'Schatting PLA (hele ster)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -969,6 +993,12 @@
         optPatFaces2: 'Nur Vorderseite (2 Flächen)',
         optPatFaces4: 'Rundum (4 Flächen)',
         chkPatternInvert: 'Invertieren (dunkle Silhouette)',
+        chkLedFinger: 'Zentraler LED-Streifen-Finger pro Arm',
+        lblLedStripW: 'LED-Streifenbreite',
+        lblLedFingerPct: 'LED-Finger-Reichweite',
+        ledFingerHint: (mm, totCm, n, w, fullRibTip) => `LED-Finger: ~${mm} mm/Zacken (${totCm} cm pro Hub-Hälfte für ${n} Zacken, ${w} mm Streifen).${fullRibTip}`,
+        ledFullRibTip: ' Wähle "Nur an Clip-Zonen" für mehr Reichweite in die Spitze.',
+        ledTooSmall: ' Stern zu klein für diese Streifenbreite — Breite reduzieren oder Durchmesser erhöhen.',
         patClipOnlyNote: 'Wähle "4-Ecken Clip-Hub", um Clip-Zonen-Rippen und Lichtmuster zu nutzen.',
         patLocalRibHint: 'Rippen sitzen nur an den 4 Clip-Zonen (mit 45°-Auslauf) — kaum Schatten und weniger PLA.',
         patActiveHint: 'Erste Schicht (0,20 mm) bleibt geschlossen & texturiert; das Muster leuchtet bei Gegenlicht auf. Vorschau unter "Flaches Druckbett".',
@@ -1008,7 +1038,7 @@
         exportDefault: 'Alle STLs werden direkt im Browser im exakten mm-Maßstab erzeugt.',
         exported: (f, n) => `Exportiert: ${f} (${n.toLocaleString()} Dreiecke)`,
         vwStar: '3D-Stern + Rahmen', vwHub: 'Nur Rahmen-Hub', vwFlat: 'Flaches Druckbett', lblExplode: 'Explosion:',
-        legHub: 'Rahmen-Hub (2 Hälften)', legTop: 'Oben-/Unten-Clips', legSide: 'Seiten-Clips / Magnete', legTree: 'Baumspitzen-Hülse', legHang: 'Aufhängung / Kabelkanal', legStar: 'Sternzacken (ziehen & zoomen)',
+        legHub: 'Rahmen-Hub (2 Hälften)', legTop: 'Oben-/Unten-Clips', legSide: 'Seiten-Clips / Magnete', legTree: 'Baumspitzen-Hülse', legHang: 'Aufhängung / Kabelkanal', legLed: 'LED-Streifen-Finger', legStar: 'Sternzacken (ziehen & zoomen)',
         stBedK: 'Flacher Zacken (Bett)', stAngK: 'Faltwinkel (vorne / seitl.)', stMitK: 'Basis-Gehrungswinkel', stHubK: 'Rahmen-Hub Ø', stFitK: 'Druckbett-Check', stWgtK: 'Gesch. PLA (ganzer Stern)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -1060,6 +1090,12 @@
         optPatFaces2: 'Face avant seule (2 faces)',
         optPatFaces4: 'Tout autour (4 faces)',
         chkPatternInvert: 'Inverser (silhouette sombre)',
+        chkLedFinger: 'Support central ruban LED par bras',
+        lblLedStripW: 'Largeur ruban LED',
+        lblLedFingerPct: 'Portée du support LED',
+        ledFingerHint: (mm, totCm, n, w, fullRibTip) => `Support LED : ~${mm} mm/branche (${totCm} cm par demi-hub pour ${n} br., ruban ${w} mm).${fullRibTip}`,
+        ledFullRibTip: ' Choisissez "Zones de clips seules" pour aller plus loin dans la pointe.',
+        ledTooSmall: ' Étoile trop compacte pour ce ruban — réduisez la largeur ou augmentez le diamètre.',
         patClipOnlyNote: 'Sélectionnez "Hub Clips 4 coins" pour activer les nervures locales et motifs lumineux.',
         patLocalRibHint: 'Nervures uniquement sur les 4 zones de clips (biseau 45°) — ombre minimale et moins de PLA.',
         patActiveHint: 'La 1re couche (0,20 mm) reste lisse et fermée ; le motif s’illumine par transparence. Aperçu dans "Plateau à plat".',
@@ -1099,7 +1135,7 @@
         exportDefault: 'Tous les STL sont générés directement dans le navigateur à l’échelle exacte (mm).',
         exported: (f, n) => `Exporté : ${f} (${n.toLocaleString()} triangles)`,
         vwStar: 'Étoile 3D + Cadre', vwHub: 'Cadre seul', vwFlat: 'Plateau à plat', lblExplode: 'Éclaté :',
-        legHub: 'Cadre Hub (2 moitiés)', legTop: 'Clips haut/bas', legSide: 'Clips latéraux / Aimants', legTree: 'Cône cimier sapin', legHang: 'Suspension / Canal câble', legStar: 'Branches (glisser & zoomer)',
+        legHub: 'Cadre Hub (2 moitiés)', legTop: 'Clips haut/bas', legSide: 'Clips latéraux / Aimants', legTree: 'Cône cimier sapin', legHang: 'Suspension / Canal câble', legLed: 'Support ruban LED', legStar: 'Branches (glisser & zoomer)',
         stBedK: 'Branche à plat (plateau)', stAngK: 'Angles pliage (av. / côté)', stMitK: 'Angle onglet base', stHubK: 'Diamètre Hub', stFitK: 'Compatibilité plateau', stWgtK: 'PLA estimé (étoile)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -1151,6 +1187,12 @@
         optPatFaces2: 'Solo frente (2 caras)',
         optPatFaces4: 'Todo alrededor (4 caras)',
         chkPatternInvert: 'Invertir (silueta oscura)',
+        chkLedFinger: 'Soporte central de tira LED por brazo',
+        lblLedStripW: 'Ancho de tira LED',
+        lblLedFingerPct: 'Alcance del soporte LED',
+        ledFingerHint: (mm, totCm, n, w, fullRibTip) => `Soporte LED: ~${mm} mm/punta (${totCm} cm por medio hub para ${n} ptas, tira ${w} mm).${fullRibTip}`,
+        ledFullRibTip: ' Elige "Solo zonas de clip" para mayor alcance en la punta.',
+        ledTooSmall: ' Estrella demasiado pequeña para esta tira — reduce el ancho o aumenta el diámetro.',
         patClipOnlyNote: 'Elige "Hub Clips 4 esquinas" para activar nervios locales y patrones de luz.',
         patLocalRibHint: 'Nervios solo en las 4 zonas de clip (chaflán 45°) — sombra mínima y menos PLA.',
         patActiveHint: 'La 1ª capa (0,20 mm) queda cerrada y texturizada; el patrón brilla al retroiluminarlo. Míralo en "Cama de impresión".',
@@ -1190,7 +1232,7 @@
         exportDefault: 'Todos los STL se calculan directamente en el navegador a escala exacta en mm.',
         exported: (f, n) => `Exportado: ${f} (${n.toLocaleString()} triángulos)`,
         vwStar: 'Estrella 3D + Marco', vwHub: 'Solo Marco Hub', vwFlat: 'Cama de impresión', lblExplode: 'Despiece:',
-        legHub: 'Marco Hub (2 mitades)', legTop: 'Clips sup./inf.', legSide: 'Clips lat. / Imanes', legTree: 'Soporte de árbol', legHang: 'Suspensión / Canal cable', legStar: 'Puntas (arrastrar y zoom)',
+        legHub: 'Marco Hub (2 mitades)', legTop: 'Clips sup./inf.', legSide: 'Clips lat. / Imanes', legTree: 'Soporte de árbol', legHang: 'Suspensión / Canal cable', legLed: 'Soporte tira LED', legStar: 'Puntas (arrastrar y zoom)',
         stBedK: 'Punta desplegada (cama)', stAngK: 'Ángulos pliegue (fr. / lat.)', stMitK: 'Ángulo inglete base', stHubK: 'Diámetro Hub', stFitK: 'Ajuste en cama', stWgtK: 'PLA est. (estrella)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -1242,6 +1284,12 @@
         optPatFaces2: 'Jen přední strana (2 plochy)',
         optPatFaces4: 'Kolem dokola (4 plochy)',
         chkPatternInvert: 'Invertovat (tmavá silueta)',
+        chkLedFinger: 'Středový držák LED pásku na rameno',
+        lblLedStripW: 'Šířka LED pásku',
+        lblLedFingerPct: 'Dosah LED držáku',
+        ledFingerHint: (mm, totCm, n, w, fullRibTip) => `LED držák: ~${mm} mm/cíp (${totCm} cm na půlku rámu pro ${n} cípů, pásek ${w} mm).${fullRibTip}`,
+        ledFullRibTip: ' Zvolte "Jen na klipech" pro delší dosah do špičky.',
+        ledTooSmall: ' Hvězda je příliš malá pro tento pásek — zmenšete šířku nebo zvětšete průměr.',
         patClipOnlyNote: 'Vyberte "4-rohový Clip-Hub" pro aktivaci lokálních žeber a světelných vzorů.',
         patLocalRibHint: 'Žebra jen v místech 4 klipů (45° náběh) — minimální stín a méně PLA.',
         patActiveHint: 'První vrstva (0,20 mm) zůstává plná s texturou; vzor se rozsvítí při podsvícení. Náhled v "Rozložená tisková podložka".',
@@ -1281,7 +1329,7 @@
         exportDefault: 'Všechny STL soubory se generují přímo v prohlížeči v přesném měřítku mm.',
         exported: (f, n) => `Exportováno: ${f} (${n.toLocaleString()} trojúhelníků)`,
         vwStar: '3D Hvězda + Rám', vwHub: 'Pouze středový rám', vwFlat: 'Rozložená tisková podložka', lblExplode: 'Rozklad:',
-        legHub: 'Středový rám (2 půlky)', legTop: 'Horní/dolní klipy', legSide: 'Boční klipy / Magnety', legTree: 'Držák na stromeček', legHang: 'Zavěšení / Kabelový kanál', legStar: 'Cípy hvězdy (táhni a přibliž)',
+        legHub: 'Středový rám (2 půlky)', legTop: 'Horní/dolní klipy', legSide: 'Boční klipy / Magnety', legTree: 'Držák na stromeček', legHang: 'Zavěšení / Kabelový kanál', legLed: 'Držák LED pásku', legStar: 'Cípy hvězdy (táhni a přibliž)',
         stBedK: 'Rozložený cíp (podložka)', stAngK: 'Úhly ohybu (přední / boční)', stMitK: 'Pokosový úhel základny', stHubK: 'Průměr rámu', stFitK: 'Kontrola podložky', stWgtK: 'Odhad PLA (celá hvězda)',
         fitMini: 'Prusa MINI+ (180mm) ✓', fitMK4: 'Prusa MK4 / CORE One ✓', fitXL256: 'Prusa XL / 256mm ✓', fitXL: 'Prusa XL (360mm) ✓',
         fitOver: (m) => `> Prusa XL (${m}mm)`,
@@ -1354,8 +1402,12 @@
         const innerPeakH = Math.max(6, rhsRim / nz);
         const innerTipX = Math.max(innerValleyR + 10, Rout - rimH / nx);
 
-        const hingeGap = 0.30;
-        const faces2D = []; let curAng = 0, curTip = [0, 0];
+        // Adaptive per-fold living-hinge gap (prevents inner-corner pinching on acute <90° folds)
+        // and fan centered symmetrically around 0° so all 3 folds cross 45° default slicer first-layer lines
+        const gapPeak = Math.max(0.42, +(hinge * (Math.PI - frontDeg * Math.PI / 180) + 0.16).toFixed(2));
+        const gapVal  = Math.max(0.42, +(hinge * (Math.PI - sideDeg  * Math.PI / 180) + 0.16).toFixed(2));
+        const hingeGap = Math.max(gapPeak, gapVal);
+        const faces2D = []; let curAng = -2 * apexRad, curTip = [0, 0];
         for (let fi = 0; fi < 4; fi++) {
           const a0 = curAng, a1 = curAng + apexRad, isAValley = (fi % 2 === 0);
           const lenA = isAValley ? Lv : Lp, lenB = isAValley ? Lp : Lv;
@@ -1366,7 +1418,8 @@
             pB: [tip[0] + lenB * Math.cos(a1), tip[1] + lenB * Math.sin(a1)]
           });
           // Exact parallel offset perpendicular to hinge edge a1 (constant gap all the way to the tip)
-          curTip = [tip[0] - Math.sin(a1) * hingeGap, tip[1] + Math.cos(a1) * hingeGap];
+          const fGap = isAValley ? gapPeak : gapVal;
+          curTip = [tip[0] - Math.sin(a1) * fGap, tip[1] + Math.cos(a1) * fGap];
           curAng = a1;
         }
         let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
@@ -1557,6 +1610,39 @@
         return uvs;
       }
 
+      function getLedFingerParams(cfg, g) {
+        const active = (cfg.hubMode === 'clip') && !!cfg.ledFinger;
+        const stripW = Math.max(5.0, Math.min(12.0, Number(cfg.ledStripW || 10.0)));
+        const reachPct = Math.max(40, Math.min(74, Number(cfg.ledFingerPct || 60)));
+        const innerW = stripW + 0.6, railW = 1.2, railH = 1.4;
+        const halfIn = innerW / 2, halfOut = halfIn + railW;
+        const xBeamStart = g.hubRBot * Math.cos(g.alpha) - 2.0;
+        const zTipFn = x => (g.rhsRim - g.nx * x - g.ny * (g.wall + 0.6)) / g.nz;
+        const zSp1 = zTipFn(g.xTopEnd - 2.0) - 3.7;
+        // Flush with hub ring top (hubH) so the LED strip runs flat across the ring into the center without a step
+        const zBed = Math.max(g.zBeamH, g.hubH);
+        const zRail = zBed + railH;
+        const topClipGap = zSp1 - zBed;
+        // Extend inward into the hub ring for bright center lighting while keeping an open center cable bay (and full bore for tree topper)
+        const xNoTouch = (halfOut + 1.5) / Math.max(0.15, Math.tan(g.alpha));
+        const rCableBay = Math.max(12.5, g.hubRIn * 0.64);
+        const xInTarget = (cfg.treeMode && cfg.treeMode !== 'none')
+          ? Math.max(g.hubRIn + 1.0, xNoTouch)
+          : Math.max(rCableBay, xNoTouch);
+        const xStartBase = (topClipGap < 1.5)
+          ? Math.max(xBeamStart, g.xTopEnd - 2.5)
+          : Math.min(xBeamStart, xInTarget);
+        const rhsSafe = (cfg.ribStyle === 'local')
+          ? (g.rhsRim + g.rimH - g.wall - 2.0)
+          : (g.rhsRim - 1.2);
+        const xMaxClear = (rhsSafe - g.nz * zRail - g.ny * halfOut) / Math.max(1e-6, g.nx);
+        const xEnd = Math.min(g.Rout * (reachPct / 100), xMaxClear);
+        const fits = active && (xEnd - xStartBase >= 14.0);
+        const stripLen = fits ? Math.max(0, xEnd - xStartBase - 3.0) : 0;
+        const pauseRailsUnderTop = topClipGap < 2.8;
+        return { active, fits, stripW, reachPct, innerW, halfIn, halfOut, railW, railH, zBed, zRail, xStartBase, xEnd, stripLen, topClipGap, pauseRailsUnderTop };
+      }
+
       function getLocalRibRanges(g) {
         const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
         const valSpan = Math.max(10, g.Rout - g.Rin * Math.cos(g.alpha));
@@ -1611,7 +1697,7 @@
         ctx.fillStyle = '#fff';
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        const lw = Math.max(5.2, r * 0.135);
+        const lw = Math.max(6.2, r * 0.15);
         if (type === 0) {
           // Classic branched crystal
           ctx.lineWidth = lw;
@@ -1796,7 +1882,7 @@
           ctx.lineTo(-0.80 * s, -0.06 * s); ctx.lineTo(-0.64 * s, -0.10 * s);
           ctx.closePath(); ctx.fill();
           // Antlers
-          ctx.lineWidth = Math.max(4.6, 0.11 * s);
+          ctx.lineWidth = Math.max(5.6, 0.125 * s);
           ctx.beginPath();
           ctx.moveTo(0.56 * s, -0.56 * s); ctx.quadraticCurveTo(0.40 * s, -0.84 * s, 0.16 * s, -0.96 * s);
           ctx.moveTo(0.44 * s, -0.74 * s); ctx.lineTo(0.48 * s, -0.98 * s);
@@ -1875,7 +1961,7 @@
         ctx.lineWidth = Math.max(4.8, 0.085 * s);
         ctx.beginPath(); ctx.moveTo(-0.28 * s, -0.24 * s); ctx.lineTo(0.28 * s, -0.24 * s); ctx.stroke();
         // 3 printable harp strings
-        ctx.lineWidth = Math.max(3.6, 0.055 * s);
+        ctx.lineWidth = Math.max(4.8, 0.075 * s);
         for (const sx of [-0.11, 0, 0.11]) {
           ctx.beginPath(); ctx.moveTo(sx * s, -0.24 * s); ctx.lineTo(sx * s, 0.22 * s); ctx.stroke();
         }
@@ -2083,10 +2169,11 @@
           const notchThis = withTreeNotch && (f.fi === 0 || f.fi === 3);
           const k0 = f.isAValley ? kVal : kPeak, k2 = f.isAValley ? kPeak : kVal;
           const t0 = f.isAValley ? tVal : tPeak, t2 = f.isAValley ? tPeak : tVal;
+          const foldClr = 0.08; // Slight inner-rim bevel relief so tall base ribs never pry the hinge apart
           const outSkin = insetTriangle2D(T, A, B, k0 * dzSkin, kBase * dzSkin, k2 * dzSkin);
-          const outTop  = insetTriangle2D(T, A, B, k0 * dzRim,  kBase * dzRim,  k2 * dzRim);
+          const outTop  = insetTriangle2D(T, A, B, k0 * dzRim + foldClr, kBase * dzRim, k2 * dzRim + foldClr);
           const inSkin  = insetTriangle2D(T, A, B, k0 * dzSkin + t0, kBase * dzSkin + tBase, k2 * dzSkin + t2);
-          const inTop   = insetTriangle2D(T, A, B, k0 * dzRim  + t0, kBase * dzRim  + tBase, k2 * dzRim  + t2);
+          const inTop   = insetTriangle2D(T, A, B, k0 * dzRim + foldClr + t0, kBase * dzRim + tBase, k2 * dzRim + foldClr + t2);
           // Build matching base polygon (at Z=0..zHinge) and 45°-beveled skin top polygon (at Z=zSkin)
           let polyBase, polySkin, arcS = null;
           if (notchThis) {
@@ -2123,36 +2210,69 @@
             const patArea2 = (patTri[1][0] - patTri[0][0]) * (patTri[2][1] - patTri[0][1]) - (patTri[1][1] - patTri[0][1]) * (patTri[2][0] - patTri[0][0]);
             if (patArea2 > 25) {
               didPattern = true;
+              // Crisp Iso-Cut Marching Triangles: smooth interpolated curved contours + exact 90° vertical step walls
               const maxEdge = Math.max(g.Lv, g.Lp, g.Lb);
-              const M = Math.max(92, Math.min(128, Math.round(maxEdge / 1.25)));
+              const M = Math.max(136, Math.min(184, Math.round(maxEdge / 1.05)));
               const evalLit = makePatternEvaluator(cfg.patternMode, [T, A, B], f.isAValley, !!cfg.patternInvert, cfg.patternScale || 100, cfg.patternThresh || 50);
-              const grid = [];
+              const vals = [], pts2 = [];
               for (let i = 0; i <= M; i++) {
-                const row = [];
+                const vr = [], pr = [];
                 for (let j = 0; j <= M - i; j++) {
                   const k = M - i - j;
                   const gx = (k * patTri[0][0] + i * patTri[1][0] + j * patTri[2][0]) / M;
                   const gy = (k * patTri[0][1] + i * patTri[1][1] + j * patTri[2][1]) / M;
                   const isBnd = (i === 0 || j === 0 || k === 0);
-                  const litVal = isBnd ? 0 : evalLit([gx, gy]);
-                  const gz = zSkin - litVal * (zSkin - zHinge);
-                  row.push([gx, gy, gz]);
+                  let sv = isBnd ? -0.5 : (evalLit([gx, gy]) - 0.45);
+                  if (Math.abs(sv) < 1e-4) sv = -1e-4;
+                  vr.push(sv);
+                  pr.push([gx, gy]);
                 }
-                grid.push(row);
+                vals.push(vr);
+                pts2.push(pr);
               }
+              const crossPt = (i0, j0, i1, j1) => {
+                const swap = (i0 > i1) || (i0 === i1 && j0 > j1);
+                const aI = swap ? i1 : i0, aJ = swap ? j1 : j0, bI = swap ? i0 : i1, bJ = swap ? j0 : j1;
+                const sA = vals[aI][aJ], sB = vals[bI][bJ];
+                const t = Math.max(0.03, Math.min(0.97, sA / (sA - sB)));
+                const pA = pts2[aI][aJ], pB = pts2[bI][bJ];
+                return [pA[0] + (pB[0] - pA[0]) * t, pA[1] + (pB[1] - pA[1]) * t];
+              };
+              const emitIsoTri = (i0, j0, i1, j1, i2, j2) => {
+                const idxs = [[i0, j0], [i1, j1], [i2, j2]];
+                const lit0 = vals[i0][j0] > 0, lit1 = vals[i1][j1] > 0, lit2 = vals[i2][j2] > 0;
+                const nLit = (lit0 ? 1 : 0) + (lit1 ? 1 : 0) + (lit2 ? 1 : 0);
+                if (nLit === 0) {
+                  tris.push({ a: [pts2[i0][j0][0], pts2[i0][j0][1], zSkin], b: [pts2[i1][j1][0], pts2[i1][j1][1], zSkin], c: [pts2[i2][j2][0], pts2[i2][j2][1], zSkin], tag: 4 });
+                  return;
+                }
+                if (nLit === 3) {
+                  tris.push({ a: [pts2[i0][j0][0], pts2[i0][j0][1], zHinge], b: [pts2[i1][j1][0], pts2[i1][j1][1], zHinge], c: [pts2[i2][j2][0], pts2[i2][j2][1], zHinge], tag: 4 });
+                  return;
+                }
+                const loneLit = (nLit === 1);
+                const r = (lit0 === loneLit) ? 0 : ((lit1 === loneLit) ? 1 : 2);
+                const a = idxs[r], b = idxs[(r + 1) % 3], c = idxs[(r + 2) % 3];
+                const pA = pts2[a[0]][a[1]], pB = pts2[b[0]][b[1]], pC = pts2[c[0]][c[1]];
+                const pAB = crossPt(a[0], a[1], b[0], b[1]);
+                const pAC = crossPt(a[0], a[1], c[0], c[1]);
+                const zLone = loneLit ? zHinge : zSkin;
+                const zPair = loneLit ? zSkin : zHinge;
+                tris.push({ a: [pA[0], pA[1], zLone], b: [pAB[0], pAB[1], zLone], c: [pAC[0], pAC[1], zLone], tag: 4 });
+                tris.push({ a: [pAB[0], pAB[1], zPair], b: [pB[0], pB[1], zPair], c: [pC[0], pC[1], zPair], tag: 4 });
+                tris.push({ a: [pAB[0], pAB[1], zPair], b: [pC[0], pC[1], zPair], c: [pAC[0], pAC[1], zPair], tag: 4 });
+                const w0 = [pAC[0], pAC[1], zLone], w1 = [pAB[0], pAB[1], zLone], w2 = [pAB[0], pAB[1], zPair], w3 = [pAC[0], pAC[1], zPair];
+                tris.push({ a: w0, b: w1, c: w2, tag: 4 }, { a: w0, b: w2, c: w3, tag: 4 });
+              };
               for (let i = 0; i < M; i++) {
                 for (let j = 0; j < M - i; j++) {
-                  const v00 = grid[i][j], v10 = grid[i + 1][j], v01 = grid[i][j + 1];
-                  tris.push({ a: v00, b: v10, c: v01, tag: 4 });
-                  if (i + j + 1 < M) {
-                    const v11 = grid[i + 1][j + 1];
-                    tris.push({ a: v10, b: v11, c: v01, tag: 4 });
-                  }
+                  emitIsoTri(i, j, i + 1, j, i, j + 1);
+                  if (i + j + 1 < M) emitIsoTri(i + 1, j, i + 1, j + 1, i, j + 1);
                 }
               }
-              const e0 = Array.from({ length: M + 1 }, (_, s) => grid[s][0]);
-              const e1 = Array.from({ length: M + 1 }, (_, s) => grid[M - s][s]);
-              const e2 = Array.from({ length: M + 1 }, (_, s) => grid[0][M - s]);
+              const e0 = Array.from({ length: M + 1 }, (_, s) => [pts2[s][0][0], pts2[s][0][1], zSkin]);
+              const e1 = Array.from({ length: M + 1 }, (_, s) => [pts2[M - s][s][0], pts2[M - s][s][1], zSkin]);
+              const e2 = Array.from({ length: M + 1 }, (_, s) => [pts2[0][M - s][0], pts2[0][M - s][1], zSkin]);
               const stitchEdge = (oStart, oEnd, innerArr) => {
                 for (let s = 0; s < M; s++) tris.push({ a: oStart, b: innerArr[s + 1], c: innerArr[s], tag: 4 });
                 tris.push({ a: oStart, b: oEnd, c: innerArr[M], tag: 4 });
@@ -2481,14 +2601,15 @@
             addSolidArc(vAng, 0, alpha, 5);
           }
         }
-        const addArmBridge = (xMin, xMax, xPref, zH, rad) => {
+        const addArmBridge = (xMin, xMax, xPref, zH, rad, skipScrew = false) => {
           if (cfg.armBridge === false) return;
-          const bLen = rScrew > 0 ? Math.max(8.0, 2 * rScrew + 4.4) : 5.4;
+          const useScrew = !skipScrew && rScrew > 0;
+          const bLen = useScrew ? Math.max(8.0, 2 * rScrew + 4.4) : 5.4;
           if (xMax - xMin < bLen + 1.0) return;
           let xB = Math.max(xMin + bLen / 2 + 0.5, Math.min(xMax - bLen / 2 - 0.5, xPref));
           const safeHalfY = x => Math.max(0, yWall(x, zH) - 0.85);
           // Shift slightly inward if the tip is too narrow for the screw hole
-          if (rScrew > 0) {
+          if (useScrew) {
             while (xB > xMin + bLen / 2 + 0.5 && Math.min(safeHalfY(xB - bLen / 2), safeHalfY(xB + bLen / 2)) < rScrew + 1.6) {
               xB -= 1.0;
             }
@@ -2497,7 +2618,7 @@
           const y0 = safeHalfY(xB0), y1 = safeHalfY(xB1);
           if (Math.min(y0, y1) < 2.0) return;
           const zb0 = zSign > 0 ? 0 : -zH, zb1 = zSign > 0 ? zH : 0;
-          if (rScrew > 0 && Math.min(y0, y1) >= rScrew + 1.4) {
+          if (useScrew && Math.min(y0, y1) >= rScrew + 1.4) {
             const c = [[xB0, -y0], [xB1, -y1], [xB1, y1], [xB0, y0]];
             const loop = [];
             for (let e = 0; e < 4; e++) {
@@ -2596,7 +2717,36 @@
             const zSp0 = zTip(xT0) - 2.1, zSp1 = zTip(xT1) - 2.1, ySp = g.yOutJ;
             addRL([[xT0, -ySp, zSp0 - 1.6], [xT0, ySp, zSp0 - 1.6], [xT0, ySp, zSp0 + 0.2], [xT0, -ySp, zSp0 + 0.2]], [[xT1, -ySp, zSp1 - 1.6], [xT1, ySp, zSp1 - 1.6], [xT1, ySp, zSp1 + 0.2], [xT1, -ySp, zSp1 + 0.2]], 2);
             const xBrMin = isHangArm(rad) ? Math.max(xBeamStart + 1.5, hangInfo.xHangEnd + 1.2) : (xBeamStart + 1.5);
-            addArmBridge(xBrMin, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH, rad);
+            const lf = getLedFingerParams(cfg, g);
+            addArmBridge(xBrMin, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH, rad, lf.fits);
+            if (lf.fits) {
+              const xF0 = isHangArm(rad) ? Math.max(lf.xStartBase, hangInfo.xHangEnd + 1.0) : lf.xStartBase;
+              if (lf.xEnd - xF0 >= 10.0) {
+                // Flat print-bed LED tray spine (Z=0..zBed) with raised side retaining rails & outer tip stop
+                addRL(
+                  [[xF0, -lf.halfOut, 0], [xF0, lf.halfOut, 0], [xF0, lf.halfOut, lf.zBed], [xF0, -lf.halfOut, lf.zBed]],
+                  [[lf.xEnd, -lf.halfOut, 0], [lf.xEnd, lf.halfOut, 0], [lf.xEnd, lf.halfOut, lf.zBed], [lf.xEnd, -lf.halfOut, lf.zBed]],
+                  10
+                );
+                const xR0 = (lf.pauseRailsUnderTop && xF0 < xT1) ? Math.max(xF0, xT1 + 0.5) : (xF0 + 1.5);
+                if (lf.xEnd - xR0 > 3.0) {
+                  for (const ys of [-1, 1]) {
+                    const y0 = ys * lf.halfIn, y1 = ys * lf.halfOut;
+                    const ya = Math.min(y0, y1), yb = Math.max(y0, y1);
+                    addRL(
+                      [[xR0, ya, lf.zBed - 0.3], [xR0, yb, lf.zBed - 0.3], [xR0, yb, lf.zRail], [xR0, ya, lf.zRail]],
+                      [[lf.xEnd, ya, lf.zBed - 0.3], [lf.xEnd, yb, lf.zBed - 0.3], [lf.xEnd, yb, lf.zRail], [lf.xEnd, ya, lf.zRail]],
+                      10
+                    );
+                  }
+                }
+                addRL(
+                  [[lf.xEnd - 1.4, -lf.halfIn, lf.zBed - 0.3], [lf.xEnd - 1.4, lf.halfIn, lf.zBed - 0.3], [lf.xEnd - 1.4, lf.halfIn, lf.zRail], [lf.xEnd - 1.4, -lf.halfIn, lf.zRail]],
+                  [[lf.xEnd, -lf.halfIn, lf.zBed - 0.3], [lf.xEnd, lf.halfIn, lf.zBed - 0.3], [lf.xEnd, lf.halfIn, lf.zRail], [lf.xEnd, -lf.halfIn, lf.zRail]],
+                  10
+                );
+              }
+            }
           } else {
             const zFH = Math.min(4.0, g.zBeamH);
             const xF0 = g.hubRBot * Math.cos(alpha) - 1.5, xF1 = Math.min(g.xBeamLim - 2.0, xF0 + Math.min(32, g.Rout * 0.16));
@@ -2735,6 +2885,16 @@ clip_slot = ${cfg.slot.toFixed(2)}; // [1.50:0.05:4.50]
 // Arm beam width / stiffness (mm)
 arm_width = ${cfg.armW.toFixed(1)}; // [3.5:0.5:7.5]
 
+/* [Central LED Strip Finger (Clip-Hub)] */
+// Add central LED strip mounting finger along each arm
+led_finger = ${(cfg.hubMode === 'clip' && cfg.ledFinger) ? 'true' : 'false'};
+// LED strip PCB width (mm)
+led_strip_w = ${(cfg.ledStripW || 10.0).toFixed(1)}; // [5.0:1.0:12.0]
+// LED finger reach (% of point radius, auto-clamped to inner shell)
+led_finger_pct = ${cfg.ledFingerPct || 60}; // [40:2:74]
+// Use local clip-zone rib clearance for LED finger reach
+rib_style_local = ${(cfg.ribStyle === 'local') ? 'true' : 'false'};
+
 /* [Hanging & Cable] */
 // Hanging method: none, tip (small tip eyelet), hub (heavy-duty hub eye), valley (cord channel through hub & top valley)
 hang_mode = "${cfg.hangMode || 'none'}"; // [none:None, tip:Small eyelet at point tip, hub:Heavy-duty eye on central hub, valley:Cord channel through hub & top valley]
@@ -2757,7 +2917,9 @@ explode_pct = ${cfg.explode}; // [0:1:100]
 
 /* [Hidden] */
 $fn = 36;
-hinge_gap = 0.30; // Constant parallel gap between faces all the way to the tip
+// Adaptive per-fold parallel gap (prevents pinching on sharp <90° folds)
+gap_peak = max(0.42, hinge_thickness * (PI - front_deg * PI / 180) + 0.16);
+gap_val  = max(0.42, hinge_thickness * (PI - side_deg  * PI / 180) + 0.16);
 
 alpha_deg = 180 / N;
 Rout = outer_dia / 2;
@@ -2884,11 +3046,13 @@ function _build_faces(fi, curAng, curTip) =
         lenA = isV ? Lv : Lp, lenB = isV ? Lp : Lv,
         pA = [curTip[0] + lenA * cos(a0), curTip[1] + lenA * sin(a0)],
         pB = [curTip[0] + lenB * cos(a1), curTip[1] + lenB * sin(a1)],
-        nextTip = [curTip[0] - sin(a1) * hinge_gap, curTip[1] + cos(a1) * hinge_gap]
+        fGap = isV ? gap_peak : gap_val,
+        nextTip = [curTip[0] - sin(a1) * fGap, curTip[1] + cos(a1) * fGap]
     )
     concat([[fi, isV, a0, a1, curTip, pA, pB]], _build_faces(fi + 1, a1, nextTip));
 
-faces2D = _build_faces(0, 0, [0, 0]);
+// Centered symmetrically around 0° so all 3 hinges cross 45° default slicer first-layer lines
+faces2D = _build_faces(0, -2 * apex_deg, [0, 0]);
 
 function _notch_uv_pt(th, r0, it) =
     let(
@@ -2962,10 +3126,11 @@ module unfolded_point(tree_notch = false) {
             fi = f[0]; isV = f[1]; T = f[4]; A = f[5]; B = f[6];
             k0 = isV ? kVal : kPeak; k2 = isV ? kPeak : kVal;
             t0 = isV ? tVal : tPeak; t2 = isV ? tPeak : tVal;
+            foldClr = 0.08;
             outSkin = inset_tri(T, A, B, k0*dzS, kBase*dzS, k2*dzS);
-            outTop  = inset_tri(T, A, B, k0*dzR, kBase*dzR, k2*dzR);
+            outTop  = inset_tri(T, A, B, k0*dzR+foldClr, kBase*dzR, k2*dzR+foldClr);
             inSkin  = inset_tri(T, A, B, k0*dzS+t0, kBase*dzS+tBase, k2*dzS+t2);
-            inTop   = inset_tri(T, A, B, k0*dzR+t0, kBase*dzR+tBase, k2*dzR+t2);
+            inTop   = inset_tri(T, A, B, k0*dzR+foldClr+t0, kBase*dzR+tBase, k2*dzR+foldClr+t2);
             notchThis = tree_notch && (fi == 0 || fi == 3);
 
             difference() {
@@ -3106,6 +3271,35 @@ module single_arm() {
         loft_quad([[xT0,-yOutJ,zSp0-1.6],[xT0,yOutJ,zSp0-1.6],[xT0,yOutJ,zSp0+0.2],[xT0,-yOutJ,zSp0+0.2]],
                   [[xT1,-yOutJ,zSp1-1.6],[xT1,yOutJ,zSp1-1.6],[xT1,yOutJ,zSp1+0.2],[xT1,-yOutJ,zSp1+0.2]]);
         arm_bridge_block(xBeamStart + 1.5, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH);
+        if (led_finger) {
+            lf_innerW = led_strip_w + 0.6;
+            lf_halfIn = lf_innerW / 2;
+            lf_halfOut = lf_halfIn + 1.2;
+            lf_zBed = max(zBeamH, hubH);
+            lf_zRail = lf_zBed + 1.4;
+            lf_zSp1 = zTip(xT1) - 3.7;
+            lf_gap = lf_zSp1 - lf_zBed;
+            lf_xNoTouch = (lf_halfOut + 1.5) / max(0.15, tan(alpha_deg));
+            lf_rCable = max(12.5, hubRIn * 0.64);
+            lf_xIn = (tree_mode != "none") ? max(hubRIn + 1.0, lf_xNoTouch) : max(lf_rCable, lf_xNoTouch);
+            lf_xF0 = (lf_gap < 1.5) ? max(xBeamStart, xT1 - 0.5) : min(xBeamStart, lf_xIn);
+            lf_rhsSafe = rib_style_local ? (rhsRim + rim_height - wall_thickness - 2.0) : (rhsRim - 1.2);
+            lf_xEnd = min(Rout * (led_finger_pct / 100), (lf_rhsSafe - nz * lf_zRail - ny * lf_halfOut) / max(1e-6, nx));
+            if (lf_xEnd - lf_xF0 >= 14.0) {
+                loft_quad([[lf_xF0, -lf_halfOut, 0], [lf_xF0, lf_halfOut, 0], [lf_xF0, lf_halfOut, lf_zBed], [lf_xF0, -lf_halfOut, lf_zBed]],
+                          [[lf_xEnd, -lf_halfOut, 0], [lf_xEnd, lf_halfOut, 0], [lf_xEnd, lf_halfOut, lf_zBed], [lf_xEnd, -lf_halfOut, lf_zBed]]);
+                lf_xR0 = (lf_gap < 2.8 && lf_xF0 < xT1) ? max(lf_xF0, xT1 + 0.5) : (lf_xF0 + 1.5);
+                if (lf_xEnd - lf_xR0 > 3.0) {
+                    for (ys = [-1, 1]) {
+                        ya = min(ys * lf_halfIn, ys * lf_halfOut); yb = max(ys * lf_halfIn, ys * lf_halfOut);
+                        loft_quad([[lf_xR0, ya, lf_zBed - 0.3], [lf_xR0, yb, lf_zBed - 0.3], [lf_xR0, yb, lf_zRail], [lf_xR0, ya, lf_zRail]],
+                                  [[lf_xEnd, ya, lf_zBed - 0.3], [lf_xEnd, yb, lf_zBed - 0.3], [lf_xEnd, yb, lf_zRail], [lf_xEnd, ya, lf_zRail]]);
+                    }
+                }
+                loft_quad([[lf_xEnd - 1.4, -lf_halfIn, lf_zBed - 0.3], [lf_xEnd - 1.4, lf_halfIn, lf_zBed - 0.3], [lf_xEnd - 1.4, lf_halfIn, lf_zRail], [lf_xEnd - 1.4, -lf_halfIn, lf_zRail]],
+                          [[lf_xEnd, -lf_halfIn, lf_zBed - 0.3], [lf_xEnd, lf_halfIn, lf_zBed - 0.3], [lf_xEnd, lf_halfIn, lf_zRail], [lf_xEnd, -lf_halfIn, lf_zRail]]);
+            }
+        }
     } else {
         // Magnet / Glue Hub arm
         zFH = min(4.0, zBeamH);
@@ -3294,7 +3488,7 @@ else if (part == "assembled_preview")         assembled_preview();
 `;
       }
 
-      return { computeGeometry, getArmAngleOffset, getTreeParams, getHangParams, getLocalRibRanges, getPatternTile, setCustomPatternImage, hasCustomPatternImage, makePatternEvaluator, insetTriangle2D, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
+      return { computeGeometry, getArmAngleOffset, getTreeParams, getHangParams, getLedFingerParams, getLocalRibRanges, getPatternTile, setCustomPatternImage, hasCustomPatternImage, makePatternEvaluator, insetTriangle2D, computeTreeNotchUV, buildUnfoldedPointMesh, buildHubHalfMesh, buildSchuifClipMesh, trisToBinarySTL, generateOpenSCAD, rotZ, add, sub, mul, cross, dot, norm };
     })();
 
     const PLA_DENSITY_G_CM3 = 1.24; // Typical PLA filament density (g/cm³)
@@ -3326,6 +3520,7 @@ else if (part == "assembled_preview")         assembled_preview();
         hubMode: el('pHubMode').value, screwDia: Number(el('pScrew').value), armBridge: el('pArmBridge').checked, slot: Number(el('pSlot').value), armW: Number(el('pArmW').value),
         ribStyle: el('pRibStyle').value, patternMode: el('pPatternMode').value, patternFaces: Number(el('pPatternFaces').value), patternInvert: el('pPatternInvert').checked,
         patternScale: Number(el('pPatternScale').value), patternThresh: Number(el('pPatternThresh').value),
+        ledFinger: el('pLedFinger').checked, ledStripW: Number(el('pLedStripW').value), ledFingerPct: Number(el('pLedFingerPct').value),
         hangMode: el('pHangMode').value, cableChannel: el('pCableChannel').checked, cableDia: Number(el('pCableDia').value),
         treeMode: el('pTreeMode').value, treeDia: Number(el('pTreeDia').value), treeLen: Number(el('pTreeLen').value),
         explode: Number(el('pExplode').value)
@@ -3369,6 +3564,8 @@ else if (part == "assembled_preview")         assembled_preview();
       el('vCableDia').textContent = `${cfg.cableDia.toFixed(1)} mm`;
       el('vPatScale').textContent = `${cfg.patternScale}%`;
       el('vPatThresh').textContent = `${cfg.patternThresh}%`;
+      el('vLedStripW').textContent = `${cfg.ledStripW} mm`;
+      el('vLedFingerPct').textContent = `${cfg.ledFingerPct}%`;
       el('vTreeDia').textContent = `${cfg.treeDia} mm`;
       el('vTreeLen').textContent = `${cfg.treeLen} mm`;
       el('vExplode').textContent = `${cfg.explode}%`;
@@ -3381,17 +3578,24 @@ else if (part == "assembled_preview")         assembled_preview();
       el('ribPatternControls').classList.toggle('disabled-box', !isClipHub);
       el('patternOpts').style.display = (isClipHub && cfg.patternMode !== 'none') ? 'block' : 'none';
       el('patternUploadBox').style.display = (isClipHub && cfg.patternMode === 'custom') ? 'block' : 'none';
+      el('ledFingerOpts').style.display = (isClipHub && cfg.ledFinger) ? 'block' : 'none';
+      const lfInfo = StarEngine.getLedFingerParams(cfg, g);
+      const activePts = cfg.treeMode === 'point' ? (cfg.N - 1) : cfg.N;
+      let patHintText = '';
       if (!isClipHub) {
-        el('patternHint').textContent = dict.patClipOnlyNote;
-      } else if (cfg.patternMode === 'custom' && !StarEngine.hasCustomPatternImage()) {
-        el('patternHint').textContent = dict.patNoFile;
-      } else if (cfg.patternMode !== 'none') {
-        el('patternHint').textContent = dict.patActiveHint + (cfg.wall < 1.3 ? dict.patWallTip : '');
-      } else if (cfg.ribStyle === 'local') {
-        el('patternHint').textContent = dict.patLocalRibHint;
+        patHintText = dict.patClipOnlyNote;
       } else {
-        el('patternHint').textContent = '';
+        if (cfg.patternMode === 'custom' && !StarEngine.hasCustomPatternImage()) patHintText = dict.patNoFile;
+        else if (cfg.patternMode !== 'none') patHintText = dict.patActiveHint + (cfg.wall < 1.3 ? dict.patWallTip : '');
+        else if (cfg.ribStyle === 'local') patHintText = dict.patLocalRibHint;
+        if (cfg.ledFinger) {
+          const ledTxt = lfInfo.fits
+            ? dict.ledFingerHint(Math.round(lfInfo.stripLen), Math.round((lfInfo.stripLen * activePts) / 10), activePts, lfInfo.stripW, cfg.ribStyle !== 'local' ? dict.ledFullRibTip : '')
+            : dict.ledTooSmall;
+          patHintText = patHintText ? (patHintText + ' ' + ledTxt) : ledTxt;
+        }
       }
+      el('patternHint').textContent = patHintText;
       const hpInfo = StarEngine.getHangParams(cfg, g);
       const anyChannel = cfg.hangMode === 'valley' || cfg.cableChannel;
       el('cableOpts').style.display = anyChannel ? 'block' : 'none';
@@ -3423,7 +3627,9 @@ else if (part == "assembled_preview")         assembled_preview();
       el('stBed').textContent = `${g.flatW.toFixed(0)} × ${g.flatH.toFixed(0)} mm`;
       el('stAngles').textContent = `${g.frontDeg.toFixed(1)}° / ${g.sideDeg.toFixed(1)}°`;
       el('stMiter').textContent = `${g.miterDeg.toFixed(1)}°`;
-      const hubDia = cfg.hubMode === 'clip' ? 2 * g.xSideEnd : 2 * Math.min(g.innerTipX - 10, g.hubRBot + 30);
+      const hubDia = cfg.hubMode === 'clip'
+        ? 2 * Math.max(g.xSideEnd, lfInfo.fits ? lfInfo.xEnd : 0)
+        : 2 * Math.min(g.innerTipX - 10, g.hubRBot + 30);
       el('stHubDia').textContent = `Ø ${hubDia.toFixed(0)} mm`;
 
       const minDim = Math.min(g.flatW, g.flatH), maxDim = Math.max(g.flatW, g.flatH);
@@ -3457,13 +3663,13 @@ else if (part == "assembled_preview")         assembled_preview();
       fitTipEl.textContent = fitHint;
       fitCard.title = fitHint;
 
-      const activePts = cfg.treeMode === 'point' ? (cfg.N - 1) : cfg.N;
       const triArea = 0.5 * g.Lv * g.Lp * Math.sin(g.apexRad);
       const ribFrac = (cfg.hubMode === 'clip' && cfg.ribStyle === 'local') ? 0.22 : 1.0;
       const volPerPt = (4 * triArea * g.wall + 4 * (g.Lv + g.Lp + g.Lb) * g.rimH * g.wall * RIB_BEVEL_FACTOR * ribFrac) / 1000;
       const hubVol = HUB_REF_VOL_CM3 * (cfg.D / 400) * (cfg.N / 5);
+      const ledVol = lfInfo.fits ? (2 * activePts * lfInfo.stripLen * (lfInfo.halfOut * 2) * lfInfo.zBed) / 1000 : 0;
       const treeExtra = cfg.treeMode !== 'none' ? TREE_SOCKET_VOL_CM3 : 0;
-      el('stWeight').textContent = `~${Math.round((volPerPt * activePts + hubVol + treeExtra) * PLA_DENSITY_G_CM3)} g PLA`;
+      el('stWeight').textContent = `~${Math.round((volPerPt * activePts + hubVol + ledVol + treeExtra) * PLA_DENSITY_G_CM3)} g PLA`;
 
       cachedCfg = cfg;
       cachedG = g;
@@ -3658,7 +3864,9 @@ else if (part == "assembled_preview")         assembled_preview();
         }
       }
       const treeReach = cfg.treeMode !== 'none' ? (g.Rin + cfg.treeLen) : 0;
-      const span = (viewMode === 'hub') ? Math.max(g.xSideEnd * 2.4, treeReach * 2.15) : Math.max(g.Rout * 2.45 + (cfg.explode / 100) * g.Rout * 0.8, treeReach * 2.2);
+      const lfSpan = StarEngine.getLedFingerParams(cfg, g);
+      const hubReach = Math.max(g.xSideEnd, lfSpan.fits ? lfSpan.xEnd : 0);
+      const span = (viewMode === 'hub') ? Math.max(hubReach * 2.35, treeReach * 2.15) : Math.max(g.Rout * 2.45 + (cfg.explode / 100) * g.Rout * 0.8, treeReach * 2.2);
       const scale = (Math.min(W, Hc) / Math.max(80, span)) * zoom, cx = W * 0.5, cy = Hc * 0.52, L = StarEngine.norm([0.45, 0.55, 0.70]);
       const displayYaw = yaw + Math.PI / 2;
       const projPt = p3 => { const r = rot3(p3, displayYaw, pitch); return [cx + r[0] * scale, cy - r[1] * scale]; };
@@ -3669,7 +3877,7 @@ else if (part == "assembled_preview")         assembled_preview();
         pTris.push({ ax: cx + ra[0] * scale, ay: cy - ra[1] * scale, bx: cx + rb[0] * scale, by: cy - rb[1] * scale, cx: cx + rc[0] * scale, cy: cy - rc[1] * scale, z: (ra[2] + rb[2] + rc[2]) / 3, tag: t.tag, shade: 0.32 + 0.68 * Math.abs(StarEngine.dot(n, L)), uvRef: t.uvRef || null });
       }
       pTris.sort((u, v) => u.z - v.z);
-      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98], 8: [6, 182, 212, 0.96], 9: [30, 41, 59, 0.56] };
+      const pal = { 0: [59, 130, 246, 0.95], 1: [96, 165, 250, 0.90], 2: [52, 211, 153, 0.96], 3: [245, 158, 11, 0.96], 4: [167, 139, 250, 0.16], 6: [239, 68, 68, 0.96], 7: [15, 23, 42, 0.98], 8: [6, 182, 212, 0.96], 9: [30, 41, 59, 0.56], 10: [250, 204, 21, 0.96] };
       for (const p of pTris) {
         const c = pal[p.tag] || [148, 163, 184, 0.8];
         ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(p.bx, p.by); ctx.lineTo(p.cx, p.cy); ctx.closePath();
@@ -3724,9 +3932,14 @@ else if (part == "assembled_preview")         assembled_preview();
       const tTag = c.treeMode !== 'none' ? `_Tree-${c.treeMode}-${c.treeDia}mm` : '';
       const hTag = c.hangMode !== 'none' ? `_Hang-${c.hangMode}` : '';
       const cTag = c.cableChannel ? `_TypeB-${c.cableDia.toFixed(1)}mm` : '';
-      downloadSTL(StarEngine.buildHubHalfMesh(c, g, false, +1), `StarOne_Hub_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${tTag}${hTag}${cTag}_x2.stl`, `StarOne Hub N=${c.N}`);
+      const lTag = (c.hubMode === 'clip' && c.ledFinger) ? `_LED${c.ledStripW}mm` : '';
+      downloadSTL(StarEngine.buildHubHalfMesh(c, g, false, +1), `StarOne_Hub_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${tTag}${hTag}${cTag}${lTag}_x2.stl`, `StarOne Hub N=${c.N}`);
     });
-    el('dlTestArm').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadSTL(StarEngine.buildHubHalfMesh(c, g, true, +1), `StarOne_TestArm_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}_x2.stl`, `StarOne TestArm N=${c.N}`); });
+    el('dlTestArm').addEventListener('click', () => {
+      const c = getCfg(), g = StarEngine.computeGeometry(c);
+      const lTag = (c.hubMode === 'clip' && c.ledFinger) ? `_LED${c.ledStripW}mm` : '';
+      downloadSTL(StarEngine.buildHubHalfMesh(c, g, true, +1), `StarOne_TestArm_${c.hubMode}_N${c.N}_D${c.D}x${c.thick}${lTag}_x2.stl`, `StarOne TestArm N=${c.N}`);
+    });
     el('dlClip').addEventListener('click', () => { const c = getCfg(); downloadSTL(StarEngine.buildSchuifClipMesh(c), `StarOne_SlideClip_${c.slot.toFixed(2)}mm.stl`, `StarOne Clip`); });
     el('dlScad').addEventListener('click', () => { const c = getCfg(), g = StarEngine.computeGeometry(c); downloadText(StarEngine.generateOpenSCAD(c, g), `StarOne_N${c.N}_D${c.D}x${c.thick}.scad`); });
 

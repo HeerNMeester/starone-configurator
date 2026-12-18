@@ -134,6 +134,24 @@ const magWithPTris = StarEngine.buildUnfoldedPointMesh(magWithP, gMag, false);
 assert(magPlainTris.length === magWithPTris.length, `[magnet-exclusion] expected identical tri counts (${magPlainTris.length} vs ${magWithPTris.length})`);
 console.log(`PASS [magnet-exclusion]: Clip-only features ignored in Magnet-Hub (${magPlainTris.length} tris)`);
 
+// 6. Verify Central LED Strip Finger (Clip-Hub, 10mm default, local & full ribs, OpenSCAD parity)
+const LED_CASES = [
+  { name: 'led10mm-star5-local', ...PRESETS.star5, wall: 1.4, slot: 2.8, ribStyle: 'local', ledFinger: true, ledStripW: 10, ledFingerPct: 60 },
+  { name: 'led10mm-star5-full',  ...PRESETS.star5, wall: 1.4, slot: 2.8, ribStyle: 'full',  ledFinger: true, ledStripW: 10, ledFingerPct: 60 },
+  { name: 'led10mm-star6-local', ...PRESETS.star6, wall: 1.4, slot: 2.8, ribStyle: 'local', ledFinger: true, ledStripW: 10, ledFingerPct: 60 }
+];
+for (const cfg of LED_CASES) {
+  const g = StarEngine.computeGeometry(cfg);
+  const lf = StarEngine.getLedFingerParams(cfg, g);
+  assert(lf.fits && lf.stripLen > 30, `[${cfg.name}] expected fitting LED finger, got len=${lf.stripLen}`);
+  const hubTris = StarEngine.buildHubHalfMesh(cfg, g, false, +1);
+  const ledTris = hubTris.filter(t => t.tag === 10);
+  assert(ledTris.length >= cfg.N * 40, `[${cfg.name}] expected LED finger geometry, got ${ledTris.length} tris`);
+  const scad = StarEngine.generateOpenSCAD(cfg, g);
+  assert(!/\b(NaN|undefined|Infinity)\b/.test(scad) && scad.includes('led_finger = true;') && scad.includes('led_strip_w = 10.0;'), `[${cfg.name}] invalid OpenSCAD LED export`);
+  console.log(`PASS [${cfg.name}]: stripLen=${lf.stripLen.toFixed(1)}mm/pt, ledTris=${ledTris.length}, hub=${hubTris.length} tris`);
+}
+
 if (!process.exitCode) {
-  console.log(`All ${Object.keys(PRESETS).length} presets, ${FEATURE_CASES.length} hanging/channel cases, ${PAT_CASES.length} pattern/rib cases, and ${langs.length} languages passed!`);
+  console.log(`All ${Object.keys(PRESETS).length} presets, ${FEATURE_CASES.length} hanging/channel cases, ${PAT_CASES.length} pattern/rib cases, ${LED_CASES.length} LED finger cases, and ${langs.length} languages passed!`);
 }

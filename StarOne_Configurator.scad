@@ -35,10 +35,20 @@ hub_mode = "clip"; // [clip:4-Corner Clip-Hub (no glue/magnets), magnet:Magnet /
 screw_dia = 3.2; // [0, 2.7, 3.2, 4.2]
 // Add stiffening cross-bridge + screw hole between each arm's side beams
 arm_bridge = true;
-// Clip clamping slot width (mm — calibrated to 2.00mm for twin 1.0mm ribs)
-clip_slot = 2.00; // [1.50:0.05:3.40]
+// Clip clamping slot width (mm — auto-synced to 2 × wall + calibration offset)
+clip_slot = 2.00; // [1.50:0.05:4.50]
 // Arm beam width / stiffness (mm)
 arm_width = 5.0; // [3.5:0.5:7.5]
+
+/* [Central LED Strip Finger (Clip-Hub)] */
+// Add central LED strip mounting finger along each arm
+led_finger = false;
+// LED strip PCB width (mm)
+led_strip_w = 10.0; // [5.0:1.0:12.0]
+// LED finger reach (% of point radius, auto-clamped to inner shell)
+led_finger_pct = 60; // [40:2:74]
+// Use local clip-zone rib clearance for LED finger reach
+rib_style_local = false;
 
 /* [Hanging & Cable] */
 // Hanging method: none, tip (small tip eyelet), hub (heavy-duty hub eye), valley (cord channel through hub & top valley)
@@ -62,7 +72,9 @@ explode_pct = 22; // [0:1:100]
 
 /* [Hidden] */
 $fn = 36;
-hinge_gap = 0.30; // Constant parallel gap between faces all the way to the tip
+// Adaptive per-fold parallel gap (prevents pinching on sharp <90° folds)
+gap_peak = max(0.42, hinge_thickness * (PI - front_deg * PI / 180) + 0.16);
+gap_val  = max(0.42, hinge_thickness * (PI - side_deg  * PI / 180) + 0.16);
 
 alpha_deg = 180 / N;
 Rout = outer_dia / 2;
@@ -105,7 +117,7 @@ hubRIn  = max(5.0, min(hubRTop - minRingWall, hubRTop * cos(alpha_deg) - 3.5, hu
 
 baseValY = innerValleyR * sin(alpha_deg);
 halfSlot = clip_slot / 2;
-zBeamH   = min(4.4, max(halfSlot + 1.5, min(hubH * 0.76, innerPeakH * 0.19)));
+zBeamH   = min(4.8, max(halfSlot + 1.5, min(hubH * 0.76, innerPeakH * 0.19)));
 sideJawDepth = min(4.6, max(2.3, min(rim_height * 0.44, baseValY * 0.25)));
 topJawH      = min(4.6, max(2.3, min(rim_height * 0.44, innerPeakH * 0.22)));
 yOutJ    = halfSlot + 1.75;
@@ -189,11 +201,13 @@ function _build_faces(fi, curAng, curTip) =
         lenA = isV ? Lv : Lp, lenB = isV ? Lp : Lv,
         pA = [curTip[0] + lenA * cos(a0), curTip[1] + lenA * sin(a0)],
         pB = [curTip[0] + lenB * cos(a1), curTip[1] + lenB * sin(a1)],
-        nextTip = [curTip[0] - sin(a1) * hinge_gap, curTip[1] + cos(a1) * hinge_gap]
+        fGap = isV ? gap_peak : gap_val,
+        nextTip = [curTip[0] - sin(a1) * fGap, curTip[1] + cos(a1) * fGap]
     )
     concat([[fi, isV, a0, a1, curTip, pA, pB]], _build_faces(fi + 1, a1, nextTip));
 
-faces2D = _build_faces(0, 0, [0, 0]);
+// Centered symmetrically around 0° so all 3 hinges cross 45° default slicer first-layer lines
+faces2D = _build_faces(0, -2 * apex_deg, [0, 0]);
 
 function _notch_uv_pt(th, r0, it) =
     let(
@@ -267,10 +281,11 @@ module unfolded_point(tree_notch = false) {
             fi = f[0]; isV = f[1]; T = f[4]; A = f[5]; B = f[6];
             k0 = isV ? kVal : kPeak; k2 = isV ? kPeak : kVal;
             t0 = isV ? tVal : tPeak; t2 = isV ? tPeak : tVal;
+            foldClr = 0.08;
             outSkin = inset_tri(T, A, B, k0*dzS, kBase*dzS, k2*dzS);
-            outTop  = inset_tri(T, A, B, k0*dzR, kBase*dzR, k2*dzR);
+            outTop  = inset_tri(T, A, B, k0*dzR+foldClr, kBase*dzR, k2*dzR+foldClr);
             inSkin  = inset_tri(T, A, B, k0*dzS+t0, kBase*dzS+tBase, k2*dzS+t2);
-            inTop   = inset_tri(T, A, B, k0*dzR+t0, kBase*dzR+tBase, k2*dzR+t2);
+            inTop   = inset_tri(T, A, B, k0*dzR+foldClr+t0, kBase*dzR+tBase, k2*dzR+foldClr+t2);
             notchThis = tree_notch && (fi == 0 || fi == 3);
 
             difference() {
@@ -411,6 +426,35 @@ module single_arm() {
         loft_quad([[xT0,-yOutJ,zSp0-1.6],[xT0,yOutJ,zSp0-1.6],[xT0,yOutJ,zSp0+0.2],[xT0,-yOutJ,zSp0+0.2]],
                   [[xT1,-yOutJ,zSp1-1.6],[xT1,yOutJ,zSp1-1.6],[xT1,yOutJ,zSp1+0.2],[xT1,-yOutJ,zSp1+0.2]]);
         arm_bridge_block(xBeamStart + 1.5, xC2 - 1.5, (xC0 + xC1) * 0.5, zBeamH);
+        if (led_finger) {
+            lf_innerW = led_strip_w + 0.6;
+            lf_halfIn = lf_innerW / 2;
+            lf_halfOut = lf_halfIn + 1.2;
+            lf_zBed = max(zBeamH, hubH);
+            lf_zRail = lf_zBed + 1.4;
+            lf_zSp1 = zTip(xT1) - 3.7;
+            lf_gap = lf_zSp1 - lf_zBed;
+            lf_xNoTouch = (lf_halfOut + 1.5) / max(0.15, tan(alpha_deg));
+            lf_rCable = max(12.5, hubRIn * 0.64);
+            lf_xIn = (tree_mode != "none") ? max(hubRIn + 1.0, lf_xNoTouch) : max(lf_rCable, lf_xNoTouch);
+            lf_xF0 = (lf_gap < 1.5) ? max(xBeamStart, xT1 - 0.5) : min(xBeamStart, lf_xIn);
+            lf_rhsSafe = rib_style_local ? (rhsRim + rim_height - wall_thickness - 2.0) : (rhsRim - 1.2);
+            lf_xEnd = min(Rout * (led_finger_pct / 100), (lf_rhsSafe - nz * lf_zRail - ny * lf_halfOut) / max(1e-6, nx));
+            if (lf_xEnd - lf_xF0 >= 14.0) {
+                loft_quad([[lf_xF0, -lf_halfOut, 0], [lf_xF0, lf_halfOut, 0], [lf_xF0, lf_halfOut, lf_zBed], [lf_xF0, -lf_halfOut, lf_zBed]],
+                          [[lf_xEnd, -lf_halfOut, 0], [lf_xEnd, lf_halfOut, 0], [lf_xEnd, lf_halfOut, lf_zBed], [lf_xEnd, -lf_halfOut, lf_zBed]]);
+                lf_xR0 = (lf_gap < 2.8 && lf_xF0 < xT1) ? max(lf_xF0, xT1 + 0.5) : (lf_xF0 + 1.5);
+                if (lf_xEnd - lf_xR0 > 3.0) {
+                    for (ys = [-1, 1]) {
+                        ya = min(ys * lf_halfIn, ys * lf_halfOut); yb = max(ys * lf_halfIn, ys * lf_halfOut);
+                        loft_quad([[lf_xR0, ya, lf_zBed - 0.3], [lf_xR0, yb, lf_zBed - 0.3], [lf_xR0, yb, lf_zRail], [lf_xR0, ya, lf_zRail]],
+                                  [[lf_xEnd, ya, lf_zBed - 0.3], [lf_xEnd, yb, lf_zBed - 0.3], [lf_xEnd, yb, lf_zRail], [lf_xEnd, ya, lf_zRail]]);
+                    }
+                }
+                loft_quad([[lf_xEnd - 1.4, -lf_halfIn, lf_zBed - 0.3], [lf_xEnd - 1.4, lf_halfIn, lf_zBed - 0.3], [lf_xEnd - 1.4, lf_halfIn, lf_zRail], [lf_xEnd - 1.4, -lf_halfIn, lf_zRail]],
+                          [[lf_xEnd, -lf_halfIn, lf_zBed - 0.3], [lf_xEnd, lf_halfIn, lf_zBed - 0.3], [lf_xEnd, lf_halfIn, lf_zRail], [lf_xEnd, -lf_halfIn, lf_zRail]]);
+            }
+        }
     } else {
         // Magnet / Glue Hub arm
         zFH = min(4.0, zBeamH);
